@@ -42,8 +42,9 @@ namespace GodotNeos.Connectors
                         var binding = vert.BoneBinding;
                         for (var j = 0; j < 4; j++)
                         {
-                            bones[k + j] = binding.GetBoneIndex(j);
-                            weights[k + j] = binding.GetWeight(j);
+                            var offset = k * 4;
+                            bones[offset + j] = binding.GetBoneIndex(j);
+                            weights[offset + j] = binding.GetWeight(j);
                         }
                     }
                     if (meshx.HasTangents)
