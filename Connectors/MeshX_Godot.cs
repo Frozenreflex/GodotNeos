@@ -32,23 +32,23 @@ namespace GodotNeos.Connectors
                 {
                     var index = submesh.RawIndicies[k];
                     var vert = meshx.GetVertex(index);
-                    verts[index] = vert.Position.ToGodot();
-                    if (meshx.HasUV0s) uv0s[index] = vert.UV0.ToGodot();
-                    if (meshx.HasUV1s) uv1s[index] = vert.UV1.ToGodot();
-                    if (meshx.HasNormals) normals[index] = vert.Normal.ToGodot();
-                    indices[index] = index;
+                    verts[k] = vert.Position.ToGodot();
+                    if (meshx.HasUV0s) uv0s[k] = vert.UV0.ToGodot();
+                    if (meshx.HasUV1s) uv1s[k] = vert.UV1.ToGodot();
+                    if (meshx.HasNormals) normals[k] = vert.Normal.ToGodot();
+                    indices[k] = index;
                     if (meshx.HasBoneBindings)
                     {
                         var binding = vert.BoneBinding;
                         for (var j = 0; j < 4; j++)
                         {
-                            bones[index + j] = binding.GetBoneIndex(j);
-                            weights[index + j] = binding.GetWeight(j);
+                            bones[k + j] = binding.GetBoneIndex(j);
+                            weights[k + j] = binding.GetWeight(j);
                         }
                     }
                     if (meshx.HasTangents)
                     {
-                        var offset = index * 4;
+                        var offset = k * 4;
                         var tan = vert.Tangent4;
                         tangents[offset] = tan.x;
                         tangents[offset + 1] = tan.y;
