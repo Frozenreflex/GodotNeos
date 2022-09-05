@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://Scripts/GodotFrooxEngineRunner.cs" type="Script" id=1]
+[ext_resource path="res://Materials/testmaterial.tres" type="Material" id=2]
+
+[node name="Root" type="Spatial"]
+pause_mode = 2
+
+[node name="GodotFrooxEngineRunner" type="Node" parent="."]
+script = ExtResource( 1 )
+Placeholder = ExtResource( 2 )
+
+[node name="DesktopCamera" type="Camera" parent="."]
+current = true

@@ -1,0 +1,8 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/AssemblyExplorer/XmlDocument/@EntryValue">&lt;AssemblyExplorer&gt;
+  &lt;Assembly Path="/mnt/LocalDisk/SteamLibrary/steamapps/common/NeosVR/Neos_Data/Managed/FrooxEngine.dll" /&gt;
+  &lt;Assembly Path="/home/frozenreflex/.nuget/packages/hardware.info/10.0.1/lib/netstandard2.0/Hardware.Info.dll" /&gt;
+  &lt;Assembly Path="/mnt/LocalDisk/SteamLibrary/steamapps/common/NeosVR/Neos_Data/Managed/SharpFont.dll" /&gt;
+  &lt;Assembly Path="/mnt/LocalDisk/SteamLibrary/steamapps/common/NeosVR/Neos_Data/Managed/BepuPhysics.dll" /&gt;
+  &lt;Assembly Path="/home/frozenreflex/.nuget/packages/system.runtime.compilerservices.unsafe/5.0.0/ref/net461/System.Runtime.CompilerServices.Unsafe.dll" /&gt;
+&lt;/AssemblyExplorer&gt;</s:String></wpf:ResourceDictionary>

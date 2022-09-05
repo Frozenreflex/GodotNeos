@@ -1,0 +1,317 @@
+using FrooxEngine;
+using Godot;
+
+namespace GodotNeos.Drivers
+{
+    public class KeyboardDriver : Node, IKeyboardDriver
+    {
+        private string _typeDelta = "";
+        public override void _Input(InputEvent @event)
+        {
+            if (!(@event is InputEventKey keyEvent) || !keyEvent.Pressed) return;
+            var scancode = keyEvent.Scancode;
+            if (OS.IsScancodeUnicode(scancode)) _typeDelta += OS.GetScancodeString(scancode);
+        }
+        public bool GetKeyState(Key key)
+        {
+            var key2 = ToGodot(key);
+            return key2 != KeyList.Unknown && Input.IsKeyPressed((int)key2);
+        }
+        public string GetTypeDelta()
+        {
+            var result = _typeDelta;
+            _typeDelta = "";
+            return result;
+        }
+        private KeyList ToGodot(Key key)
+        {
+            switch (key)
+            {
+                case Key.None:
+                    return KeyList.Unknown;
+                case Key.Backspace:
+                    return KeyList.Backspace;
+                case Key.Tab:
+                    return KeyList.Tab;
+                case Key.Clear:
+                    return KeyList.Clear;
+                case Key.Return:
+                    return KeyList.Enter;
+                case Key.Pause:
+                    return KeyList.Pause;
+                case Key.Escape:
+                    return KeyList.Escape;
+                case Key.Space:
+                    return KeyList.Space;
+                case Key.Exclaim:
+                    return KeyList.Exclam;
+                case Key.DoubleQuote:
+                    return KeyList.Quotedbl;
+                case Key.Hash:
+                    return KeyList.Numbersign;
+                case Key.Dollar:
+                    return KeyList.Dollar;
+                case Key.Ampersand:
+                    return KeyList.Ampersand;
+                case Key.Quote:
+                    return KeyList.Apostrophe;
+                case Key.LeftParenthesis:
+                    return KeyList.Parenleft;
+                case Key.RightParenthesis:
+                    return KeyList.Parenright;
+                case Key.Asterisk:
+                    return KeyList.Asterisk;
+                case Key.Plus:
+                    return KeyList.Plus;
+                case Key.Comma:
+                    return KeyList.Comma;
+                case Key.Minus:
+                    return KeyList.Minus;
+                case Key.Period:
+                    return KeyList.Period;
+                case Key.Slash:
+                    return KeyList.Slash;
+                case Key.Alpha0:
+                    return KeyList.Key0;
+                case Key.Alpha1:
+                    return KeyList.Key1;
+                case Key.Alpha2:
+                    return KeyList.Key2;
+                case Key.Alpha3:
+                    return KeyList.Key3;
+                case Key.Alpha4:
+                    return KeyList.Key4;
+                case Key.Alpha5:
+                    return KeyList.Key5;
+                case Key.Alpha6:
+                    return KeyList.Key6;
+                case Key.Alpha7:
+                    return KeyList.Key7;
+                case Key.Alpha8:
+                    return KeyList.Key8;
+                case Key.Alpha9:
+                    return KeyList.Key9;
+                case Key.Colon:
+                    return KeyList.Colon;
+                case Key.Semicolon:
+                    return KeyList.Semicolon;
+                case Key.Less:
+                    return KeyList.Less;
+                case Key.Equals:
+                    return KeyList.Equal;
+                case Key.Greater:
+                    return KeyList.Greater;
+                case Key.Question:
+                    return KeyList.Question;
+                case Key.At:
+                    return KeyList.At;
+                case Key.VerticalBar:
+                    return KeyList.Bar;
+                case Key.LeftBracket:
+                    return KeyList.Bracketleft;
+                case Key.Backslash:
+                    return KeyList.Backslash;
+                case Key.RightBracket:
+                    return KeyList.Bracketright;
+                case Key.Caret:
+                    return KeyList.Asciicircum;
+                case Key.Underscore:
+                    return KeyList.Underscore;
+                case Key.BackQuote:
+                    return KeyList.Quoteleft;
+                case Key.A:
+                    return KeyList.A;
+                case Key.B:
+                    return KeyList.B;
+                case Key.C:
+                    return KeyList.C;
+                case Key.D:
+                    return KeyList.D;
+                case Key.E:
+                    return KeyList.E;
+                case Key.F:
+                    return KeyList.F;
+                case Key.G:
+                    return KeyList.G;
+                case Key.H:
+                    return KeyList.H;
+                case Key.I:
+                    return KeyList.I;
+                case Key.J:
+                    return KeyList.J;
+                case Key.K:
+                    return KeyList.K;
+                case Key.L:
+                    return KeyList.L;
+                case Key.M:
+                    return KeyList.M;
+                case Key.N:
+                    return KeyList.N;
+                case Key.O:
+                    return KeyList.O;
+                case Key.P:
+                    return KeyList.P;
+                case Key.Q:
+                    return KeyList.Q;
+                case Key.R:
+                    return KeyList.R;
+                case Key.S:
+                    return KeyList.S;
+                case Key.T:
+                    return KeyList.T;
+                case Key.U:
+                    return KeyList.U;
+                case Key.V:
+                    return KeyList.V;
+                case Key.W:
+                    return KeyList.W;
+                case Key.X:
+                    return KeyList.X;
+                case Key.Y:
+                    return KeyList.Y;
+                case Key.Z:
+                    return KeyList.Z;
+                case Key.Percent:
+                    return KeyList.Percent;
+                case Key.Tilde:
+                    return KeyList.Asciitilde;
+                case Key.LeftBrace:
+                    return KeyList.Braceleft;
+                case Key.RightBrace:
+                    return KeyList.Braceright;
+                case Key.Delete:
+                    return KeyList.Delete;
+                case Key.Keypad0:
+                    return KeyList.Kp0;
+                case Key.Keypad1:
+                    return KeyList.Kp1;
+                case Key.Keypad2:
+                    return KeyList.Kp2;
+                case Key.Keypad3:
+                    return KeyList.Kp3;
+                case Key.Keypad4:
+                    return KeyList.Kp4;
+                case Key.Keypad5:
+                    return KeyList.Kp5;
+                case Key.Keypad6:
+                    return KeyList.Kp6;
+                case Key.Keypad7:
+                    return KeyList.Kp7;
+                case Key.Keypad8:
+                    return KeyList.Kp8;
+                case Key.Keypad9:
+                    return KeyList.Kp9;
+                case Key.KeypadPeriod:
+                    return KeyList.KpPeriod;
+                case Key.KeypadDivide:
+                    return KeyList.KpDivide;
+                case Key.KeypadMultiply:
+                    return KeyList.KpMultiply;
+                case Key.KeypadMinus:
+                    return KeyList.KpSubtract;
+                case Key.KeypadPlus:
+                    return KeyList.KpAdd;
+                case Key.KeypadEnter:
+                    return KeyList.KpEnter;
+                case Key.KeypadEquals:
+                    return KeyList.Equal;
+                case Key.UpArrow:
+                    return KeyList.Up;
+                case Key.DownArrow:
+                    return KeyList.Down;
+                case Key.RightArrow:
+                    return KeyList.Right;
+                case Key.LeftArrow:
+                    return KeyList.Left;
+                case Key.Insert:
+                    return KeyList.Insert;
+                case Key.Home:
+                    return KeyList.Home;
+                case Key.End:
+                    return KeyList.End;
+                case Key.PageUp:
+                    return KeyList.Pageup;
+                case Key.PageDown:
+                    return KeyList.Down;
+                case Key.F1:
+                    return KeyList.F1;
+                case Key.F2:
+                    return KeyList.F2;
+                case Key.F3:
+                    return KeyList.F3;
+                case Key.F4:
+                    return KeyList.F4;
+                case Key.F5:
+                    return KeyList.F5;
+                case Key.F6:
+                    return KeyList.F6;
+                case Key.F7:
+                    return KeyList.F7;
+                case Key.F8:
+                    return KeyList.F8;
+                case Key.F9:
+                    return KeyList.F9;
+                case Key.F10:
+                    return KeyList.F10;
+                case Key.F11:
+                    return KeyList.F11;
+                case Key.F12:
+                    return KeyList.F12;
+                case Key.F13:
+                    return KeyList.F13;
+                case Key.F14:
+                    return KeyList.F14;
+                case Key.F15:
+                    return KeyList.F15;
+                case Key.Numlock:
+                    return KeyList.Numlock;
+                case Key.CapsLock:
+                    return KeyList.Capslock;
+                case Key.ScrollLock:
+                    return KeyList.Scrolllock;
+                case Key.RightShift:
+                    return KeyList.Unknown;
+                case Key.LeftShift:
+                    return KeyList.Unknown;
+                case Key.RightControl:
+                    return KeyList.Unknown;
+                case Key.LeftControl:
+                    return KeyList.Unknown;
+                case Key.RightAlt:
+                    return KeyList.Unknown;
+                case Key.LeftAlt:
+                    return KeyList.Unknown;
+                case Key.RightApple:
+                    return KeyList.SuperR;
+                case Key.LeftApple:
+                    return KeyList.SuperL;
+                case Key.LeftWindows:
+                    return KeyList.SuperL;
+                case Key.RightWindows:
+                    return KeyList.SuperR;
+                case Key.AltGr:
+                    return KeyList.Asciitilde;
+                case Key.Help:
+                    return KeyList.Help;
+                case Key.Print:
+                    return KeyList.Print;
+                case Key.SysReq:
+                    return KeyList.Sysreq;
+                case Key.Break:
+                    return KeyList.Unknown;
+                case Key.Menu:
+                    return KeyList.Menu;
+                case Key.Shift:
+                    return KeyList.Shift;
+                case Key.Control:
+                    return KeyList.Control;
+                case Key.Alt:
+                    return KeyList.Alt;
+                case Key.Windows:
+                    return KeyList.Unknown;
+                default:
+                    return KeyList.Unknown;
+            }
+        }
+    }
+}
