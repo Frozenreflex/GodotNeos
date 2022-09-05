@@ -8,7 +8,7 @@ namespace GodotNeos.Connectors
     public class SkinnedMeshRendererConnector : MeshRendererConnectorBase<SkinnedMeshRenderer>
     {
         private SkinnedMeshRendererConnector _proxySource;
-        private Spatial _boneSource;
+        public Skeleton BoneSource;
         private bool _sendingBoundsUpdate;
         private SkinnedBounds _currentBoundsMethod = (SkinnedBounds)(-1);
         public bool LocalBoundingBoxAvailable { get; internal set; }
@@ -23,12 +23,11 @@ namespace GodotNeos.Connectors
             var blendShapeWeightsChanged = Owner.BlendShapeWeightsChanged;
             var num = bonesChanged || flag;
             blendShapeWeightsChanged = blendShapeWeightsChanged || flag;
-            if (_boneSource == null)
+            if (BoneSource == null)
             {
-                _boneSource = new Spatial();
-                attachedSpatial.AddChild(Instance);
-                
-                Instance.Skeleton = _boneSource.GetPath();
+                BoneSource = new Skeleton();
+                ((WorldConnector)World.Connector).WorldRoot.AddChild(BoneSource);
+                Instance.Skeleton = BoneSource.GetPath();
             }
             if (num)
             {
@@ -36,7 +35,12 @@ namespace GodotNeos.Connectors
                 var num2 = Owner.Mesh.Asset?.Data?.BoneCount;
                 var num3 = Owner.Mesh.Asset?.Data?.BlendShapeCount;
                 var flag2 = num2 == 0 && num3 > 0;
-                
+                //TODO: the bone positions need to be constantly updated somewhere, we can't just parent them to a spatial
+                BoneSource.ClearBones();
+                for (var i = 0; i < num2; i++)
+                {
+                    BoneSource.AddBone(i.ToString());
+                }
             }
             if (blendShapeWeightsChanged)
             {
@@ -55,6 +59,11 @@ namespace GodotNeos.Connectors
                 }
                 */
             }
+        }
+        public override void Destroy(bool destroyingWorld)
+        {
+            BoneSource.QueueFree();
+            base.Destroy(destroyingWorld);
         }
     }
 }
