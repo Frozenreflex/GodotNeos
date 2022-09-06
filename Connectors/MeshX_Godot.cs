@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using BaseX;
 using Godot;
 using Godot.Collections;
@@ -8,7 +10,7 @@ namespace GodotNeos.Connectors
     public static class MeshX_GodotExtensions
     {
         private static int _count;
-        public static void ToGodot(this MeshX meshx, ref ArrayMesh mesh)
+        public static void ToGodot(this MeshX meshx, ref ArrayMesh mesh, ref List<Transform> bindPoses)
         {
             var count = mesh.GetSurfaceCount();
             for (var i = 0; i < count; i++) mesh.SurfaceRemove(0);
@@ -73,7 +75,28 @@ namespace GodotNeos.Connectors
 
                 meshArray[(int) Mesh.ArrayType.Index] = indices;
                 mesh.AddSurfaceFromArrays(submesh.Topology.ToGodot(), meshArray);
-                mesh.SurfaceSetMaterial(i, GodotFrooxEngineRunner.PlaceholderMaterial);
+                mesh.CallDeferred("surface_set_material", i, GodotFrooxEngineRunner.PlaceholderMaterial);
+                //mesh.SurfaceSetMaterial(i, GodotFrooxEngineRunner.PlaceholderMaterial);
+            }
+            bindPoses.Clear();
+            if (!meshx.HasBoneBindings) return;
+            var boneList = meshx.Bones.ToList();
+            //??????????????????????????????????????????????????????????
+            foreach (var t in boneList)
+            {
+                var bindPose = t.BindPose;
+                var row0 = bindPose.Row0;
+                var row1 = bindPose.Row1;
+                var row2 = bindPose.Row2;
+                var basis = new Basis
+                {
+                    x = new Vector3(row0.x, row1.x, row2.x),
+                    y = new Vector3(row0.y, row1.y, row2.y),
+                    z = new Vector3(row0.z, row1.z, row2.z),
+                };
+                var origin = new Vector3(row0.w, row1.w, row2.w);
+                var trans = new Transform(basis, origin);
+                bindPoses.Add(trans);
             }
         }
     }

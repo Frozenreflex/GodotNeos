@@ -38,13 +38,19 @@ namespace GodotNeos.Scripts
 		private Stopwatch _framerateStopwatch = new Stopwatch();
 		private Stopwatch _externalStopwatch = new Stopwatch();
 		private int _framerateCounter;
+		public readonly List<IUpdater> Updaters = new List<IUpdater>();
+		public static GodotFrooxEngineRunner Instance;
 
 		private Engine _engine;
 		//private System.Threading.Thread _godotThread;
 		private string PrefixMessage(string str) => DateTime.Now.ToMillisecondTimeString() + " (??? FPS)\t" + str;
 
+		public static void AddUpdater(IUpdater updater) => Instance.Updaters.Add(updater);
+		public static void RemoveUpdater(IUpdater updater) => Instance.Updaters.Remove(updater);
+
 		public override void _Ready()
 		{
+			Instance = this;
 			/*
 			var types = typeof(Unsafe).GetMethods();
 			foreach (var t in types)
@@ -237,8 +243,8 @@ namespace GodotNeos.Scripts
 						if (world.Focus != World.WorldFocus.Overlay && world.Focus != World.WorldFocus.PrivateOverlay)
 							continue;
 							*/
-						var obj = ((WorldConnector)world.Connector).WorldRoot;
-						obj.Translation = world.LocalUserGlobalPosition.ToGodot();
+						var obj = ((WorldConnector)world.Connector).SlotRoot;
+						obj.Translation = -world.LocalUserGlobalPosition.ToGodot();
 						obj.Rotation = world.LocalUserGlobalRotation.ToGodot().GetEuler();
 						obj.Scale = world.LocalUserGlobalScale.ToGodot();
 					}
@@ -268,6 +274,7 @@ namespace GodotNeos.Scripts
 					}
 				}
 				*/
+				foreach (var updater in Updaters) updater.TickUpdate(delta);
 			}
 			catch (Exception ex2)
 			{

@@ -7,16 +7,28 @@ namespace GodotNeos.Connectors
 	public class WorldConnector : IWorldConnector
 	{
 		public World Owner { get; private set; }
+		//the main root of the world, only SlotRoot and MiscRoot get parented under this
 		public Spatial WorldRoot { get; private set; }
-		
+		//all slots and most associated connectors get parented under here, this spatial gets moved with the camera
+		public Spatial SlotRoot { get; private set; }
+		//any misc connectors that need to use global transforms go under here so they don't get moved by the camera
+		public Spatial MiscRoot { get; private set; }
+
 		public void Initialize(World owner)
 		{
 			Owner = owner;
 			var worldManagerConnector = Owner.WorldManager.Connector as WorldManagerConnector;
 			WorldRoot = new Spatial();
-			WorldRoot.Hide();
+			WorldRoot.Name = $"World {owner.Name}".GetUniqueName();
+			//WorldRoot.Hide();
 			worldManagerConnector.Root.AddChild(WorldRoot);
-			WorldRoot.Transform = Transform.Identity;
+			SlotRoot = new Spatial();
+			SlotRoot.Name = $"Slots".GetUniqueName();
+			WorldRoot.CallDeferred("add_child", SlotRoot);
+			MiscRoot = new Spatial();
+			MiscRoot.Name = $"Misc".GetUniqueName();
+			WorldRoot.CallDeferred("add_child", MiscRoot);
+			//WorldRoot.Transform = Transform.Identity;
 		}
 
 		public void ChangeFocus(World.WorldFocus focus)
@@ -51,6 +63,8 @@ namespace GodotNeos.Connectors
 			if (!Object.IsInstanceValid(WorldRoot)) return;
 			WorldRoot.QueueFree();
 			WorldRoot = null;
+			MiscRoot = null;
+			SlotRoot = null;
 			Owner = null;
 		}
 		

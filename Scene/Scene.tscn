@@ -11,4 +11,5 @@ script = ExtResource( 1 )
 Placeholder = ExtResource( 2 )
 
 [node name="DesktopCamera" type="Camera" parent="."]
+transform = Transform( -1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0 )
 current = true

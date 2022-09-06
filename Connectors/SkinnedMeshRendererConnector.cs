@@ -1,11 +1,13 @@
 using System;
+using System.Linq;
 using BaseX;
 using FrooxEngine;
 using Godot;
+using GodotNeos.Scripts;
 
 namespace GodotNeos.Connectors
 {
-    public class SkinnedMeshRendererConnector : MeshRendererConnectorBase<SkinnedMeshRenderer>
+    public class SkinnedMeshRendererConnector : MeshRendererConnectorBase<SkinnedMeshRenderer>, ISkinnedMeshRendererConnector, IUpdater
     {
         private SkinnedMeshRendererConnector _proxySource;
         public Skeleton BoneSource;
@@ -13,7 +15,18 @@ namespace GodotNeos.Connectors
         private SkinnedBounds _currentBoundsMethod = (SkinnedBounds)(-1);
         public bool LocalBoundingBoxAvailable { get; internal set; }
         public BoundingBox LocalBoundingBox { get; internal set; }
+        private int _boneCount;
         public event Action BoundsUpdated;
+        
+        public override void Initialize()
+        {
+            base.Initialize();
+            BoneSource = new Skeleton();
+            ((WorldConnector)World.Connector).MiscRoot.AddChild(BoneSource);
+            BoneSource.Name = $"{Owner.Slot.Name} SkinnedMeshRendererConnectorBones".GetUniqueName();
+            Instance.Skeleton = BoneSource.GetPath();
+            GodotFrooxEngineRunner.AddUpdater(this);
+        }
         public override void ApplyChanges()
         {
             base.ApplyChanges();
@@ -23,23 +36,23 @@ namespace GodotNeos.Connectors
             var blendShapeWeightsChanged = Owner.BlendShapeWeightsChanged;
             var num = bonesChanged || flag;
             blendShapeWeightsChanged = blendShapeWeightsChanged || flag;
-            if (BoneSource == null)
-            {
-                BoneSource = new Skeleton();
-                ((WorldConnector)World.Connector).WorldRoot.AddChild(BoneSource);
-                Instance.Skeleton = BoneSource.GetPath();
-            }
             if (num)
             {
                 Owner.BonesChanged = false;
                 var num2 = Owner.Mesh.Asset?.Data?.BoneCount;
                 var num3 = Owner.Mesh.Asset?.Data?.BlendShapeCount;
                 var flag2 = num2 == 0 && num3 > 0;
-                //TODO: the bone positions need to be constantly updated somewhere, we can't just parent them to a spatial
                 BoneSource.ClearBones();
-                for (var i = 0; i < num2; i++)
+                _boneCount = 0;
+                if (num2.HasValue)
                 {
-                    BoneSource.AddBone(i.ToString());
+                    var poses = ((MeshConnector) Owner.Mesh.Asset.Connector).BindPoses;
+                    for (var i = 0; i < num2; i++)
+                    {
+                        BoneSource.AddBone(i.ToString());
+                        if (i < poses.Count) BoneSource.SetBoneRest(i, poses[i]);
+                        _boneCount++;
+                    }
                 }
             }
             if (blendShapeWeightsChanged)
@@ -62,8 +75,20 @@ namespace GodotNeos.Connectors
         }
         public override void Destroy(bool destroyingWorld)
         {
+            GodotFrooxEngineRunner.RemoveUpdater(this);
             BoneSource.QueueFree();
             base.Destroy(destroyingWorld);
+        }
+        public void TickUpdate(float delta)
+        {
+            var bones = Owner.Bones;
+            var max = bones.Count;
+            for (var i = 0; i < _boneCount; i++)
+            {
+                if (i > max) return;
+                var transform = ((SlotConnector) Owner.Bones[i]?.Connector)?.ForceGetSpatial().GlobalTransform ?? ((WorldConnector)Owner.World.Connector).SlotRoot.Transform;
+                BoneSource.SetBonePose(i, transform);
+            }
         }
     }
 }

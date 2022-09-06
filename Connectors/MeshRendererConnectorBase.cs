@@ -20,7 +20,7 @@ namespace GodotNeos.Connectors
 				if (Instance == null || !Object.IsInstanceValid(Instance))
 				{
 					Instance = new MeshInstance();
-					attachedSpatial.AddChild(Instance);
+					AttachedSpatial.AddChild(Instance);
 					//gameObject.layer = base.attachedGameObject.layer;
 					OnAttachRenderer();
 					Instance.Mesh = Owner.Mesh.Asset.GetGodot();
@@ -41,7 +41,8 @@ namespace GodotNeos.Connectors
 						{
 							for (var i = 0; i < Owner.Materials.Count; i++)
 							{
-								Instance.SetSurfaceMaterial(i, mat);
+								Instance.CallDeferred("set_surface_material", i, mat);
+								//Instance.SetSurfaceMaterial(i, mat);
 								//unityMaterials[i] = base.Owner.Materials[i]?.Asset.GetUnity(material);
 							}
 							materialCount = Owner.Materials.Count;

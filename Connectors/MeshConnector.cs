@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BaseX;
 using FrooxEngine;
 using Godot;
@@ -13,12 +14,13 @@ namespace GodotNeos.Connectors
 		private Action _uploadAction;
 		private AssetIntegrated _onLoaded;
 		public static volatile int MeshDataCount;
+		public List<Transform> BindPoses = new List<Transform>();
 		public ArrayMesh Mesh => _mesh;
 		
 		public void UpdateMeshData(MeshX meshx, MeshUploadHint uploadHint, BoundingBox bounds, AssetIntegrated onLoaded)
 		{
 			if (_mesh == null) _mesh = new ArrayMesh();
-			meshx.ToGodot(ref _mesh);
+			meshx.ToGodot(ref _mesh, ref BindPoses);
 			_uploadAction = _uploadAction ?? Upload;
 			_uploadHint = uploadHint;
 			_bounds = bounds;

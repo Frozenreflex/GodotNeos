@@ -47,6 +47,7 @@ namespace GodotNeos.Connectors
 		private void GenerateSpatial()
 		{
 			GeneratedSpatial = new Spatial();
+			GeneratedSpatial.Name = Owner.Name.GetUniqueName();
 			UpdateParent();
 			UpdateLayer();
 			SetData();
@@ -56,16 +57,16 @@ namespace GodotNeos.Connectors
 			if (_lastParent == Owner.Parent && !Owner.IsRootSlot) return;
 			_lastParent = Owner.Parent;
 			parentConnector?.FreeSpatial();
-			Spatial Spatial;
+			Spatial spatial;
 			if (Owner.Parent != null)
 			{
 				parentConnector = (SlotConnector)Owner.Parent.Connector;
-				Spatial = parentConnector.RequestSpatial();
+				spatial = parentConnector.RequestSpatial();
 				GeneratedSpatial?.GetParent()?.RemoveChild(GeneratedSpatial);
 			}
 			else
-				Spatial = ((WorldConnector) Owner.World.Connector).WorldRoot;
-			Spatial.AddChild(GeneratedSpatial);
+				spatial = ((WorldConnector) Owner.World.Connector).SlotRoot;
+			spatial.AddChild(GeneratedSpatial);
 		}
 		private void UpdateLayer()
 		{
