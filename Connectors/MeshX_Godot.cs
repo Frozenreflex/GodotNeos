@@ -9,7 +9,6 @@ namespace GodotNeos.Connectors
 {
     public static class MeshX_GodotExtensions
     {
-        private static int _count;
         public static void ToGodot(this MeshX meshx, ref ArrayMesh mesh, ref List<Transform> bindPoses)
         {
             var count = mesh.GetSurfaceCount();
@@ -19,10 +18,10 @@ namespace GodotNeos.Connectors
             {
                 var submesh = meshx.GetSubmesh(i);
                 var meshArray = new Array();
+                meshArray.Resize((int) Mesh.ArrayType.Max);
                 if (submesh is TriangleSubmesh triangles)
                 {
                     var vertCount = triangles.IndicieCount;
-                    meshArray.Resize((int) Mesh.ArrayType.Max);
                     var pos = new Vector3[vertCount];
                     var uv0s = new Vector2[vertCount];
                     var uv1s = new Vector2[vertCount];

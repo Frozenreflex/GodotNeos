@@ -85,7 +85,8 @@ namespace GodotNeos.Connectors
             var max = bones.Count;
             for (var i = 0; i < _boneCount; i++)
             {
-                if (i > max) return;
+                if (i > max) break;
+                //todo: this is bad
                 var transform = ((SlotConnector) Owner.Bones[i]?.Connector)?.ForceGetSpatial().GlobalTransform ?? ((WorldConnector)Owner.World.Connector).SlotRoot.Transform;
                 BoneSource.SetBonePose(i, transform);
             }

@@ -84,11 +84,9 @@ namespace GodotNeos.Drivers
 				Input.MouseMode = _lastLockPosition.HasValue
 					? Input.MouseModeEnum.Captured
 					: Input.MouseModeEnum.Hidden;
-				GD.Print(Input.MouseMode.ToString());
 				return;
 			}
 			Input.MouseMode = Input.MouseModeEnum.Visible;
-			GD.Print(Input.MouseMode.ToString());
 			if (lastLockPosition2.HasValue) Input.WarpMousePosition(((float2) lastLockPosition2.Value).ToGodot());
 		}
 	}
