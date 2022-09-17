@@ -20,7 +20,7 @@ using World = FrooxEngine.World;
 
 namespace GodotNeos.Scripts
 {
-	public class GodotFrooxEngineRunner : Node
+	public partial class GodotFrooxEngineRunner : Node
 	{
 		[Export]
 		private Godot.Material Placeholder;
@@ -30,15 +30,15 @@ namespace GodotNeos.Scripts
 		private float _textureSizeRatio;
 		private InternalResource _resources;
 		private World _userspace;
-		public static Spatial Root;
+		public static Node3D Root;
 		public static Godot.Material PlaceholderMaterial;
-		private bool _engineInitialized = false;
-		private Stopwatch stopwatch = new Stopwatch();
-		private List<World> _worlds = new List<World>();
-		private Stopwatch _framerateStopwatch = new Stopwatch();
-		private Stopwatch _externalStopwatch = new Stopwatch();
+		private bool _engineInitialized;
+		private Stopwatch stopwatch = new();
+		private List<World> _worlds = new();
+		private Stopwatch _framerateStopwatch = new();
+		private Stopwatch _externalStopwatch = new();
 		private int _framerateCounter;
-		public readonly List<IUpdater> Updaters = new List<IUpdater>();
+		public readonly List<IUpdater> Updaters = new();
 		public static GodotFrooxEngineRunner Instance;
 
 		private Engine _engine;
@@ -58,7 +58,7 @@ namespace GodotNeos.Scripts
 				GD.Print(t.Name);
 			}
 			*/
-			Root = GetParent() as Spatial;
+			Root = GetParent() as Node3D;
 			PlaceholderMaterial = Placeholder;
 			/*
 			var lib = Environment.GetEnvironmentVariable("LD_LIBRARY_PATH");
@@ -170,9 +170,9 @@ namespace GodotNeos.Scripts
 			}
 			var keyboardDriver = new KeyboardDriver();
 			keyboardDriver.Name = "KeyboardDriver";
+			Root.AddChild(keyboardDriver);
 			Root.CallDeferred("add_child", keyboardDriver);
 			_engine.InputInterface.RegisterKeyboardDriver(keyboardDriver);
-			//root.AddChild(keyboardDriver);
 			var mouseDriver = new MouseDriver();
 			mouseDriver.Name = "MouseDriver";
 			Root.CallDeferred("add_child", mouseDriver);
@@ -186,7 +186,7 @@ namespace GodotNeos.Scripts
 		private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e) =>
 			GD.PrintErr("Unhandled Exception!\n" + e?.ExceptionObject);
 
-		public override void _Process(float delta)
+		public override void _Process(double delta)
 		{
 			if (!_engineInitialized) return;
 			stopwatch.Restart();
@@ -227,15 +227,15 @@ namespace GodotNeos.Scripts
 				_infoConnector.RenderTime = -1f;
 				if (_infoConnector != null)
 				{
-					_infoConnector.ImmediateFPS = 1f / delta;
+					_infoConnector.ImmediateFPS = 1f / (float)delta;
 				}
-				var screen = OS.GetScreenSize();
+				var screen = DisplayServer.ScreenGetSize();
 				_engine.InputInterface.UpdateWindowResolution(new int2((int)screen.x, (int)screen.y));
 				_engine.RunUpdateLoop(6);
 				var focusedWorld = _engine.WorldManager.FocusedWorld;
 				if (focusedWorld != null)
 				{
-					var vR_Active = _engine.InputInterface.VR_Active;
+					var VR_Active = _engine.InputInterface.VR_Active;
 					_engine.WorldManager.GetWorlds(_worlds);
 					foreach (var world in _worlds)
 					{
@@ -244,7 +244,7 @@ namespace GodotNeos.Scripts
 							continue;
 							*/
 						var obj = ((WorldConnector)world.Connector).SlotRoot;
-						obj.Translation = -world.LocalUserGlobalPosition.ToGodot();
+						obj.Position = -world.LocalUserGlobalPosition.ToGodot();
 						obj.Rotation = world.LocalUserGlobalRotation.ToGodot().GetEuler();
 						obj.Scale = world.LocalUserGlobalScale.ToGodot();
 					}
@@ -274,7 +274,7 @@ namespace GodotNeos.Scripts
 					}
 				}
 				*/
-				foreach (var updater in Updaters) updater.TickUpdate(delta);
+				foreach (var updater in Updaters) updater.TickUpdate((float)delta);
 			}
 			catch (Exception ex2)
 			{

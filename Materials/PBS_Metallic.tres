@@ -1,121 +1,126 @@
-[gd_resource type="VisualShader" load_steps=19 format=2]
+[gd_resource type="VisualShader" load_steps=23 format=3 uid="uid://b1yxlnaw5ewuh"]
 
-[sub_resource type="VisualShaderNodeVectorDecompose" id=1]
+[sub_resource type="VisualShaderNodeVectorDecompose" id="1"]
+default_input_values = [0, Quaternion(0, 0, 0, 0)]
+op_type = 2
 
-[sub_resource type="VisualShaderNodeScalarOp" id=2]
+[sub_resource type="VisualShaderNodeFloatOp" id="2"]
 operator = 2
 
-[sub_resource type="VisualShaderNodeScalarOp" id=3]
-default_input_values = [ 0, 1.0, 1, 0.0 ]
+[sub_resource type="VisualShaderNodeFloatOp" id="3"]
+default_input_values = [0, 1.0, 1, 0.0]
 operator = 1
 
-[sub_resource type="VisualShaderNodeScalarUniform" id=4]
-uniform_name = "Glossiness"
+[sub_resource type="VisualShaderNodeFloatParameter" id="4"]
+parameter_name = "Glossiness"
 hint = 1
 default_value_enabled = true
 default_value = 0.5
 
-[sub_resource type="VisualShaderNodeScalarOp" id=5]
+[sub_resource type="VisualShaderNodeFloatOp" id="5"]
 operator = 2
 
-[sub_resource type="VisualShaderNodeColorUniform" id=6]
-uniform_name = "EmissionColor"
+[sub_resource type="VisualShaderNodeColorParameter" id="6"]
+parameter_name = "EmissionColor"
 default_value_enabled = true
-default_value = Color( 0, 0, 0, 0 )
+default_value = Color(0, 0, 0, 0)
 
-[sub_resource type="VisualShaderNodeTextureUniform" id=7]
-uniform_name = "EmissionMap"
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="7"]
+parameter_name = "EmissionMap"
 texture_type = 1
 
-[sub_resource type="VisualShaderNodeVectorOp" id=8]
+[sub_resource type="VisualShaderNodeVectorOp" id="8"]
 operator = 2
 
-[sub_resource type="VisualShaderNodeScalarUniform" id=9]
-uniform_name = "BumpScale"
+[sub_resource type="VisualShaderNodeFloatParameter" id="9"]
+parameter_name = "BumpScale"
 hint = 1
 default_value_enabled = true
 default_value = 1.0
 
-[sub_resource type="VisualShaderNodeTextureUniform" id=10]
-uniform_name = "BumpMap"
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="10"]
+parameter_name = "BumpMap"
 texture_type = 2
 
-[sub_resource type="VisualShaderNodeColorUniform" id=11]
-uniform_name = "Color"
+[sub_resource type="VisualShaderNodeColorParameter" id="11"]
+parameter_name = "Color"
 default_value_enabled = true
 
-[sub_resource type="VisualShaderNodeTextureUniform" id=12]
-uniform_name = "MainTex"
-texture_type = 1
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_svoti"]
+source = 5
 
-[sub_resource type="VisualShaderNodeInput" id=13]
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ayvsg"]
+source = 5
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_bq70y"]
 input_name = "uv"
 
-[sub_resource type="VisualShaderNodeColorOp" id=14]
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_f1dps"]
+source = 5
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_lfnrd"]
+source = 5
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="12"]
+parameter_name = "MainTexdec"
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeColorOp" id="14"]
 operator = 4
 
-[sub_resource type="VisualShaderNodeScalarOp" id=15]
+[sub_resource type="VisualShaderNodeFloatOp" id="15"]
 operator = 2
 
-[sub_resource type="VisualShaderNodeScalarUniform" id=16]
-uniform_name = "Cutoff"
+[sub_resource type="VisualShaderNodeFloatParameter" id="16"]
+parameter_name = "Cutoff"
 hint = 1
 default_value_enabled = true
 default_value = 0.5
 
-[sub_resource type="VisualShaderNodeScalarUniform" id=17]
-uniform_name = "Metallic"
+[sub_resource type="VisualShaderNodeFloatParameter" id="17"]
+parameter_name = "Metallic"
 hint = 1
 default_value_enabled = true
 
-[sub_resource type="VisualShaderNodeTextureUniform" id=18]
-uniform_name = "MetallicGlossMap"
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="18"]
+parameter_name = "MetallicGlossMap"
 texture_type = 1
 
 [resource]
 code = "shader_type spatial;
-render_mode specular_schlick_ggx, async_visible;
-
-uniform vec4 Color : hint_color = vec4(1.000000, 1.000000, 1.000000, 1.000000);
-uniform sampler2D MainTex : hint_albedo;
-uniform sampler2D MetallicGlossMap : hint_albedo;
+uniform vec4 Color : source_color = vec4(1.000000, 1.000000, 1.000000, 1.000000);
+uniform sampler2D MainTexdec : source_color;
+uniform sampler2D MetallicGlossMap : source_color;
 uniform float Metallic : hint_range(0, 1) = 0;
 uniform float Glossiness : hint_range(0, 1) = 0.5;
-uniform vec4 EmissionColor : hint_color = vec4(0.000000, 0.000000, 0.000000, 0.000000);
-uniform sampler2D EmissionMap : hint_albedo;
+uniform vec4 EmissionColor : source_color = vec4(0.000000, 0.000000, 0.000000, 0.000000);
+uniform sampler2D EmissionMap : source_color;
 uniform sampler2D BumpMap : hint_normal;
 uniform float BumpScale : hint_range(0, 1) = 1;
 uniform float Cutoff : hint_range(0, 1) = 0.5;
 
 
 
-void vertex() {
-// Output:0
-
-}
-
 void fragment() {
-// ColorUniform:2
-	vec3 n_out2p0 = Color.rgb;
-	float n_out2p1 = Color.a;
+// ColorParameter:2
+	vec4 n_out2p0 = Color;
 
-// Input:4
-	vec3 n_out4p0 = vec3(UV, 0.0);
 
-// TextureUniform:3
-	vec3 n_out3p0;
-	float n_out3p1;
-	{
-		vec4 n_tex_read = texture(MainTex, n_out4p0.xy);
-		n_out3p0 = n_tex_read.rgb;
-		n_out3p1 = n_tex_read.a;
-	}
+// Input:22
+	vec2 n_out22p0 = UV;
 
-// ColorOp:5
+
+
+	vec4 n_out21p0;
+// Texture2D:21
+	n_out21p0 = texture(MainTexdec, n_out22p0);
+
+
 	vec3 n_out5p0;
+// ColorOp:5
 	{
-		float base = n_out2p0.x;
-		float blend = n_out3p0.x;
+		float base = vec3(n_out2p0.xyz).x;
+		float blend = vec3(n_out21p0.xyz).x;
 		if (base < 0.5) {
 			n_out5p0.x = 2.0 * base * blend;
 		} else {
@@ -123,8 +128,8 @@ void fragment() {
 		}
 	}
 	{
-		float base = n_out2p0.y;
-		float blend = n_out3p0.y;
+		float base = vec3(n_out2p0.xyz).y;
+		float blend = vec3(n_out21p0.xyz).y;
 		if (base < 0.5) {
 			n_out5p0.y = 2.0 * base * blend;
 		} else {
@@ -132,8 +137,8 @@ void fragment() {
 		}
 	}
 	{
-		float base = n_out2p0.z;
-		float blend = n_out3p0.z;
+		float base = vec3(n_out2p0.xyz).z;
+		float blend = vec3(n_out21p0.xyz).z;
 		if (base < 0.5) {
 			n_out5p0.z = 2.0 * base * blend;
 		} else {
@@ -141,69 +146,74 @@ void fragment() {
 		}
 	}
 
-// ScalarOp:6
-	float n_out6p0 = n_out2p1 * n_out3p1;
 
-// TextureUniform:9
-	vec3 n_out9p0;
-	float n_out9p1;
-	{
-		vec4 n_tex_read = texture(MetallicGlossMap, n_out4p0.xy);
-		n_out9p0 = n_tex_read.rgb;
-		n_out9p1 = n_tex_read.a;
-	}
+// FloatOp:6
+	float n_in6p0 = 0.00000;
+	float n_in6p1 = 0.00000;
+	float n_out6p0 = n_in6p0 * n_in6p1;
+
+
+
+	vec4 n_out20p0;
+// Texture2D:20
+	n_out20p0 = texture(MetallicGlossMap, n_out22p0);
+
 
 // VectorDecompose:10
-	float n_out10p0 = n_out9p0.x;
-	float n_out10p1 = n_out9p0.y;
-	float n_out10p2 = n_out9p0.z;
+	float n_out10p0 = n_out20p0.x;
+	float n_out10p1 = n_out20p0.y;
+	float n_out10p2 = n_out20p0.z;
+	float n_out10p3 = n_out20p0.w;
 
-// ScalarUniform:8
+
+// FloatParameter:8
 	float n_out8p0 = Metallic;
 
-// ScalarOp:11
+
+// FloatOp:11
 	float n_out11p0 = n_out10p0 * n_out8p0;
 
-// ScalarOp:12
-	float n_in12p0 = 1.00000;
-	float n_out12p0 = n_in12p0 - n_out9p1;
 
-// ScalarUniform:13
+// FloatOp:12
+	float n_in12p0 = 1.00000;
+	float n_out12p0 = n_in12p0 - n_out10p3;
+
+
+// FloatParameter:13
 	float n_out13p0 = Glossiness;
 
-// ScalarOp:14
+
+// FloatOp:14
 	float n_out14p0 = n_out12p0 * n_out13p0;
 
-// ColorUniform:15
-	vec3 n_out15p0 = EmissionColor.rgb;
-	float n_out15p1 = EmissionColor.a;
 
-// TextureUniform:16
-	vec3 n_out16p0;
-	float n_out16p1;
-	{
-		vec4 n_tex_read = texture(EmissionMap, n_out4p0.xy);
-		n_out16p0 = n_tex_read.rgb;
-		n_out16p1 = n_tex_read.a;
-	}
+// ColorParameter:15
+	vec4 n_out15p0 = EmissionColor;
+
+
+
+	vec4 n_out23p0;
+// Texture2D:23
+	n_out23p0 = texture(EmissionMap, n_out22p0);
+
 
 // VectorOp:17
-	vec3 n_out17p0 = n_out15p0 * n_out16p0;
+	vec3 n_out17p0 = vec3(n_out15p0.xyz) * vec3(n_out23p0.xyz);
 
-// TextureUniform:19
-	vec3 n_out19p0;
-	float n_out19p1;
-	{
-		vec4 n_tex_read = texture(BumpMap, n_out4p0.xy);
-		n_out19p0 = n_tex_read.rgb;
-		n_out19p1 = n_tex_read.a;
-	}
 
-// ScalarUniform:18
+
+	vec4 n_out24p0;
+// Texture2D:24
+	n_out24p0 = texture(BumpMap, n_out22p0);
+
+
+// FloatParameter:18
 	float n_out18p0 = BumpScale;
 
-// ScalarUniform:7
+
+// FloatParameter:7
 	float n_out7p0 = Cutoff;
+
 
 // Output:0
 	ALBEDO = n_out5p0;
@@ -211,52 +221,56 @@ void fragment() {
 	METALLIC = n_out11p0;
 	ROUGHNESS = n_out14p0;
 	EMISSION = n_out17p0;
-	NORMALMAP = n_out19p0;
-	NORMALMAP_DEPTH = n_out18p0;
-	ALPHA_SCISSOR = n_out7p0;
+	NORMAL = vec3(n_out24p0.xyz);
+	NORMAL_MAP = vec3(n_out18p0);
+	BACKLIGHT = vec3(n_out7p0);
 
-}
-
-void light() {
-// Output:0
 
 }
 "
-graph_offset = Vector2( -1139.32, -154.986 )
-nodes/fragment/2/node = SubResource( 11 )
-nodes/fragment/2/position = Vector2( -680, 80 )
-nodes/fragment/3/node = SubResource( 12 )
-nodes/fragment/3/position = Vector2( -520, 280 )
-nodes/fragment/4/node = SubResource( 13 )
-nodes/fragment/4/position = Vector2( -1580, 320 )
-nodes/fragment/5/node = SubResource( 14 )
-nodes/fragment/5/position = Vector2( -240, 120 )
-nodes/fragment/6/node = SubResource( 15 )
-nodes/fragment/6/position = Vector2( -240, 240 )
-nodes/fragment/7/node = SubResource( 16 )
-nodes/fragment/7/position = Vector2( 40, 1000 )
-nodes/fragment/8/node = SubResource( 17 )
-nodes/fragment/8/position = Vector2( -740, 700 )
-nodes/fragment/9/node = SubResource( 18 )
-nodes/fragment/9/position = Vector2( -740, 500 )
-nodes/fragment/10/node = SubResource( 1 )
-nodes/fragment/10/position = Vector2( -520, 520 )
-nodes/fragment/11/node = SubResource( 2 )
-nodes/fragment/11/position = Vector2( -300, 540 )
-nodes/fragment/12/node = SubResource( 3 )
-nodes/fragment/12/position = Vector2( -300, 680 )
-nodes/fragment/13/node = SubResource( 4 )
-nodes/fragment/13/position = Vector2( -740, 940 )
-nodes/fragment/14/node = SubResource( 5 )
-nodes/fragment/14/position = Vector2( -80, 680 )
-nodes/fragment/15/node = SubResource( 6 )
-nodes/fragment/15/position = Vector2( -760, -300 )
-nodes/fragment/16/node = SubResource( 7 )
-nodes/fragment/16/position = Vector2( -680, -120 )
-nodes/fragment/17/node = SubResource( 8 )
-nodes/fragment/17/position = Vector2( -320, -80 )
-nodes/fragment/18/node = SubResource( 9 )
-nodes/fragment/18/position = Vector2( -480, 1340 )
-nodes/fragment/19/node = SubResource( 10 )
-nodes/fragment/19/position = Vector2( -660, 1160 )
-nodes/fragment/connections = PoolIntArray( 4, 0, 3, 0, 2, 0, 5, 0, 3, 0, 5, 1, 5, 0, 0, 0, 2, 1, 6, 0, 3, 1, 6, 1, 6, 0, 0, 1, 7, 0, 0, 18, 4, 0, 9, 0, 9, 0, 10, 0, 10, 0, 11, 0, 8, 0, 11, 1, 11, 0, 0, 2, 9, 1, 12, 1, 12, 0, 14, 0, 13, 0, 14, 1, 14, 0, 0, 3, 4, 0, 16, 0, 15, 0, 17, 0, 16, 0, 17, 1, 17, 0, 0, 5, 4, 0, 19, 0, 19, 0, 0, 8, 18, 0, 0, 9 )
+graph_offset = Vector2(-1276.71, -173.213)
+nodes/fragment/2/node = SubResource("11")
+nodes/fragment/2/position = Vector2(-680, 80)
+nodes/fragment/3/node = SubResource("12")
+nodes/fragment/3/position = Vector2(-1360, 300)
+nodes/fragment/5/node = SubResource("14")
+nodes/fragment/5/position = Vector2(-240, 120)
+nodes/fragment/6/node = SubResource("15")
+nodes/fragment/6/position = Vector2(-240, 240)
+nodes/fragment/7/node = SubResource("16")
+nodes/fragment/7/position = Vector2(40, 1000)
+nodes/fragment/8/node = SubResource("17")
+nodes/fragment/8/position = Vector2(-960, 740)
+nodes/fragment/9/node = SubResource("18")
+nodes/fragment/9/position = Vector2(-1800, 480)
+nodes/fragment/10/node = SubResource("1")
+nodes/fragment/10/position = Vector2(-1140, 560)
+nodes/fragment/11/node = SubResource("2")
+nodes/fragment/11/position = Vector2(-300, 540)
+nodes/fragment/12/node = SubResource("3")
+nodes/fragment/12/position = Vector2(-300, 680)
+nodes/fragment/13/node = SubResource("4")
+nodes/fragment/13/position = Vector2(-680, 1000)
+nodes/fragment/14/node = SubResource("5")
+nodes/fragment/14/position = Vector2(-80, 680)
+nodes/fragment/15/node = SubResource("6")
+nodes/fragment/15/position = Vector2(-680, -300)
+nodes/fragment/16/node = SubResource("7")
+nodes/fragment/16/position = Vector2(-1380, -200)
+nodes/fragment/17/node = SubResource("8")
+nodes/fragment/17/position = Vector2(-320, -80)
+nodes/fragment/18/node = SubResource("9")
+nodes/fragment/18/position = Vector2(-480, 1340)
+nodes/fragment/19/node = SubResource("10")
+nodes/fragment/19/position = Vector2(-1280, 1180)
+nodes/fragment/20/node = SubResource("VisualShaderNodeTexture_svoti")
+nodes/fragment/20/position = Vector2(-1360, 580)
+nodes/fragment/21/node = SubResource("VisualShaderNodeTexture_ayvsg")
+nodes/fragment/21/position = Vector2(-840, 360)
+nodes/fragment/22/node = SubResource("VisualShaderNodeInput_bq70y")
+nodes/fragment/22/position = Vector2(-1840, 340)
+nodes/fragment/23/node = SubResource("VisualShaderNodeTexture_f1dps")
+nodes/fragment/23/position = Vector2(-920, 0)
+nodes/fragment/24/node = SubResource("VisualShaderNodeTexture_lfnrd")
+nodes/fragment/24/position = Vector2(-800, 1280)
+nodes/fragment/connections = PackedInt32Array(2, 0, 5, 0, 5, 0, 0, 0, 6, 0, 0, 1, 7, 0, 0, 18, 10, 0, 11, 0, 8, 0, 11, 1, 11, 0, 0, 2, 12, 0, 14, 0, 13, 0, 14, 1, 14, 0, 0, 3, 15, 0, 17, 0, 17, 0, 0, 5, 18, 0, 0, 9, 9, 0, 20, 2, 20, 0, 10, 0, 3, 0, 21, 2, 21, 0, 5, 1, 22, 0, 21, 0, 22, 0, 20, 0, 16, 0, 23, 2, 23, 0, 17, 1, 22, 0, 23, 0, 19, 0, 24, 2, 24, 0, 0, 8, 22, 0, 24, 0, 10, 3, 12, 1)

@@ -3,25 +3,28 @@ using System.Collections.Generic;
 using BaseX;
 using FrooxEngine;
 using Godot;
-using Shader = FrooxEngine.Shader;
 
 namespace GodotNeos.Connectors
 {
     public class MaterialConnector : AssetConnector, IMaterialConnector
     {
         private string[] _properties;
-        private Godot.ShaderMaterial _material;
+        private ShaderMaterial _material;
         private Godot.Shader _shader;
+        private FrooxEngine.Shader _targetShader;
         
         public void Initialize(Asset asset)
         {
+            base.Initialize(asset);
+            _material = new ShaderMaterial();
         }
         public override void Unload()
         {
+            _material?.Free();
         }
         private void SetParam(int property, object value)
         {
-            _material.SetShaderParam(_properties[property], value);
+            _material.SetShaderParameter(_properties[property], (Variant)value);
         }
         public void SetFloat(int property, float value) => SetParam(property, value);
 
@@ -38,9 +41,9 @@ namespace GodotNeos.Connectors
         public void SetMatrix(int property, in float4x4 matrix)
         {
         }
-        public void SetTexture(int property, ITexture texture)
-        {
-        }
+        public void SetTexture(int property, ITexture texture) =>
+            SetParam(property, ((TextureConnector) texture?.Connector)?.Texture);
+
         public void SetDebug(bool debug, string tag)
         {
         }
@@ -74,8 +77,10 @@ namespace GodotNeos.Connectors
                 
             }
         }
-        public void ApplyChanges(Shader shader, AssetIntegrated onDone)
+        public void ApplyChanges(FrooxEngine.Shader shader, AssetIntegrated onDone)
         {
+            _targetShader = shader;
+            _shader = _targetShader.GetRealShader();
         }
     }
 }

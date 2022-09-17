@@ -9,7 +9,7 @@ using Path = System.IO.Path;
 
 namespace GodotNeos.Connectors
 {
-    public class InternalResource : Node, IInternalResource
+    public partial class InternalResource : Node, IInternalResource
     {
         private struct LoadRequest
         {
@@ -18,11 +18,11 @@ namespace GodotNeos.Connectors
             public TaskCompletionSource<string> text;
         }
 
-        private Queue<LoadRequest> loadRequests = new Queue<LoadRequest>();
+        private Queue<LoadRequest> loadRequests = new();
 
         private bool hasRequests;
 
-        public override void _Process(float delta)
+        public override void _Process(double delta)
         {
             if (!hasRequests)
             {

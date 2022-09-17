@@ -8,24 +8,24 @@ namespace GodotNeos.Connectors
 	{
 		public World Owner { get; private set; }
 		//the main root of the world, only SlotRoot and MiscRoot get parented under this
-		public Spatial WorldRoot { get; private set; }
-		//all slots and most associated connectors get parented under here, this spatial gets moved with the camera
-		public Spatial SlotRoot { get; private set; }
+		public Node3D WorldRoot { get; private set; }
+		//all slots and most associated connectors get parented under here, this Node3D gets moved with the camera
+		public Node3D SlotRoot { get; private set; }
 		//any misc connectors that need to use global transforms go under here so they don't get moved by the camera
-		public Spatial MiscRoot { get; private set; }
+		public Node3D MiscRoot { get; private set; }
 
 		public void Initialize(World owner)
 		{
 			Owner = owner;
 			var worldManagerConnector = Owner.WorldManager.Connector as WorldManagerConnector;
-			WorldRoot = new Spatial();
+			WorldRoot = new Node3D();
 			WorldRoot.Name = $"World {owner.Name}".GetUniqueName();
 			//WorldRoot.Hide();
 			worldManagerConnector.Root.AddChild(WorldRoot);
-			SlotRoot = new Spatial();
+			SlotRoot = new Node3D();
 			SlotRoot.Name = $"Slots".GetUniqueName();
 			WorldRoot.CallDeferred("add_child", SlotRoot);
-			MiscRoot = new Spatial();
+			MiscRoot = new Node3D();
 			MiscRoot.Name = $"Misc".GetUniqueName();
 			WorldRoot.CallDeferred("add_child", MiscRoot);
 			//WorldRoot.Transform = Transform.Identity;

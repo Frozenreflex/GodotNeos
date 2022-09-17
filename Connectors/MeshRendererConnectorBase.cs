@@ -8,7 +8,7 @@ namespace GodotNeos.Connectors
 {
 	public class MeshRendererConnectorBase<T> : ComponentConnector<T> where T : MeshRenderer
 	{
-		public MeshInstance Instance;
+		public MeshInstance3D Instance;
 		private Material[] _materials;
 		protected bool meshWasChanged { get; private set; }
 		protected int materialCount { get; private set; }
@@ -19,8 +19,8 @@ namespace GodotNeos.Connectors
 			{
 				if (Instance == null || !Object.IsInstanceValid(Instance))
 				{
-					Instance = new MeshInstance();
-					AttachedSpatial.AddChild(Instance);
+					Instance = new MeshInstance3D();
+					AttachedNode3D.AddChild(Instance);
 					//gameObject.layer = base.attachedGameObject.layer;
 					OnAttachRenderer();
 					Instance.Mesh = Owner.Mesh.Asset.GetGodot();
@@ -37,7 +37,7 @@ namespace GodotNeos.Connectors
 					//Material material = (Owner.IsLocalElement ? MaterialConnector.InvisibleMaterial : MaterialConnector.NullMaterial);
 					if (Owner.Materials.Count > 0 && Instance.Mesh != null)
 					{
-						if (Instance.GetSurfaceMaterialCount() > 0)
+						if (Instance.GetSurfaceOverrideMaterialCount() > 0)
 						{
 							for (var i = 0; i < Owner.Materials.Count; i++)
 							{

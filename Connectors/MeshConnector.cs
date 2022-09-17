@@ -14,7 +14,7 @@ namespace GodotNeos.Connectors
 		private Action _uploadAction;
 		private AssetIntegrated _onLoaded;
 		public static volatile int MeshDataCount;
-		public List<Transform> BindPoses = new List<Transform>();
+		public List<Transform3D> BindPoses = new();
 		public ArrayMesh Mesh => _mesh;
 		
 		public void UpdateMeshData(MeshX meshx, MeshUploadHint uploadHint, BoundingBox bounds, AssetIntegrated onLoaded)

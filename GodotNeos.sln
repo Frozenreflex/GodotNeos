@@ -1,6 +1,6 @@
 ﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GodotNeos", "GodotNeos.csproj", "{D4DA019D-7742-45DF-87E2-2178462ECFEB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GodotNeos", "GodotNeos.csproj", "{8A3381FE-3928-48E1-A8D8-37491A76E177}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -9,11 +9,11 @@ Global
 	ExportRelease|Any CPU = ExportRelease|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{D4DA019D-7742-45DF-87E2-2178462ECFEB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D4DA019D-7742-45DF-87E2-2178462ECFEB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D4DA019D-7742-45DF-87E2-2178462ECFEB}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
-		{D4DA019D-7742-45DF-87E2-2178462ECFEB}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
-		{D4DA019D-7742-45DF-87E2-2178462ECFEB}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
-		{D4DA019D-7742-45DF-87E2-2178462ECFEB}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+		{8A3381FE-3928-48E1-A8D8-37491A76E177}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A3381FE-3928-48E1-A8D8-37491A76E177}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A3381FE-3928-48E1-A8D8-37491A76E177}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{8A3381FE-3928-48E1-A8D8-37491A76E177}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{8A3381FE-3928-48E1-A8D8-37491A76E177}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{8A3381FE-3928-48E1-A8D8-37491A76E177}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
 	EndGlobalSection
 EndGlobal

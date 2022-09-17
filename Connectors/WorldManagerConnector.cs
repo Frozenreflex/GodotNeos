@@ -10,14 +10,14 @@ namespace GodotNeos.Connectors
 {
 	public class WorldManagerConnector : IWorldManagerConnector
 	{
-		public Spatial Root { get; private set; }
+		public Node3D Root { get; private set; }
 
 		public async Task Initialize(WorldManager owner)
 		{
-			Root = new Spatial();
+			Root = new Node3D();
 			Root.Name = "NEOS";
 			GodotFrooxEngineRunner.Root.CallDeferred("add_child", Root);;
-			Root.Transform = Transform.Identity;
+			Root.Transform = Transform3D.Identity;
 		}
 
 		public void WorldAdded(World world)

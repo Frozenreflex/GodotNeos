@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using BaseX;
 using CodeX;
@@ -8,42 +10,34 @@ namespace GodotNeos.Connectors
 {
     public static class Converters
     {
-        public static Color ToGodot(this color v) => new Color(v.r, v.g, v.b, v.a);
-        public static Quat ToGodot(this floatQ v) => new Quat(v.x, v.y, v.z, v.w);
-        public static Vector3 ToGodot(this float3 v) => new Vector3(v.x, v.y, v.z);
-        public static Vector2 ToGodot(this float2 v) => new Vector2(v.x, v.y);
-        public static float2 ToNeos(this Vector2 v) => new float2(v.x, v.y);
-        public static TextureFormat ToNeos(Image.Format format)
-        {
-            switch (format)
+        public static Color ToGodot(this color v) => new(v.r, v.g, v.b, v.a);
+        public static Quaternion ToGodot(this floatQ v) => new(v.x, v.y, v.z, v.w);
+        public static Vector3 ToGodot(this float3 v) => new(v.x, v.y, v.z);
+        public static Vector2 ToGodot(this float2 v) => new(v.x, v.y);
+        public static float2 ToNeos(this Vector2 v) => new(v.x, v.y);
+
+        private static readonly Dictionary<TextureFormat, Image.Format> _toGodotFormats =
+            new()
             {
-                case Image.Format.Rgb8:
-                    return TextureFormat.RGB24;
-                case Image.Format.Rgba8:
-                    return TextureFormat.RGBA32;
-                case Image.Format.Rgba4444:
-                    return TextureFormat.RGBAHalf;
-                case Image.Format.Rgbaf:
-                    return TextureFormat.RGBAFloat;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(format), format, null);
-            }
+                {TextureFormat.RGB24, Image.Format.Rgb8},
+                {TextureFormat.RGBA32, Image.Format.Rgba8},
+                {TextureFormat.RGBAHalf, Image.Format.Rgba4444},
+                {TextureFormat.RGBAFloat, Image.Format.Rgbaf},
+                {TextureFormat.BC1, Image.Format.Dxt1},
+                {TextureFormat.BC2, Image.Format.Dxt3},
+                {TextureFormat.BC3, Image.Format.Dxt5}
+            };
+        private static readonly Dictionary<Image.Format, TextureFormat> _toNeosFormats = _toGodotFormats.Values
+            .ToDictionary(value => value, value => _toGodotFormats.First(x => x.Value.Equals(value)).Key);
+        public static TextureFormat ToNeos(this Image.Format format)
+        {
+            _toNeosFormats.TryGetValue(format, out var a);
+            return a == default ? TextureFormat.Unknown : a;
         }
-        public static Image.Format ToGodot(TextureFormat format)
+        public static Image.Format ToGodot(this TextureFormat format)
         {
-            switch (format)
-            {
-                case TextureFormat.RGB24:
-                    return Image.Format.Rgb8;
-                case TextureFormat.RGBA32:
-                    return Image.Format.Rgba8;
-                case TextureFormat.RGBAHalf:
-                    return Image.Format.Rgba4444;
-                case TextureFormat.RGBAFloat:
-                    return Image.Format.Rgbaf;
-                default:
-                    return Image.Format.Max;
-            }
+            _toGodotFormats.TryGetValue(format, out var a);
+            return a == default ? Image.Format.Max : a;
         }
     }
 }

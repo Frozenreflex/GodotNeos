@@ -3,6 +3,7 @@ using BaseX;
 using FrooxEngine;
 using Godot;
 using Mesh = Godot.Mesh;
+using Shader = Godot.Shader;
 
 namespace GodotNeos.Connectors
 {
@@ -19,18 +20,18 @@ namespace GodotNeos.Connectors
             return ((MaterialConnector)material.Connector).UnityMaterial ?? nullMaterial;
         }
         */
-        public static GeometryInstance.ShadowCastingSetting ToGodot(this ShadowCastMode mode)
+        public static GeometryInstance3D.ShadowCastingSetting ToGodot(this ShadowCastMode mode)
         {
             switch (mode)
             {
                 case ShadowCastMode.Off:
-                    return GeometryInstance.ShadowCastingSetting.Off;
+                    return GeometryInstance3D.ShadowCastingSetting.Off;
                 case ShadowCastMode.On:
-                    return GeometryInstance.ShadowCastingSetting.On;
+                    return GeometryInstance3D.ShadowCastingSetting.On;
                 case ShadowCastMode.ShadowOnly:
-                    return GeometryInstance.ShadowCastingSetting.ShadowsOnly;
+                    return GeometryInstance3D.ShadowCastingSetting.ShadowsOnly;
                 case ShadowCastMode.DoubleSided:
-                    return GeometryInstance.ShadowCastingSetting.DoubleSided;
+                    return GeometryInstance3D.ShadowCastingSetting.DoubleSided;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(mode), mode, null);
             }
@@ -46,6 +47,11 @@ namespace GodotNeos.Connectors
                 default:
                     throw new ArgumentException("Unsupported Topology");
             }
+        }
+
+        public static Shader GetRealShader(this FrooxEngine.Shader shader)
+        {
+            return null;
         }
     }
 }

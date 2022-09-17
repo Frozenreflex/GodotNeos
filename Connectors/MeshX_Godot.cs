@@ -1,18 +1,18 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using BaseX;
 using Godot;
-using Godot.Collections;
 using GodotNeos.Scripts;
+using Array = Godot.Collections.Array;
 
 namespace GodotNeos.Connectors
 {
     public static class MeshX_GodotExtensions
     {
-        public static void ToGodot(this MeshX meshx, ref ArrayMesh mesh, ref List<Transform> bindPoses)
+        public static void ToGodot(this MeshX meshx, ref ArrayMesh mesh, ref List<Transform3D> bindPoses)
         {
-            var count = mesh.GetSurfaceCount();
-            for (var i = 0; i < count; i++) mesh.SurfaceRemove(0);
+            mesh.ClearSurfaces();
             var submeshes = meshx.SubmeshCount;
             for (var i = 0; i < submeshes; i++)
             {
@@ -66,16 +66,16 @@ namespace GodotNeos.Connectors
                             index++;
                         }
                     }
-                    meshArray[(int) Mesh.ArrayType.Vertex] = pos;
-                    if (meshx.HasNormals) meshArray[(int) Mesh.ArrayType.Normal] = normals;
-                    if (meshx.HasTangents) meshArray[(int) Mesh.ArrayType.Tangent] = tangents;
-                    if (meshx.HasColors) meshArray[(int) Mesh.ArrayType.Color] = colors;
-                    if (meshx.HasUV0s) meshArray[(int) Mesh.ArrayType.TexUv] = uv0s;
-                    if (meshx.HasUV1s) meshArray[(int) Mesh.ArrayType.TexUv2] = uv1s;
+                    meshArray[(int) Mesh.ArrayType.Vertex] = pos.AsSpan();
+                    if (meshx.HasNormals) meshArray[(int) Mesh.ArrayType.Normal] = normals.AsSpan();
+                    if (meshx.HasTangents) meshArray[(int) Mesh.ArrayType.Tangent] = tangents.AsSpan();
+                    if (meshx.HasColors) meshArray[(int) Mesh.ArrayType.Color] = colors.AsSpan();
+                    if (meshx.HasUV0s) meshArray[(int) Mesh.ArrayType.TexUv] = uv0s.AsSpan();
+                    if (meshx.HasUV1s) meshArray[(int) Mesh.ArrayType.TexUv2] = uv1s.AsSpan();
                     if (meshx.HasBoneBindings)
                     {
-                        meshArray[(int) Mesh.ArrayType.Bones] = bones;
-                        meshArray[(int) Mesh.ArrayType.Weights] = weights;
+                        meshArray[(int) Mesh.ArrayType.Bones] = bones.AsSpan();
+                        meshArray[(int) Mesh.ArrayType.Weights] = weights.AsSpan();
                     }
                 }
                 mesh.AddSurfaceFromArrays(submesh.Topology.ToGodot(), meshArray);
@@ -99,7 +99,7 @@ namespace GodotNeos.Connectors
                     z = new Vector3(row0.z, row1.z, row2.z),
                 };
                 var origin = new Vector3(row0.w, row1.w, row2.w);
-                var trans = new Transform(basis, origin);
+                var trans = new Transform3D(basis, origin);
                 bindPoses.Add(trans);
             }
         }

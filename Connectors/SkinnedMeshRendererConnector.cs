@@ -10,7 +10,7 @@ namespace GodotNeos.Connectors
     public class SkinnedMeshRendererConnector : MeshRendererConnectorBase<SkinnedMeshRenderer>, ISkinnedMeshRendererConnector, IUpdater
     {
         private SkinnedMeshRendererConnector _proxySource;
-        public Skeleton BoneSource;
+        public Skeleton3D BoneSource;
         private bool _sendingBoundsUpdate;
         private SkinnedBounds _currentBoundsMethod = (SkinnedBounds)(-1);
         public bool LocalBoundingBoxAvailable { get; internal set; }
@@ -21,7 +21,7 @@ namespace GodotNeos.Connectors
         public override void Initialize()
         {
             base.Initialize();
-            BoneSource = new Skeleton();
+            BoneSource = new Skeleton3D();
             ((WorldConnector)World.Connector).MiscRoot.AddChild(BoneSource);
             BoneSource.Name = $"{Owner.Slot.Name} SkinnedMeshRendererConnectorBones".GetUniqueName();
             Instance.Skeleton = BoneSource.GetPath();
@@ -87,8 +87,8 @@ namespace GodotNeos.Connectors
             {
                 if (i > max) break;
                 //todo: this is bad
-                var transform = ((SlotConnector) Owner.Bones[i]?.Connector)?.ForceGetSpatial().GlobalTransform ?? ((WorldConnector)Owner.World.Connector).SlotRoot.Transform;
-                BoneSource.SetBonePose(i, transform);
+                var transform = ((SlotConnector) Owner.Bones[i]?.Connector)?.ForceGetNode3D().GlobalTransform ?? ((WorldConnector)Owner.World.Connector).SlotRoot.Transform;
+                BoneSource.SetBoneGlobalPoseOverride(i, transform, 1);
             }
         }
     }
