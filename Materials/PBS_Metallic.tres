@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=23 format=3 uid="uid://b1yxlnaw5ewuh"]
+[gd_resource type="VisualShader" load_steps=24 format=3 uid="uid://b1yxlnaw5ewuh"]
 
 [sub_resource type="VisualShaderNodeVectorDecompose" id="1"]
 default_input_values = [0, Quaternion(0, 0, 0, 0)]
@@ -61,6 +61,14 @@ source = 5
 [sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_lfnrd"]
 source = 5
 
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_43vxw"]
+default_input_values = [0, Quaternion(0, 0, 0, 0)]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeVectorDecompose" id="VisualShaderNodeVectorDecompose_iyyy6"]
+default_input_values = [0, Quaternion(0, 0, 0, 0)]
+op_type = 2
+
 [sub_resource type="VisualShaderNodeTexture2DParameter" id="12"]
 parameter_name = "MainTexdec"
 texture_type = 1
@@ -70,12 +78,6 @@ operator = 4
 
 [sub_resource type="VisualShaderNodeFloatOp" id="15"]
 operator = 2
-
-[sub_resource type="VisualShaderNodeFloatParameter" id="16"]
-parameter_name = "Cutoff"
-hint = 1
-default_value_enabled = true
-default_value = 0.5
 
 [sub_resource type="VisualShaderNodeFloatParameter" id="17"]
 parameter_name = "Metallic"
@@ -97,7 +99,6 @@ uniform vec4 EmissionColor : source_color = vec4(0.000000, 0.000000, 0.000000, 0
 uniform sampler2D EmissionMap : source_color;
 uniform sampler2D BumpMap : hint_normal;
 uniform float BumpScale : hint_range(0, 1) = 1;
-uniform float Cutoff : hint_range(0, 1) = 0.5;
 
 
 
@@ -147,10 +148,22 @@ void fragment() {
 	}
 
 
+// VectorDecompose:26
+	float n_out26p0 = n_out21p0.x;
+	float n_out26p1 = n_out21p0.y;
+	float n_out26p2 = n_out21p0.z;
+	float n_out26p3 = n_out21p0.w;
+
+
+// VectorDecompose:25
+	float n_out25p0 = n_out2p0.x;
+	float n_out25p1 = n_out2p0.y;
+	float n_out25p2 = n_out2p0.z;
+	float n_out25p3 = n_out2p0.w;
+
+
 // FloatOp:6
-	float n_in6p0 = 0.00000;
-	float n_in6p1 = 0.00000;
-	float n_out6p0 = n_in6p0 * n_in6p1;
+	float n_out6p0 = n_out26p3 * n_out25p3;
 
 
 
@@ -211,10 +224,6 @@ void fragment() {
 	float n_out18p0 = BumpScale;
 
 
-// FloatParameter:7
-	float n_out7p0 = Cutoff;
-
-
 // Output:0
 	ALBEDO = n_out5p0;
 	ALPHA = n_out6p0;
@@ -223,22 +232,20 @@ void fragment() {
 	EMISSION = n_out17p0;
 	NORMAL = vec3(n_out24p0.xyz);
 	NORMAL_MAP = vec3(n_out18p0);
-	BACKLIGHT = vec3(n_out7p0);
 
 
 }
 "
-graph_offset = Vector2(-1276.71, -173.213)
+graph_offset = Vector2(-1578.49, -242.221)
+nodes/fragment/0/position = Vector2(860, 360)
 nodes/fragment/2/node = SubResource("11")
-nodes/fragment/2/position = Vector2(-680, 80)
+nodes/fragment/2/position = Vector2(-720, 100)
 nodes/fragment/3/node = SubResource("12")
 nodes/fragment/3/position = Vector2(-1360, 300)
 nodes/fragment/5/node = SubResource("14")
-nodes/fragment/5/position = Vector2(-240, 120)
+nodes/fragment/5/position = Vector2(-240, 180)
 nodes/fragment/6/node = SubResource("15")
-nodes/fragment/6/position = Vector2(-240, 240)
-nodes/fragment/7/node = SubResource("16")
-nodes/fragment/7/position = Vector2(40, 1000)
+nodes/fragment/6/position = Vector2(-240, 360)
 nodes/fragment/8/node = SubResource("17")
 nodes/fragment/8/position = Vector2(-960, 740)
 nodes/fragment/9/node = SubResource("18")
@@ -260,17 +267,21 @@ nodes/fragment/16/position = Vector2(-1380, -200)
 nodes/fragment/17/node = SubResource("8")
 nodes/fragment/17/position = Vector2(-320, -80)
 nodes/fragment/18/node = SubResource("9")
-nodes/fragment/18/position = Vector2(-480, 1340)
+nodes/fragment/18/position = Vector2(420, 820)
 nodes/fragment/19/node = SubResource("10")
-nodes/fragment/19/position = Vector2(-1280, 1180)
+nodes/fragment/19/position = Vector2(-1120, 1380)
 nodes/fragment/20/node = SubResource("VisualShaderNodeTexture_svoti")
 nodes/fragment/20/position = Vector2(-1360, 580)
 nodes/fragment/21/node = SubResource("VisualShaderNodeTexture_ayvsg")
 nodes/fragment/21/position = Vector2(-840, 360)
 nodes/fragment/22/node = SubResource("VisualShaderNodeInput_bq70y")
-nodes/fragment/22/position = Vector2(-1840, 340)
+nodes/fragment/22/position = Vector2(-2640, 520)
 nodes/fragment/23/node = SubResource("VisualShaderNodeTexture_f1dps")
 nodes/fragment/23/position = Vector2(-920, 0)
 nodes/fragment/24/node = SubResource("VisualShaderNodeTexture_lfnrd")
-nodes/fragment/24/position = Vector2(-800, 1280)
-nodes/fragment/connections = PackedInt32Array(2, 0, 5, 0, 5, 0, 0, 0, 6, 0, 0, 1, 7, 0, 0, 18, 10, 0, 11, 0, 8, 0, 11, 1, 11, 0, 0, 2, 12, 0, 14, 0, 13, 0, 14, 1, 14, 0, 0, 3, 15, 0, 17, 0, 17, 0, 0, 5, 18, 0, 0, 9, 9, 0, 20, 2, 20, 0, 10, 0, 3, 0, 21, 2, 21, 0, 5, 1, 22, 0, 21, 0, 22, 0, 20, 0, 16, 0, 23, 2, 23, 0, 17, 1, 22, 0, 23, 0, 19, 0, 24, 2, 24, 0, 0, 8, 22, 0, 24, 0, 10, 3, 12, 1)
+nodes/fragment/24/position = Vector2(-660, 1320)
+nodes/fragment/25/node = SubResource("VisualShaderNodeVectorDecompose_43vxw")
+nodes/fragment/25/position = Vector2(-520, 440)
+nodes/fragment/26/node = SubResource("VisualShaderNodeVectorDecompose_iyyy6")
+nodes/fragment/26/position = Vector2(-520, 280)
+nodes/fragment/connections = PackedInt32Array(2, 0, 5, 0, 5, 0, 0, 0, 6, 0, 0, 1, 10, 0, 11, 0, 8, 0, 11, 1, 11, 0, 0, 2, 12, 0, 14, 0, 13, 0, 14, 1, 14, 0, 0, 3, 15, 0, 17, 0, 17, 0, 0, 5, 18, 0, 0, 9, 9, 0, 20, 2, 20, 0, 10, 0, 3, 0, 21, 2, 21, 0, 5, 1, 22, 0, 21, 0, 22, 0, 20, 0, 16, 0, 23, 2, 23, 0, 17, 1, 22, 0, 23, 0, 19, 0, 24, 2, 24, 0, 0, 8, 22, 0, 24, 0, 10, 3, 12, 1, 2, 0, 25, 0, 25, 3, 6, 1, 21, 0, 26, 0, 26, 3, 6, 0)

@@ -19,7 +19,7 @@ namespace GodotNeos.Connectors
 		
 		public void UpdateMeshData(MeshX meshx, MeshUploadHint uploadHint, BoundingBox bounds, AssetIntegrated onLoaded)
 		{
-			if (_mesh == null) _mesh = new ArrayMesh();
+			_mesh ??= new ArrayMesh();
 			meshx.ToGodot(ref _mesh, ref BindPoses);
 			_uploadAction = _uploadAction ?? Upload;
 			_uploadHint = uploadHint;
@@ -58,7 +58,7 @@ namespace GodotNeos.Connectors
 
 		public override void Unload()
 		{
-			_mesh.Free();
+			_mesh = null;
 		}
 	}
 }

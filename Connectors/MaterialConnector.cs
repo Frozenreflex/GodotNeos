@@ -20,11 +20,14 @@ namespace GodotNeos.Connectors
         }
         public override void Unload()
         {
-            _material?.Free();
+            _material = null;
         }
         private void SetParam(int property, object value)
         {
-            _material.SetShaderParameter(_properties[property], (Variant)value);
+            /*
+            if (_properties != null)
+                _material.SetShaderParameter(_properties[property], (Variant)value);
+                */
         }
         public void SetFloat(int property, float value) => SetParam(property, value);
 

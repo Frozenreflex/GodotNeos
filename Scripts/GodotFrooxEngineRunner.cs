@@ -2,9 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Numerics;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Runtime.Loader;
 using System.Threading.Tasks;
 using BaseX;
 using FrooxEngine;
@@ -17,6 +20,8 @@ using Environment = System.Environment;
 using File = System.IO.File;
 using Path = System.IO.Path;
 using World = FrooxEngine.World;
+
+
 
 namespace GodotNeos.Scripts
 {
@@ -40,43 +45,63 @@ namespace GodotNeos.Scripts
 		private int _framerateCounter;
 		public readonly List<IUpdater> Updaters = new();
 		public static GodotFrooxEngineRunner Instance;
-
 		private Engine _engine;
 		//private System.Threading.Thread _godotThread;
 		private string PrefixMessage(string str) => DateTime.Now.ToMillisecondTimeString() + " (??? FPS)\t" + str;
 
 		public static void AddUpdater(IUpdater updater) => Instance.Updaters.Add(updater);
 		public static void RemoveUpdater(IUpdater updater) => Instance.Updaters.Remove(updater);
-
 		public override void _Ready()
 		{
-			Instance = this;
-			/*
-			var types = typeof(Unsafe).GetMethods();
-			foreach (var t in types)
+			//TODO: this is really bad, we need a different way of getting the correct path
+			
+			var godotMonoPath = ".godot/mono/temp/bin/Debug";
+			var loadingAssemblies = new[]
 			{
-				GD.Print(t.Name);
-			}
-			*/
-			Root = GetParent() as Node3D;
-			PlaceholderMaterial = Placeholder;
+				Path.Combine(Environment.CurrentDirectory, godotMonoPath, "0Harmony.dll"),
+				Path.Combine(Environment.CurrentDirectory, godotMonoPath, "MonoMod.Common.dll"),
+				Path.Combine(Environment.CurrentDirectory, godotMonoPath, "Mono.Cecil.dll")
+			};
+			
+			//TODO: this cursed setup is needed in order to make it so that the patcher will load into an assembly
+			//load context that isn't collectible, whenever godot allows making the context not collectible
+			//we should remove this and put the patcher back in this assembly
+			var patcherPath = Path.Combine(Environment.CurrentDirectory, godotMonoPath, "GodotNeosPatcher.dll");
+			var patcherAssembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(patcherPath);
+			foreach (var a in loadingAssemblies) AssemblyLoadContext.Default.LoadFromAssemblyPath(a);
+			var patcherMethod = patcherAssembly.GetTypes().First(i => i.Name.Contains("Patches"))
+				.GetMethod("Patch", BindingFlags.Static | BindingFlags.Public);
+			patcherMethod.Invoke(null, null);
+			
+			//this doesnt work on linux
 			/*
 			var lib = Environment.GetEnvironmentVariable("LD_LIBRARY_PATH");
 			if (!string.IsNullOrWhiteSpace(lib)) lib += ",";
-			lib += Path.Combine(Environment.CurrentDirectory, "lib");
+			lib += $"\"{Path.Combine(Environment.CurrentDirectory, "lib")}\"";
 			GD.Print(lib);
 			Environment.SetEnvironmentVariable("LD_LIBRARY_PATH", lib);
+			GD.Print(Environment.GetEnvironmentVariable("LD_LIBRARY_PATH"));
 			*/
+
+			var libdir = Path.Combine(Environment.CurrentDirectory, "lib");
+			var freeimg = NativeLibrary.Load(Path.Combine(libdir, "libFreeImage.so"));
+
+
+			Instance = this;
+			Root = GetParent() as Node3D;
+			PlaceholderMaterial = Placeholder;
 			var appPath = Path.GetDirectoryName(Environment.CurrentDirectory);
 			GD.Print("-------------------------------------------------------------");
 			GD.Print("Starting FrooxEngineRunner");
 			//GD.Print("Graphics Memory Size: " + ;
+			/*
 			var type = Type.GetType("Mono.Runtime");
 			if (type != null)
 			{
 				var method = type.GetMethod("GetDisplayName", BindingFlags.Static | BindingFlags.NonPublic);
 				if (method != null) GD.Print("MonoRuntime: " + method.Invoke(null, null));
 			}
+			*/
 			/*
 		var current = System.Threading.Thread.CurrentThread;
 		if (string.IsNullOrEmpty(current.Name))
@@ -127,7 +152,7 @@ namespace GodotNeos.Scripts
 			{
 				str = PrefixMessage(str);
 				if (str.Contains("Exception")) str = str + "\n\n" + Environment.StackTrace;
-				//GD.Print(str);
+				GD.Print(str);
 				lock (_logStream)
 				{
 					_logStream.WriteLine(str);
@@ -138,7 +163,7 @@ namespace GodotNeos.Scripts
 			{
 				str = PrefixMessage(str);
 				if (str.Contains("Exception")) str = str + "\n\n" + Environment.StackTrace;
-				//GD.Print(str);
+				GD.Print(str);
 				lock (_logStream)
 				{
 					_logStream.WriteLine(str);
@@ -161,25 +186,31 @@ namespace GodotNeos.Scripts
 			_resources = new InternalResource();
 			try
 			{
-				var result = _engine.Initialize(appPath, dataPath, cachePath, _infoConnector, _resources, false);
+				_engine.Initialize(appPath, dataPath, cachePath, _infoConnector, _resources, false).Wait();
 			}
 			catch (Exception e)
 			{
-				_engine = null;
+				//_engine = null;
 				GD.Print("Exception initializing engine!\n" + e + "\n" + e.StackTrace);
 			}
 			var keyboardDriver = new KeyboardDriver();
 			keyboardDriver.Name = "KeyboardDriver";
-			Root.AddChild(keyboardDriver);
 			Root.CallDeferred("add_child", keyboardDriver);
 			_engine.InputInterface.RegisterKeyboardDriver(keyboardDriver);
 			var mouseDriver = new MouseDriver();
 			mouseDriver.Name = "MouseDriver";
 			Root.CallDeferred("add_child", mouseDriver);
 			_engine.InputInterface.RegisterMouseDriver(mouseDriver);
-			//root.AddChild(mouseDriver);
-
-			_userspace = Userspace.SetupUserspace(_engine);
+			
+			try
+			{
+				_userspace = Userspace.SetupUserspace(_engine);
+			}
+			catch (Exception e)
+			{
+				GD.Print(e);
+				throw;
+			}
 			_engineInitialized = true;
 			UniLog.Log("Engine initialized");
 		}

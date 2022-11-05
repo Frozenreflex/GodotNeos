@@ -24,13 +24,13 @@ namespace GodotNeos.Connectors
             BoneSource = new Skeleton3D();
             ((WorldConnector)World.Connector).MiscRoot.AddChild(BoneSource);
             BoneSource.Name = $"{Owner.Slot.Name} SkinnedMeshRendererConnectorBones".GetUniqueName();
-            Instance.Skeleton = BoneSource.GetPath();
             GodotFrooxEngineRunner.AddUpdater(this);
         }
         public override void ApplyChanges()
         {
             base.ApplyChanges();
             if (!Owner.Mesh.IsAssetAvailable) return;
+            Instance.Skeleton ??= BoneSource.GetPath();
             var flag = meshWasChanged;
             var bonesChanged = Owner.BonesChanged;
             var blendShapeWeightsChanged = Owner.BlendShapeWeightsChanged;
@@ -76,7 +76,7 @@ namespace GodotNeos.Connectors
         public override void Destroy(bool destroyingWorld)
         {
             GodotFrooxEngineRunner.RemoveUpdater(this);
-            BoneSource.QueueFree();
+            BoneSource?.QueueFree();
             base.Destroy(destroyingWorld);
         }
         public void TickUpdate(float delta)

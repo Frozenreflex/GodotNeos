@@ -20,16 +20,19 @@ namespace GodotNeos.Connectors
         }
         public void SetTexture2DFormat(int width, int height, int mipmaps, TextureFormat format, AssetIntegrated onDone)
         {
+            _image ??= new Image();
             _image.Convert(format.ToGodot());
         }
         public void SetTexture2DData(Bitmap2D data, int startMipLevel, TextureUploadHint hint, AssetIntegrated onSet)
         {
-            if (_image == null) _image = new Image();
+            _image ??= new Image();
             _image.CreateFromData(data.Size.x, data.Size.y, data.HasMipMaps, data.Format.ToGodot(), data.RawData);
         }
         public void SetTexture2DProperties(TextureFilterMode filterMode, int anisoLevel, TextureWrapMode wrapU, TextureWrapMode wrapV,
             float mipmapBias, AssetIntegrated onSet)
         {
+            _wrapU = wrapU;
+            _wrapV = wrapV;
         }
         public void SetCubemapFormat(int size, int mipmaps, TextureFormat format, AssetIntegrated onDone)
         {

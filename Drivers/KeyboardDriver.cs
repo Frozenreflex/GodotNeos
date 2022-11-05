@@ -24,7 +24,7 @@ namespace GodotNeos.Drivers
             _typeDelta = "";
             return result;
         }
-        private Godot.Key ToGodot(Key key)
+        private static Godot.Key ToGodot(Key key)
         {
             return key switch
             {

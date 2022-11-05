@@ -1,5 +1,7 @@
+using System.Linq;
 using FrooxEngine;
 using Godot;
+using Object = Godot.Object;
 using World = FrooxEngine.World;
 
 namespace GodotNeos.Connectors
@@ -41,6 +43,10 @@ namespace GodotNeos.Connectors
 					break;
 				case World.WorldFocus.PrivateOverlay:
 					WorldRoot.Show();
+					foreach (MeshInstance3D mesh in WorldRoot.GetChildren().Where(i => i is MeshInstance3D))
+					{
+						//mesh.SetLayerMaskValue();
+					}
 					//SetLayerRecursively(WorldRoot.transform, LayerMask.NameToLayer("Private"));
 					break;
 				case World.WorldFocus.Background:

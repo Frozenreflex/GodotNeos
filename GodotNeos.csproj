@@ -1,7 +1,9 @@
-<Project Sdk="Godot.NET.Sdk/4.0.0-beta1">
+<Project Sdk="Godot.NET.Sdk/4.0.0-beta.3">
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
+    <IsPackable>false</IsPackable>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
   <PropertyGroup>
     <NeosPath>$(MSBuildThisFileDirectory)NeosVR</NeosPath>
@@ -53,8 +55,12 @@
     <Reference Include="System.Runtime.CompilerServices.Unsafe">
       <HintPath>$(NeosPath)Neos_Data/Managed/System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
+    <Reference Include="GodotNeosPatcher">
+      <HintPath>../GodotNeosPatcher/bin/Debug/net6.0/GodotNeosPatcher.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.SignalR.Client.Core" Version="5.0.1" />
+    <PackageReference Include="Lib.Harmony" Version="2.2.2" />
   </ItemGroup>
 </Project>

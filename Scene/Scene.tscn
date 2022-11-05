@@ -10,3 +10,4 @@ script = ExtResource("1")
 Placeholder = ExtResource("2")
 
 [node name="Camera3d" type="Camera3D" parent="."]
+cull_mask = 524287

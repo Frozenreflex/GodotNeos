@@ -1,5 +1,6 @@
 using FrooxEngine;
 using Godot;
+using Object = Godot.Object;
 
 namespace GodotNeos.Connectors
 {

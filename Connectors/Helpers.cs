@@ -22,35 +22,28 @@ namespace GodotNeos.Connectors
         */
         public static GeometryInstance3D.ShadowCastingSetting ToGodot(this ShadowCastMode mode)
         {
-            switch (mode)
+            return mode switch
             {
-                case ShadowCastMode.Off:
-                    return GeometryInstance3D.ShadowCastingSetting.Off;
-                case ShadowCastMode.On:
-                    return GeometryInstance3D.ShadowCastingSetting.On;
-                case ShadowCastMode.ShadowOnly:
-                    return GeometryInstance3D.ShadowCastingSetting.ShadowsOnly;
-                case ShadowCastMode.DoubleSided:
-                    return GeometryInstance3D.ShadowCastingSetting.DoubleSided;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(mode), mode, null);
-            }
+                ShadowCastMode.Off => GeometryInstance3D.ShadowCastingSetting.Off,
+                ShadowCastMode.On => GeometryInstance3D.ShadowCastingSetting.On,
+                ShadowCastMode.ShadowOnly => GeometryInstance3D.ShadowCastingSetting.ShadowsOnly,
+                ShadowCastMode.DoubleSided => GeometryInstance3D.ShadowCastingSetting.DoubleSided,
+                _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, null)
+            };
         }
         public static Mesh.PrimitiveType ToGodot(this SubmeshTopology topology)
         {
-            switch (topology)
+            return topology switch
             {
-                case SubmeshTopology.Points:
-                    return Mesh.PrimitiveType.Points;
-                case SubmeshTopology.Triangles:
-                    return Mesh.PrimitiveType.Triangles;
-                default:
-                    throw new ArgumentException("Unsupported Topology");
-            }
+                SubmeshTopology.Points => Mesh.PrimitiveType.Points,
+                SubmeshTopology.Triangles => Mesh.PrimitiveType.Triangles,
+                _ => throw new ArgumentException("Unsupported Topology")
+            };
         }
 
         public static Shader GetRealShader(this FrooxEngine.Shader shader)
         {
+            //TODO: get actual shader
             return null;
         }
     }

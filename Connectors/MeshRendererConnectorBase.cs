@@ -3,6 +3,7 @@ using FrooxEngine;
 using Godot;
 using GodotNeos.Scripts;
 using Material = Godot.Material;
+using Object = Godot.Object;
 
 namespace GodotNeos.Connectors
 {
@@ -21,7 +22,9 @@ namespace GodotNeos.Connectors
 				{
 					Instance = new MeshInstance3D();
 					AttachedNode3D.AddChild(Instance);
-					//gameObject.layer = base.attachedGameObject.layer;
+					//private layer uses layer 20
+					if (Owner.World.Focus == World.WorldFocus.PrivateOverlay) 
+						Instance.SetLayerMaskValue(20, false);
 					OnAttachRenderer();
 					Instance.Mesh = Owner.Mesh.Asset.GetGodot();
 				}
@@ -41,43 +44,14 @@ namespace GodotNeos.Connectors
 						{
 							for (var i = 0; i < Owner.Materials.Count; i++)
 							{
-								Instance.CallDeferred("set_surface_material", i, mat);
-								//Instance.SetSurfaceMaterial(i, mat);
+								Instance.SetSurfaceOverrideMaterial(i, mat);
 								//unityMaterials[i] = base.Owner.Materials[i]?.Asset.GetUnity(material);
 							}
 							materialCount = Owner.Materials.Count;
 						}
 					}
 				}
-				/*
-				if (base.Owner.MaterialPropertyBlocksChanged || flag)
-				{
-					base.Owner.MaterialPropertyBlocksChanged = false;
-					if (base.Owner.MaterialPropertyBlocks.Count > 0)
-					{
-						for (int j = 0; j < materialCount; j++)
-						{
-							if (j < base.Owner.MaterialPropertyBlocks.Count)
-							{
-								MeshRenderer.SetPropertyBlock(base.Owner.MaterialPropertyBlocks[j]?.Asset.GetUnity(), j);
-							}
-							else
-							{
-								MeshRenderer.SetPropertyBlock(null, j);
-							}
-						}
-						usesMaterialPropertyBlocks = true;
-					}
-					else if (usesMaterialPropertyBlocks)
-					{
-						for (int k = 0; k < materialCount; k++)
-						{
-							MeshRenderer.SetPropertyBlock(null, k);
-						}
-						usesMaterialPropertyBlocks = false;
-					}
-				}
-				*/
+				//material property blocks are NOT supported
 				var enabled = Owner.Enabled;
 				Instance.Visible = enabled;
 				if (Owner.SortingOrder.GetWasChangedAndClear())
