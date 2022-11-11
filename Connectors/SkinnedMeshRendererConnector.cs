@@ -58,19 +58,12 @@ namespace GodotNeos.Connectors
             if (blendShapeWeightsChanged)
             {
                 Owner.BlendShapeWeightsChanged = false;
-                /*
                 var valueOrDefault = (Owner.Mesh.Asset?.Data?.BlendShapeCount).GetValueOrDefault();
-                var j = 0;
                 var blendShapeWeights = Owner.BlendShapeWeights;
-                for (var num6 = MathX.Min(valueOrDefault, blendShapeWeights.Count); j < num6; j++)
-                {
-                    base.MeshRenderer.SetBlendShapeWeight(j, blendShapeWeights[j]);
-                }
-                for (; j < valueOrDefault; j++)
-                {
-                    base.MeshRenderer.SetBlendShapeWeight(j, 0f);
-                }
-                */
+                var weightCount = blendShapeWeights.Count;
+                var min = MathX.Min(valueOrDefault, blendShapeWeights.Count);
+                for (var j = 0; j < min; j++)
+                    Instance.SetBlendShapeValue(j, j < weightCount ? blendShapeWeights[j] : 0);
             }
         }
         public override void Destroy(bool destroyingWorld)
@@ -85,7 +78,7 @@ namespace GodotNeos.Connectors
             var max = bones.Count;
             for (var i = 0; i < _boneCount; i++)
             {
-                if (i > max) break;
+                if (i >= max) break;
                 //todo: this is bad
                 var transform = ((SlotConnector) Owner.Bones[i]?.Connector)?.ForceGetNode3D().GlobalTransform ?? ((WorldConnector)Owner.World.Connector).SlotRoot.Transform;
                 BoneSource.SetBoneGlobalPoseOverride(i, transform, 1);

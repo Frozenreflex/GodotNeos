@@ -22,7 +22,7 @@ namespace GodotNeos.Connectors
 				{
 					Instance = new MeshInstance3D();
 					AttachedNode3D.AddChild(Instance);
-					//private layer uses layer 20
+					//todo: what layer should be used for private overlays?
 					if (Owner.World.Focus == World.WorldFocus.PrivateOverlay) 
 						Instance.SetLayerMaskValue(20, false);
 					OnAttachRenderer();
@@ -44,8 +44,7 @@ namespace GodotNeos.Connectors
 						{
 							for (var i = 0; i < Owner.Materials.Count; i++)
 							{
-								Instance.SetSurfaceOverrideMaterial(i, mat);
-								//unityMaterials[i] = base.Owner.Materials[i]?.Asset.GetUnity(material);
+								Instance.SetSurfaceOverrideMaterial(i, Owner.Materials[i]?.Asset.GetGodot(mat));
 							}
 							materialCount = Owner.Materials.Count;
 						}

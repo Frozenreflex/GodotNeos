@@ -12,8 +12,13 @@ namespace GodotNeos.Connectors
     {
         public static Color ToGodot(this color v) => new(v.r, v.g, v.b, v.a);
         public static Quaternion ToGodot(this floatQ v) => new(v.x, v.y, v.z, v.w);
+        public static Color ToColor(this Vector4 v) => new(v.x, v.y, v.z, v.w);
+        public static Vector4 ToGodot(this float4 v) => new(v.x, v.y, v.z, v.w);
         public static Vector3 ToGodot(this float3 v) => new(v.x, v.y, v.z);
         public static Vector2 ToGodot(this float2 v) => new(v.x, v.y);
+        public static Vector2i ToGodot(this int2 i) => new(i.x, i.y);
+        public static Projection ToGodot(this float4x4 m) => 
+            new(m.Column0.ToGodot(), m.Column1.ToGodot(), m.Column2.ToGodot(), m.Column3.ToGodot());
         public static float2 ToNeos(this Vector2 v) => new(v.x, v.y);
 
         private static readonly Dictionary<TextureFormat, Image.Format> ToGodotFormats =

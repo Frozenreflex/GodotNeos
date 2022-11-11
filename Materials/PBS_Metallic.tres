@@ -70,7 +70,7 @@ default_input_values = [0, Quaternion(0, 0, 0, 0)]
 op_type = 2
 
 [sub_resource type="VisualShaderNodeTexture2DParameter" id="12"]
-parameter_name = "MainTexdec"
+parameter_name = "MainTex"
 texture_type = 1
 
 [sub_resource type="VisualShaderNodeColorOp" id="14"]
@@ -91,7 +91,7 @@ texture_type = 1
 [resource]
 code = "shader_type spatial;
 uniform vec4 Color : source_color = vec4(1.000000, 1.000000, 1.000000, 1.000000);
-uniform sampler2D MainTexdec : source_color;
+uniform sampler2D MainTex : source_color;
 uniform sampler2D MetallicGlossMap : source_color;
 uniform float Metallic : hint_range(0, 1) = 0;
 uniform float Glossiness : hint_range(0, 1) = 0.5;
@@ -114,7 +114,7 @@ void fragment() {
 
 	vec4 n_out21p0;
 // Texture2D:21
-	n_out21p0 = texture(MainTexdec, n_out22p0);
+	n_out21p0 = texture(MainTex, n_out22p0);
 
 
 	vec3 n_out5p0;
@@ -236,7 +236,6 @@ void fragment() {
 
 }
 "
-graph_offset = Vector2(-1578.49, -242.221)
 nodes/fragment/0/position = Vector2(860, 360)
 nodes/fragment/2/node = SubResource("11")
 nodes/fragment/2/position = Vector2(-720, 100)

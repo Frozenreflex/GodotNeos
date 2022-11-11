@@ -29,6 +29,11 @@ namespace GodotNeos.Scripts
 	{
 		[Export]
 		private Godot.Material Placeholder;
+		[Export]
+		private Godot.Shader PlaceholderS;
+		[Export]
+		private Godot.Shader[] ShaderMapping = new Godot.Shader[1];
+		private Camera3D _camera;
 		private StreamWriter _logStream;
 		public HeadOutputDevice OutputDevice = HeadOutputDevice.Autodetect;
 		private SystemInfoConnector _infoConnector;
@@ -36,7 +41,10 @@ namespace GodotNeos.Scripts
 		private InternalResource _resources;
 		private World _userspace;
 		public static Node3D Root;
+		public static MeshInstance3D Sky;
 		public static Godot.Material PlaceholderMaterial;
+		public static Godot.Shader PlaceholderShader;
+		public static Godot.Shader[] ShaderMap;
 		private bool _engineInitialized;
 		private Stopwatch stopwatch = new();
 		private List<World> _worlds = new();
@@ -83,13 +91,14 @@ namespace GodotNeos.Scripts
 			GD.Print(Environment.GetEnvironmentVariable("LD_LIBRARY_PATH"));
 			*/
 
-			var libdir = Path.Combine(Environment.CurrentDirectory, "lib");
-			var freeimg = NativeLibrary.Load(Path.Combine(libdir, "libFreeImage.so"));
-
-
 			Instance = this;
 			Root = GetParent() as Node3D;
 			PlaceholderMaterial = Placeholder;
+			PlaceholderShader = PlaceholderS;
+			ShaderMap = ShaderMapping;
+			_camera = Root.GetChildren().First(i => i is Camera3D) as Camera3D;
+			Sky = Root.GetChildren().First(i => i.Name == "Sky") as MeshInstance3D;
+
 			var appPath = Path.GetDirectoryName(Environment.CurrentDirectory);
 			GD.Print("-------------------------------------------------------------");
 			GD.Print("Starting FrooxEngineRunner");
@@ -170,7 +179,7 @@ namespace GodotNeos.Scripts
 					_logStream.Flush();
 				}
 			};
-			AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+			//AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
 			SteamConnector.InitializeSteamAPI();
 			if (SteamConnector.IsRemotePlayActive())
 			{
@@ -227,9 +236,7 @@ namespace GodotNeos.Scripts
 				if (_engine == null) return;
 				_infoConnector.ExternalUpdateTime = _externalStopwatch.ElapsedMilliseconds * 0.001f;
 				if (!_framerateStopwatch.IsRunning)
-				{
 					_framerateStopwatch.Restart();
-				}
 				else
 				{
 					_framerateCounter++;
@@ -237,9 +244,7 @@ namespace GodotNeos.Scripts
 					if (elapsedMilliseconds >= 500)
 					{
 						if (_infoConnector != null)
-						{
 							_infoConnector.FPS = _framerateCounter / (elapsedMilliseconds * 0.001f);
-						}
 						_framerateCounter = 0;
 						_framerateStopwatch.Restart();
 					}
@@ -261,22 +266,43 @@ namespace GodotNeos.Scripts
 					_infoConnector.ImmediateFPS = 1f / (float)delta;
 				}
 				var screen = DisplayServer.ScreenGetSize();
-				_engine.InputInterface.UpdateWindowResolution(new int2((int)screen.x, (int)screen.y));
+				_engine.InputInterface.UpdateWindowResolution(new int2(screen.x, screen.y));
 				_engine.RunUpdateLoop(6);
 				var focusedWorld = _engine.WorldManager.FocusedWorld;
 				if (focusedWorld != null)
 				{
+					var viewPos = focusedWorld.LocalUserViewPosition.ToGodot();
+					var viewRot = focusedWorld.LocalUserViewRotation.ToGodot().GetEuler();
+					var viewScl = focusedWorld.LocalUserViewScale.FilterScale().ToGodot();
 					var VR_Active = _engine.InputInterface.VR_Active;
+					if (VR_Active)
+					{
+						//todo: vr view
+					}
+					else
+					{
+						_camera.Fov = focusedWorld.LocalUserDesktopFOV;
+					}
+					_camera.Position = viewPos;
+					_camera.Rotation = viewRot;
+					_camera.Scale = viewScl;
+					Sky.Position = viewPos;
+					var farClip = focusedWorld.LocalUserRenderSettings.FarClip ?? 1000;
+					var nearClip = focusedWorld.LocalUserRenderSettings.NearClip ?? 0.01f;
+					_camera.Far = farClip;
+					_camera.Near = nearClip;
+					Sky.Scale = Godot.Vector3.One * farClip * 0.95f;
+					Sky.Visible = true;
+					Sky.IgnoreOcclusionCulling = true;
+
 					_engine.WorldManager.GetWorlds(_worlds);
 					foreach (var world in _worlds)
 					{
-						/*
 						if (world.Focus != World.WorldFocus.Overlay && world.Focus != World.WorldFocus.PrivateOverlay)
 							continue;
-							*/
 						var obj = ((WorldConnector)world.Connector).SlotRoot;
-						obj.Position = -world.LocalUserGlobalPosition.ToGodot();
-						obj.Rotation = world.LocalUserGlobalRotation.ToGodot().GetEuler();
+						obj.Position = _camera.Position - world.LocalUserGlobalPosition.ToGodot();
+						obj.Rotation = (_camera.Quaternion * world.LocalUserGlobalRotation.ToGodot()).Normalized().GetEuler();
 						obj.Scale = world.LocalUserGlobalScale.ToGodot();
 					}
 					_worlds.Clear();

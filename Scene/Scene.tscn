@@ -1,13 +1,48 @@
-[gd_scene load_steps=3 format=3 uid="uid://sbakhyuu1ko6"]
+[gd_scene load_steps=11 format=3 uid="uid://sbakhyuu1ko6"]
 
 [ext_resource type="Script" path="res://Scripts/GodotFrooxEngineRunner.cs" id="1"]
 [ext_resource type="Material" path="res://Materials/testmaterial.tres" id="2"]
+[ext_resource type="Shader" uid="uid://b1yxlnaw5ewuh" path="res://Materials/PBS_Metallic.tres" id="3_p3olx"]
+[ext_resource type="Shader" uid="uid://bjdj2i7i8sax0" path="res://Materials/Refract.tres" id="4_lswt8"]
+[ext_resource type="Material" uid="uid://db2s2re3awvjy" path="res://Materials/materialtester.tres" id="4_pswy5"]
+[ext_resource type="Shader" uid="uid://cj1en4i2hgypo" path="res://Materials/UnlitMaterial.tres" id="5_d5o3m"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_5wy1c"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_cqu2y"]
+
+[sub_resource type="Environment" id="Environment_l5dnh"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_grgoa"]
+flip_faces = true
 
 [node name="Root" type="Node3D"]
 
 [node name="GodotFrooxEngineRunner" type="Node" parent="."]
 script = ExtResource("1")
 Placeholder = ExtResource("2")
+ShaderMapping = [ExtResource("3_p3olx"), ExtResource("4_lswt8"), ExtResource("5_d5o3m")]
 
 [node name="Camera3d" type="Camera3D" parent="."]
-cull_mask = 524287
+cull_mask = 1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 1.01531)
+visible = false
+mesh = SubResource("BoxMesh_5wy1c")
+surface_material_override/0 = ExtResource("4_pswy5")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.0827)
+visible = false
+mesh = SubResource("TorusMesh_cqu2y")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_l5dnh")
+
+[node name="Sky" type="MeshInstance3D" parent="."]
+transform = Transform3D(1000, 0, 0, 0, 1000, 0, 0, 0, 1000, 0, 0, 0)
+cast_shadow = 0
+extra_cull_margin = 20.0
+ignore_occlusion_culling = true
+mesh = SubResource("SphereMesh_grgoa")

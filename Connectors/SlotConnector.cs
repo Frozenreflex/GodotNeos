@@ -7,6 +7,7 @@ namespace GodotNeos.Connectors
 	public class SlotConnector : Connector<Slot>, ISlotConnector, IConnector
 	{
 		internal byte forceLayer;
+		public byte Layer;
 		private Slot _lastParent;
 		private ushort Node3DRequests;
 		private SlotConnector parentConnector;
@@ -14,11 +15,8 @@ namespace GodotNeos.Connectors
 		public WorldConnector WorldConnector => (WorldConnector)World.Connector;
 		public Node3D GeneratedNode3D { get; private set; }
 		//public int Layer => GeneratedNode3D?.layer ?? 0;
-		public Node3D ForceGetNode3D()
-		{
-			if (GeneratedNode3D == null) GenerateNode3D();
-			return GeneratedNode3D;
-		}
+		public Node3D ForceGetNode3D() => GeneratedNode3D ?? ReturnGenerateNode3D();
+
 		public Node3D RequestNode3D()
 		{
 			Node3DRequests++;
@@ -35,15 +33,18 @@ namespace GodotNeos.Connectors
 				return;
 			if (!destroyingWorld)
 			{
-				if (Object.IsInstanceValid(GeneratedNode3D))
-				{
-					GeneratedNode3D.QueueFree();
-				}
+				if (Object.IsInstanceValid(GeneratedNode3D)) GeneratedNode3D.QueueFree();
 				parentConnector?.FreeNode3D();
 			}
 			GeneratedNode3D = null;
 			_lastParent = null;
 			parentConnector = null;
+		}
+
+		private Node3D ReturnGenerateNode3D()
+		{
+			GenerateNode3D();
+			return GeneratedNode3D;
 		}
 		private void GenerateNode3D()
 		{
@@ -71,13 +72,13 @@ namespace GodotNeos.Connectors
 		}
 		private void UpdateLayer()
 		{
-			/*
-			int num = ((forceLayer <= 0) ? _transform.parent.Node3D.layer : forceLayer);
-			if (num != GeneratedNode3D.layer)
+			var num = forceLayer <= 0 ? parentConnector?.Layer : forceLayer;
+			if (num != null && num.Value != Layer)
 			{
-				SetHiearchyLayer(GeneratedNode3D, num);
+				//todo:???
+				//SetHiearchyLayer(GeneratedNode3D, num);
+				Layer = num.Value;
 			}
-			*/
 		}
 		private void SetData()
 		{

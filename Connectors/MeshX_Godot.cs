@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using BaseX;
 using Godot;
@@ -10,8 +11,10 @@ namespace GodotNeos.Connectors
 {
     public static class MeshX_GodotExtensions
     {
+        private static int _temp = 0;
         public static void ToGodot(this MeshX meshx, ref ArrayMesh mesh, ref List<Transform3D> bindPoses)
         {
+            //TODO: blendshapes
             mesh.ClearSurfaces();
             var submeshes = meshx.SubmeshCount;
             for (var i = 0; i < submeshes; i++)
@@ -42,7 +45,7 @@ namespace GodotNeos.Connectors
                             //indices[index] = vert.Index;
                             if (meshx.HasUV0s) uv0s[index] = vert.UV0.ToGodot();
                             if (meshx.HasUV1s) uv1s[index] = vert.UV0.ToGodot();
-                            if (meshx.HasNormals) normals[index] = vert.Normal.ToGodot();
+                            if (meshx.HasNormals) normals[index] = -vert.Normal.ToGodot(); //normals need to be inverted, ???
                             if (meshx.HasBoneBindings)
                             {
                                 var binding = vert.BoneBinding;
@@ -82,6 +85,10 @@ namespace GodotNeos.Connectors
                 //mesh.CallDeferred("surface_set_material", i, GodotFrooxEngineRunner.PlaceholderMaterial);
                 //mesh.SurfaceSetMaterial(i, GodotFrooxEngineRunner.PlaceholderMaterial);
             }
+
+            //ResourceSaver.Save(mesh, Path.Combine(System.Environment.CurrentDirectory, "temp", _temp + ".tres"));
+            _temp++;
+            
             bindPoses.Clear();
             if (!meshx.HasBoneBindings) return;
             var boneList = meshx.Bones.ToList();

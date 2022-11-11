@@ -38,6 +38,9 @@ namespace GodotNeos.Connectors
                 case TextureFormat.RGBA32:
                 case TextureFormat.RGBAHalf:
                 case TextureFormat.RGBAFloat:
+                case TextureFormat.BC1:
+                case TextureFormat.BC2:
+                case TextureFormat.BC3:
                     return true;
                 default:
                     return false;

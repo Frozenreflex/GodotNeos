@@ -1,0 +1,89 @@
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using GodotNeos.Scripts;
+using Mono.Cecil;
+
+namespace GodotNeos.Connectors;
+
+public static class ShaderVariantManager
+{
+    private static readonly Dictionary<string, ShaderData> _shaders = new();
+
+    public static Shader GetShader(FrooxEngine.Shader input, VariantData extra)
+    {
+        if (input == null) return GodotFrooxEngineRunner.PlaceholderShader;
+        var name = input.Metadata.SourceFile.FileName;
+        var res = _shaders.TryGetValue(name, out var dict);
+        if (!res)
+        {
+            var fileName = $"res://Materials/Shaders/{name.Replace(".shader", ".gdshader")}";
+            if (ResourceLoader.Exists(fileName))
+            {
+                var b = ResourceLoader.Load(fileName) as Shader;
+                dict = new ShaderData(b);
+                _shaders.Add(name, dict);
+            }
+            
+        }
+        if (dict != null) return dict.GetVariant(input, extra);
+        //GD.Print("Shader not implemented: " + name);
+        return GodotFrooxEngineRunner.PlaceholderShader;
+    }
+}
+internal class ShaderData
+{
+    public Shader Base;
+    public Dictionary<VariantData, Shader> Variants = new();
+
+    public ShaderData(Shader b)
+    {
+        Base = b;
+    }
+
+    public Shader GetVariant(FrooxEngine.Shader input, VariantData extra)
+    {
+        if (Variants.TryGetValue(extra, out var o)) return o;
+        o = GenerateVariant(input, extra);
+        Variants.Add(extra, o);
+        return o;
+    }
+    private Shader GenerateVariant(FrooxEngine.Shader input, VariantData extra)
+    {
+        var b = "shader_type spatial;\n";
+        foreach (var group in input.Metadata.VariantGroups)
+        {
+            var index = input.Metadata.GetVariantIndex(group);
+            //var value = extra.Variant & index;
+            foreach (var keyword in group)
+            {
+                if (keyword == "_") continue;
+                var keywordIndex = input.Metadata.GetKeywordIndex(keyword);
+                if (keywordIndex < 0) continue;
+                if ((extra.Variant & (uint) (1 << keywordIndex)) == 0) continue;
+                b += $"#define {keyword}\n";
+                break;
+            }
+        }
+        if (extra.Culling.HasValue) b += $"#define GODOTCULL {extra.Culling.Value}";
+        if (extra.Blending.HasValue) b += $"#define GODOTBLEND {extra.Blending.Value}";
+        b += Base.Code.Replace("shader_type spatial;", "");
+        var s = new Shader();
+        s.Code = b;
+        return s;
+    }
+}
+
+public struct VariantData
+{
+    public uint Variant;
+    public int? Blending;
+    public int? Culling;
+
+    public VariantData(uint? v, int? b = null, int? c = null)
+    {
+        Variant = v ?? 0;
+        Blending = b;
+        Culling = c;
+    }
+}

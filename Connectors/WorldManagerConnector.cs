@@ -1,9 +1,7 @@
-using System.Numerics;
 using System.Threading.Tasks;
 using FrooxEngine;
 using Godot;
 using GodotNeos.Scripts;
-using Vector3 = System.Numerics.Vector3;
 using World = FrooxEngine.World;
 
 namespace GodotNeos.Connectors
@@ -16,6 +14,7 @@ namespace GodotNeos.Connectors
 		{
 			Root = new Node3D();
 			Root.Name = "NEOS";
+			//GodotFrooxEngineRunner.Root.AddChild(Root);
 			GodotFrooxEngineRunner.Root.CallDeferred("add_child", Root);;
 			Root.Transform = Transform3D.Identity;
 			return Task.CompletedTask;
