@@ -28,6 +28,7 @@ namespace GodotNeos.Connectors
             {
                 return;
             }
+
             lock (loadRequests)
             {
                 while (loadRequests.Count > 0)
@@ -39,6 +40,7 @@ namespace GodotNeos.Connectors
                         loadRequest.stream?.SetResult(null);
                         loadRequest.text?.SetResult(null);
                     }
+
                     if (loadRequest.stream != null)
                     {
                         var bytes = File.ReadAllBytes(path);
@@ -50,6 +52,7 @@ namespace GodotNeos.Connectors
                         loadRequest.text.SetResult(text);
                     }
                 }
+
                 hasRequests = false;
             }
         }
@@ -64,6 +67,7 @@ namespace GodotNeos.Connectors
                 loadRequests.Enqueue(item);
                 hasRequests = true;
             }
+
             return item.stream.Task;
         }
 
@@ -77,6 +81,7 @@ namespace GodotNeos.Connectors
                 loadRequests.Enqueue(item);
                 hasRequests = true;
             }
+
             return item.text.Task;
         }
     }

@@ -13,6 +13,7 @@ namespace GodotNeos.Connectors
             Asset = asset;
             AssetManager = asset.AssetManager;
         }
+
         public abstract void Unload();
     }
 }

@@ -14,6 +14,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
     {
         public readonly int Index;
         public readonly Variant Value;
+
         public MaterialAction(int i, Variant o)
         {
             Index = i;
@@ -38,7 +39,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         _actions = new List<MaterialAction>();
         Process();
     }
-    
+
     private void Process()
     {
         if (_shader == null) return;
@@ -56,15 +57,16 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
             switch (property.ToString())
             {
                 case "Cull":
-                    _culling = (int)action.Value.AsSingle();
+                    _culling = (int) action.Value.AsSingle();
                     refreshShader = true;
                     break;
                 case "Blend":
-                    _blending = (int)action.Value.AsSingle();
+                    _blending = (int) action.Value.AsSingle();
                     refreshShader = true;
                     break;
             }
         }
+
         _actions.Clear();
         /*
         if (_targetShader.Metadata.SourceFile.FileName == "Projection360.shader")
@@ -77,14 +79,17 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
             _shader = _targetShader.GetRealShader(new VariantData(_targetShader.VariantIndex, _blending, _culling));
         _material.Shader = _shader;
     }
+
     public override void Unload()
     {
         _material = null;
     }
+
     private void SetParam(int property, Variant value)
     {
         _actions.Add(new MaterialAction(property, value));
     }
+
     public void SetFloat(int property, float value) => SetParam(property, value);
 
     public void SetFloat4(int property, in float4 value) => SetParam(property, value.ToGodot());
@@ -97,6 +102,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
 
     //todo: godot doesnt have a "matrix 4x4" type, but has types that are 4x4 matrices, check if this works
     public void SetMatrix(int property, in float4x4 matrix) => SetParam(property, matrix.ToGodot());
+
     //todo: i think UV wrapping modes have to be done within the material itself,
     //look into this
     public void SetTexture(int property, ITexture texture)
@@ -116,8 +122,8 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
 
     public void SetDebug(bool debug, string tag)
     {
-        
     }
+
     public void InitializeProperties(List<MaterialProperty> properties, Action onDone)
     {
         foreach (var property in properties.Where(property => !property.Initialized))
@@ -128,23 +134,26 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
             property.Initialize(index != -1 ? index : properties.Count);
             if (index == -1) _properties.Add(name);
         }
+
         onDone();
     }
+
     public void SetInstancing(bool enabled)
     {
     }
+
     public void SetRenderQueue(int renderQueue)
     {
-        
     }
+
     public void SetTag(MaterialTag tag, string value)
     {
         //do tags do anything?
         if (tag == MaterialTag.RenderType)
         {
-                
         }
     }
+
     public void ApplyChanges(FrooxEngine.Shader shader, AssetIntegrated onDone)
     {
         if (_targetShader != shader)
@@ -152,6 +161,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
             _targetShader = shader;
             _shader = _targetShader.GetRealShader(new VariantData(shader.VariantIndex, _blending, _culling));
         }
+
         Process();
         /*
         if (_shader != null && _targetShader != null && _targetShader.Metadata.SourceFile.FileName == "Projection360.shader")
@@ -165,7 +175,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
             //GD.Print(RenderingServer.GetShaderParameterList(_shader.GetRid()));
         }
         */
-        onDone(false);//?????????
+        onDone(false); //?????????
         //todo: figure out what the bool for AssetIntegrated does
         Engine.MaterialUpdated();
     }

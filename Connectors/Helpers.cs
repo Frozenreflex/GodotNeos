@@ -13,8 +13,9 @@ namespace GodotNeos.Connectors;
 
 public enum RenderLayers
 {
-        
+    //TODO
 }
+
 public static class Helpers
 {
     private static Dictionary<string, Shader> shaderMapping = new()
@@ -23,7 +24,9 @@ public static class Helpers
         {"Refract.shader", GodotFrooxEngineRunner.ShaderMap[1]},
         {"NeosUnlit.shader", GodotFrooxEngineRunner.ShaderMap[2]},
     };
+
     public static ArrayMesh GetGodot(this FrooxEngine.Mesh mesh) => ((MeshConnector) mesh?.Connector)?.Mesh;
+
     public static GeometryInstance3D.ShadowCastingSetting ToGodot(this ShadowCastMode mode)
     {
         return mode switch
@@ -35,6 +38,7 @@ public static class Helpers
             _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, null)
         };
     }
+
     public static Mesh.PrimitiveType ToGodot(this SubmeshTopology topology)
     {
         return topology switch
@@ -66,8 +70,12 @@ public static class Helpers
             _ => throw new ArgumentException("Unsupported Mode")
         };
     }
+
     public static Texture GetGodot(this ITexture texture) => ((IGodotTexture) texture?.Connector)?.Texture;
-    public static Material GetGodot(this FrooxEngine.Material material, Material nullMat) => ((MaterialConnector)material.Connector).Material ?? nullMat;
+
+    public static Material GetGodot(this FrooxEngine.Material material, Material nullMat) =>
+        ((MaterialConnector) material.Connector).Material ?? nullMat;
+
     public static Shader GetRealShader(this FrooxEngine.Shader shader, VariantData extra)
     {
         return ShaderVariantManager.GetShader(shader, extra);

@@ -10,10 +10,12 @@ public class RenderTextureConnector : AssetConnector, IRenderTextureConnector, I
     public int2 Size { get; private set; }
     public bool HasAlpha { get; private set; }
     public Texture Texture { get; set; }
+
     public override void Unload()
     {
         Texture = null;
     }
+
     public void Update(int2 size, int depth, TextureFilterMode filterMode, int anisoLevel, TextureWrapMode wrapU,
         TextureWrapMode wrapV, Action onUpdated)
     {

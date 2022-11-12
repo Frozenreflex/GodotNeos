@@ -7,23 +7,27 @@ namespace GodotNeos.Drivers
     public partial class KeyboardDriver : Node, IKeyboardDriver
     {
         private string _typeDelta = "";
+
         public override void _Input(InputEvent @event)
         {
             if (@event is not InputEventKey {Pressed: true} keyEvent) return;
             var scancode = keyEvent.Keycode;
             if (OS.IsKeycodeUnicode((long) scancode)) _typeDelta += OS.GetKeycodeString(scancode);
         }
+
         public bool GetKeyState(Key key)
         {
             var key2 = ToGodot(key);
             return key2 != Godot.Key.Unknown && Input.IsKeyPressed(key2);
         }
+
         public string GetTypeDelta()
         {
             var result = _typeDelta;
             _typeDelta = "";
             return result;
         }
+
         private static Godot.Key ToGodot(Key key)
         {
             return key switch

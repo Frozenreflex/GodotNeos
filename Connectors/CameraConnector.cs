@@ -14,6 +14,7 @@ public class CameraConnector : ComponentConnector<Camera>, IUpdater
     private Environment _environment;
     private RenderTextureConnector _renderTextureConnector;
     private Environment _rootEnvironment;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -39,6 +40,7 @@ public class CameraConnector : ComponentConnector<Camera>, IUpdater
         //Owner.World.Render.Connector.RegisterCamera(Owner);
         //GodotFrooxEngineRunner.AddUpdater(this);
     }
+
     public override void ApplyChanges()
     {
         var proj = Owner.Projection.Value.ToGodot();
@@ -51,6 +53,7 @@ public class CameraConnector : ComponentConnector<Camera>, IUpdater
                 _camera.SetOrthogonal(Owner.OrthographicSize, Owner.NearClipping, Owner.FarClipping);
                 break;
         }
+
         _camera.Environment.BackgroundMode = Owner.Clear.Value.ToGodot();
         _camera.Environment.BackgroundColor = Owner.ClearColor.Value.ToGodot();
         if (_renderTextureConnector != Owner.RenderTexture?.Asset.Connector)
@@ -59,22 +62,26 @@ public class CameraConnector : ComponentConnector<Camera>, IUpdater
             var con = (RenderTextureConnector) Owner.RenderTexture?.Asset.Connector;
             _renderTextureConnector = con;
         }
+
         if (_renderTextureConnector != null)
         {
             _renderTextureConnector.Texture = _texture;
             _viewport.Size = _renderTextureConnector.Size.ToGodot();
         }
     }
+
     public void TickUpdate(float delta)
     {
         //_camera.Environment.Sky = _rootEnvironment.Sky;
     }
+
     public override void Destroy(bool destroyingWorld)
     {
         if (!destroyingWorld && _viewport != null)
         {
             _viewport.QueueFree();
         }
+
         _renderTextureConnector.Texture = _texture;
         base.Destroy(destroyingWorld);
     }

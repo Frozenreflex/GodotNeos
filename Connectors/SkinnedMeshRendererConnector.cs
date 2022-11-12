@@ -7,25 +7,27 @@ using GodotNeos.Scripts;
 
 namespace GodotNeos.Connectors
 {
-    public class SkinnedMeshRendererConnector : MeshRendererConnectorBase<SkinnedMeshRenderer>, ISkinnedMeshRendererConnector, IUpdater
+    public class SkinnedMeshRendererConnector : MeshRendererConnectorBase<SkinnedMeshRenderer>,
+        ISkinnedMeshRendererConnector, IUpdater
     {
         private SkinnedMeshRendererConnector _proxySource;
         public Skeleton3D BoneSource;
         private bool _sendingBoundsUpdate;
-        private SkinnedBounds _currentBoundsMethod = (SkinnedBounds)(-1);
+        private SkinnedBounds _currentBoundsMethod = (SkinnedBounds) (-1);
         public bool LocalBoundingBoxAvailable { get; internal set; }
         public BoundingBox LocalBoundingBox { get; internal set; }
         private int _boneCount;
         public event Action BoundsUpdated;
-        
+
         public override void Initialize()
         {
             base.Initialize();
             BoneSource = new Skeleton3D();
-            ((WorldConnector)World.Connector).MiscRoot.AddChild(BoneSource);
+            ((WorldConnector) World.Connector).MiscRoot.AddChild(BoneSource);
             BoneSource.Name = $"{Owner.Slot.Name} SkinnedMeshRendererConnectorBones".GetUniqueName();
             GodotFrooxEngineRunner.AddUpdater(this);
         }
+
         public override void ApplyChanges()
         {
             base.ApplyChanges();
@@ -55,6 +57,7 @@ namespace GodotNeos.Connectors
                     }
                 }
             }
+
             if (blendShapeWeightsChanged)
             {
                 Owner.BlendShapeWeightsChanged = false;
@@ -66,12 +69,14 @@ namespace GodotNeos.Connectors
                     Instance.SetBlendShapeValue(j, j < weightCount ? blendShapeWeights[j] : 0);
             }
         }
+
         public override void Destroy(bool destroyingWorld)
         {
             GodotFrooxEngineRunner.RemoveUpdater(this);
             BoneSource?.QueueFree();
             base.Destroy(destroyingWorld);
         }
+
         public void TickUpdate(float delta)
         {
             var bones = Owner.Bones;
@@ -80,7 +85,8 @@ namespace GodotNeos.Connectors
             {
                 if (i >= max) break;
                 //todo: this is bad
-                var transform = ((SlotConnector) Owner.Bones[i]?.Connector)?.ForceGetNode3D().GlobalTransform ?? ((WorldConnector)Owner.World.Connector).SlotRoot.Transform;
+                var transform = ((SlotConnector) Owner.Bones[i]?.Connector)?.ForceGetNode3D().GlobalTransform ??
+                                ((WorldConnector) Owner.World.Connector).SlotRoot.Transform;
                 BoneSource.SetBoneGlobalPoseOverride(i, transform, 1);
             }
         }

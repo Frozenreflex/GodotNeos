@@ -21,6 +21,7 @@ namespace GodotNeos.Connectors
                 }
             }
         }
+
         public SystemInfoConnector(HeadOutputDevice headDevice)
         {
             Platform = !IsLinux ? Platform.Windows : Platform.Linux;
@@ -66,9 +67,9 @@ namespace GodotNeos.Connectors
         public string OperatingSystem { get; set; }
         public string CPU { get; set; }
         public string GPU { get; set; }
-        public int? PhysicalCores { get; set;  }
-        public long MemoryBytes { get; set;  }
-        public long VRAMBytes { get; set;  }
+        public int? PhysicalCores { get; set; }
+        public long MemoryBytes { get; set; }
+        public long VRAMBytes { get; set; }
         public int MaxTextureSize => 16384;
         public float TextureSizeRatio => 1f;
         public bool IsGPUTexturePOTByteAligned { get; set; }

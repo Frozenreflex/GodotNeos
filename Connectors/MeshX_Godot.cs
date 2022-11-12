@@ -12,6 +12,7 @@ namespace GodotNeos.Connectors
     public static class MeshX_GodotExtensions
     {
         private static int _temp = 0;
+
         public static void ToGodot(this MeshX meshx, ref ArrayMesh mesh, ref List<Transform3D> bindPoses)
         {
             //TODO: blendshapes
@@ -45,7 +46,8 @@ namespace GodotNeos.Connectors
                             //indices[index] = vert.Index;
                             if (meshx.HasUV0s) uv0s[index] = vert.UV0.ToGodot();
                             if (meshx.HasUV1s) uv1s[index] = vert.UV0.ToGodot();
-                            if (meshx.HasNormals) normals[index] = -vert.Normal.ToGodot(); //normals need to be inverted, ???
+                            if (meshx.HasNormals)
+                                normals[index] = -vert.Normal.ToGodot(); //normals need to be inverted, ???
                             if (meshx.HasBoneBindings)
                             {
                                 var binding = vert.BoneBinding;
@@ -56,6 +58,7 @@ namespace GodotNeos.Connectors
                                     weights[offset + j] = binding.GetWeight(j);
                                 }
                             }
+
                             if (meshx.HasTangents)
                             {
                                 var offset = index * 4;
@@ -65,10 +68,12 @@ namespace GodotNeos.Connectors
                                 tangents[offset + 2] = tan.z;
                                 tangents[offset + 3] = tan.w;
                             }
+
                             if (meshx.HasColors) colors[index] = vert.Color.ToGodot();
                             index++;
                         }
                     }
+
                     meshArray[(int) Mesh.ArrayType.Vertex] = pos.AsSpan();
                     if (meshx.HasNormals) meshArray[(int) Mesh.ArrayType.Normal] = normals.AsSpan();
                     if (meshx.HasTangents) meshArray[(int) Mesh.ArrayType.Tangent] = tangents.AsSpan();
@@ -81,6 +86,7 @@ namespace GodotNeos.Connectors
                         meshArray[(int) Mesh.ArrayType.Weights] = weights.AsSpan();
                     }
                 }
+
                 mesh.AddSurfaceFromArrays(submesh.Topology.ToGodot(), meshArray);
                 //mesh.CallDeferred("surface_set_material", i, GodotFrooxEngineRunner.PlaceholderMaterial);
                 //mesh.SurfaceSetMaterial(i, GodotFrooxEngineRunner.PlaceholderMaterial);
@@ -88,7 +94,7 @@ namespace GodotNeos.Connectors
 
             //ResourceSaver.Save(mesh, Path.Combine(System.Environment.CurrentDirectory, "temp", _temp + ".tres"));
             _temp++;
-            
+
             bindPoses.Clear();
             if (!meshx.HasBoneBindings) return;
             var boneList = meshx.Bones.ToList();

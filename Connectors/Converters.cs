@@ -17,8 +17,10 @@ namespace GodotNeos.Connectors
         public static Vector3 ToGodot(this float3 v) => new(v.x, v.y, v.z);
         public static Vector2 ToGodot(this float2 v) => new(v.x, v.y);
         public static Vector2i ToGodot(this int2 i) => new(i.x, i.y);
-        public static Projection ToGodot(this float4x4 m) => 
+
+        public static Projection ToGodot(this float4x4 m) =>
             new(m.Column0.ToGodot(), m.Column1.ToGodot(), m.Column2.ToGodot(), m.Column3.ToGodot());
+
         public static float2 ToNeos(this Vector2 v) => new(v.x, v.y);
 
         private static readonly Dictionary<TextureFormat, Image.Format> ToGodotFormats =
@@ -32,13 +34,16 @@ namespace GodotNeos.Connectors
                 {TextureFormat.BC2, Image.Format.Dxt3},
                 {TextureFormat.BC3, Image.Format.Dxt5}
             };
+
         private static readonly Dictionary<Image.Format, TextureFormat> ToNeosFormats = ToGodotFormats.Values
             .ToDictionary(value => value, value => ToGodotFormats.First(x => x.Value.Equals(value)).Key);
+
         public static TextureFormat ToNeos(this Image.Format format)
         {
             ToNeosFormats.TryGetValue(format, out var a);
             return a == default ? TextureFormat.Unknown : a;
         }
+
         public static Image.Format ToGodot(this TextureFormat format)
         {
             ToGodotFormats.TryGetValue(format, out var a);

@@ -24,13 +24,14 @@ public static class ShaderVariantManager
                 dict = new ShaderData(b);
                 _shaders.Add(name, dict);
             }
-            
         }
+
         if (dict != null) return dict.GetVariant(input, extra);
         //GD.Print("Shader not implemented: " + name);
         return GodotFrooxEngineRunner.PlaceholderShader;
     }
 }
+
 internal class ShaderData
 {
     public Shader Base;
@@ -48,6 +49,7 @@ internal class ShaderData
         Variants.Add(extra, o);
         return o;
     }
+
     private Shader GenerateVariant(FrooxEngine.Shader input, VariantData extra)
     {
         var b = "shader_type spatial;\n";
@@ -65,6 +67,7 @@ internal class ShaderData
                 break;
             }
         }
+
         if (extra.Culling.HasValue) b += $"#define GODOTCULL {extra.Culling.Value}";
         if (extra.Blending.HasValue) b += $"#define GODOTBLEND {extra.Blending.Value}";
         b += Base.Code.Replace("shader_type spatial;", "");
