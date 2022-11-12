@@ -64,6 +64,8 @@
     <PackageReference Include="Lib.Harmony" Version="2.2.2" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Connectors\test.txt" />
+    <Content Include="$(NeosPath)Neos_Data/Plugins/*.*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 </Project>

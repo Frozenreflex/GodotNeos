@@ -42,7 +42,6 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
     private void Process()
     {
         if (_shader == null) return;
-        _material.Shader = _shader;
         var refreshShader = false;
         foreach (var action in _actions)
         {
@@ -76,6 +75,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         //accounted for
         if (refreshShader)
             _shader = _targetShader.GetRealShader(new VariantData(_targetShader.VariantIndex, _blending, _culling));
+        _material.Shader = _shader;
     }
     public override void Unload()
     {
@@ -153,7 +153,6 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
             _shader = _targetShader.GetRealShader(new VariantData(shader.VariantIndex, _blending, _culling));
         }
         Process();
-        _material.Shader = _shader;
         /*
         if (_shader != null && _targetShader != null && _targetShader.Metadata.SourceFile.FileName == "Projection360.shader")
         {
