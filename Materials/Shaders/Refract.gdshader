@@ -9,7 +9,7 @@ uniform sampler2D NormalMap;
 uniform float ColorMask;
 
 void fragment() {
-	vec4 c = vec4(0);
+	//vec4 c = vec4(0);
 	vec2 grabUv = SCREEN_UV.xy;
 	NORMAL = (INV_VIEW_MATRIX * vec4(NORMAL, 1)).xyz;
 #ifdef NORMALMAP

@@ -9,6 +9,7 @@ namespace GodotNeos.Connectors;
 public static class ShaderVariantManager
 {
     private static readonly Dictionary<string, ShaderData> _shaders = new();
+    private static List<string> _invalid = new();
 
     public static Shader GetShader(FrooxEngine.Shader input, VariantData extra)
     {
@@ -27,7 +28,11 @@ public static class ShaderVariantManager
         }
 
         if (dict != null) return dict.GetVariant(input, extra);
-        //GD.Print("Shader not implemented: " + name);
+        if (!_invalid.Contains(name))
+        {
+            GD.Print("Shader not implemented: " + name);
+            _invalid.Add(name);
+        }
         return GodotFrooxEngineRunner.PlaceholderShader;
     }
 }
