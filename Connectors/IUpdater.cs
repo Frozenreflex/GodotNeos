@@ -1,7 +1,6 @@
-namespace GodotNeos.Connectors
+namespace GodotNeos.Connectors;
+
+public interface IUpdater
 {
-    public interface IUpdater
-    {
-        void TickUpdate(float delta);
-    }
+    void TickUpdate(float delta);
 }

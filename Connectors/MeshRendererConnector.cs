@@ -1,8 +1,7 @@
 using FrooxEngine;
 
-namespace GodotNeos.Connectors
+namespace GodotNeos.Connectors;
+
+public class MeshRendererConnector : MeshRendererConnectorBase<MeshRenderer>
 {
-    public class MeshRendererConnector : MeshRendererConnectorBase<MeshRenderer>
-    {
-    }
 }

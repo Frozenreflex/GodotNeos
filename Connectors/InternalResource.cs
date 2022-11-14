@@ -7,82 +7,81 @@ using Environment = System.Environment;
 using File = System.IO.File;
 using Path = System.IO.Path;
 
-namespace GodotNeos.Connectors
+namespace GodotNeos.Connectors;
+
+public partial class InternalResource : Node, IInternalResource
 {
-    public partial class InternalResource : Node, IInternalResource
+    private struct LoadRequest
     {
-        private struct LoadRequest
+        public string path;
+        public TaskCompletionSource<System.IO.Stream> stream;
+        public TaskCompletionSource<string> text;
+    }
+
+    private Queue<LoadRequest> loadRequests = new();
+
+    private bool hasRequests;
+
+    public override void _Process(double delta)
+    {
+        if (!hasRequests)
         {
-            public string path;
-            public TaskCompletionSource<System.IO.Stream> stream;
-            public TaskCompletionSource<string> text;
+            return;
         }
 
-        private Queue<LoadRequest> loadRequests = new();
-
-        private bool hasRequests;
-
-        public override void _Process(double delta)
+        lock (loadRequests)
         {
-            if (!hasRequests)
+            while (loadRequests.Count > 0)
             {
-                return;
-            }
-
-            lock (loadRequests)
-            {
-                while (loadRequests.Count > 0)
+                var loadRequest = loadRequests.Dequeue();
+                var path = Path.Combine(Environment.CurrentDirectory, loadRequest.path);
+                if (!File.Exists(path))
                 {
-                    var loadRequest = loadRequests.Dequeue();
-                    var path = Path.Combine(Environment.CurrentDirectory, loadRequest.path);
-                    if (!File.Exists(path))
-                    {
-                        loadRequest.stream?.SetResult(null);
-                        loadRequest.text?.SetResult(null);
-                    }
-
-                    if (loadRequest.stream != null)
-                    {
-                        var bytes = File.ReadAllBytes(path);
-                        loadRequest.stream.SetResult(new MemoryStream(bytes));
-                    }
-                    else
-                    {
-                        var text = File.ReadAllText(path);
-                        loadRequest.text.SetResult(text);
-                    }
+                    loadRequest.stream?.SetResult(null);
+                    loadRequest.text?.SetResult(null);
                 }
 
-                hasRequests = false;
+                if (loadRequest.stream != null)
+                {
+                    var bytes = File.ReadAllBytes(path);
+                    loadRequest.stream.SetResult(new MemoryStream(bytes));
+                }
+                else
+                {
+                    var text = File.ReadAllText(path);
+                    loadRequest.text.SetResult(text);
+                }
             }
-        }
 
-        public Task<System.IO.Stream> ReadBinaryResource(string path)
+            hasRequests = false;
+        }
+    }
+
+    public Task<System.IO.Stream> ReadBinaryResource(string path)
+    {
+        var item = default(LoadRequest);
+        item.path = path;
+        item.stream = new TaskCompletionSource<System.IO.Stream>();
+        lock (loadRequests)
         {
-            var item = default(LoadRequest);
-            item.path = path;
-            item.stream = new TaskCompletionSource<System.IO.Stream>();
-            lock (loadRequests)
-            {
-                loadRequests.Enqueue(item);
-                hasRequests = true;
-            }
-
-            return item.stream.Task;
+            loadRequests.Enqueue(item);
+            hasRequests = true;
         }
 
-        public Task<string> ReadTextResource(string path)
+        return item.stream.Task;
+    }
+
+    public Task<string> ReadTextResource(string path)
+    {
+        var item = default(LoadRequest);
+        item.path = path;
+        item.text = new TaskCompletionSource<string>();
+        lock (loadRequests)
         {
-            var item = default(LoadRequest);
-            item.path = path;
-            item.text = new TaskCompletionSource<string>();
-            lock (loadRequests)
-            {
-                loadRequests.Enqueue(item);
-                hasRequests = true;
-            }
-
-            return item.text.Task;
+            loadRequests.Enqueue(item);
+            hasRequests = true;
         }
+
+        return item.text.Task;
     }
 }
