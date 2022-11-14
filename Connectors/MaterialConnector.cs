@@ -46,14 +46,9 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         var refreshShader = false;
         foreach (var action in _actions)
         {
-            if (action.Index >= _properties.Count) continue; //todo: wtf?
+            if (action.Index >= _properties.Count) continue;
             var property = _properties[action.Index];
-            //GD.Print($"Parameter: {property} Value: {action.Value.ToString()}");
             _material.SetShaderParameter(property, action.Value);
-            /*
-            if (_targetShader.Metadata.SourceFile.FileName == "Projection360.shader")
-                GD.Print($"{property} ({_shader.HasParameter(property)}): {_material.GetShaderParameter(property)}");
-                */
             switch (property.ToString())
             {
                 case "Cull":
@@ -68,11 +63,6 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         }
 
         _actions.Clear();
-        /*
-        if (_targetShader.Metadata.SourceFile.FileName == "Projection360.shader")
-            GD.Print(RenderingServer.GetShaderParameterList(_shader.GetRid()));
-            */
-
         //even though we don't have a real new variant, blending and culling are new variants that need to be
         //accounted for
         if (refreshShader)
@@ -105,20 +95,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
 
     //todo: i think UV wrapping modes have to be done within the material itself,
     //look into this
-    public void SetTexture(int property, ITexture texture)
-    {
-        SetParam(property, texture.GetGodot());
-        /*
-        var tex = texture.GetGodot();
-        if (tex != null)
-        {
-            SetParam(property, tex.GetRid());
-            return;
-        }
-        SetParam(property, default);
-        */
-        //SetParam(property, tex != null ? tex.GetRid() : default);
-    }
+    public void SetTexture(int property, ITexture texture) => SetParam(property, texture.GetGodot());
 
     public void SetDebug(bool debug, string tag)
     {
@@ -162,18 +139,6 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         }
 
         Process();
-        /*
-        if (_shader != null && _targetShader != null && _targetShader.Metadata.SourceFile.FileName == "Projection360.shader")
-        {
-            foreach (var p in _properties)
-            {
-                GD.Print(p);
-                GD.Print(_shader.HasParameter(p));
-            }
-            
-            //GD.Print(RenderingServer.GetShaderParameterList(_shader.GetRid()));
-        }
-        */
         onDone(false); //?????????
         //todo: figure out what the bool for AssetIntegrated does
         Engine.MaterialUpdated();
