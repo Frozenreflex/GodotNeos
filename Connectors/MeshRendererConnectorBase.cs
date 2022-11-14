@@ -31,11 +31,9 @@ public class MeshRendererConnectorBase<T> : ComponentConnector<T> where T : Mesh
 
             meshWasChanged = Owner.Mesh.GetWasChangedAndClear();
             if (meshWasChanged) Instance.Mesh = Owner.Mesh.Asset.GetGodot();
-            var flag = false;
             if (Owner.MaterialsChanged || meshWasChanged)
             {
                 Owner.MaterialsChanged = false;
-                flag = true;
                 materialCount = 1;
                 var mat = GodotFrooxEngineRunner.PlaceholderMaterial;
                 //Material material = (Owner.IsLocalElement ? MaterialConnector.InvisibleMaterial : MaterialConnector.NullMaterial);

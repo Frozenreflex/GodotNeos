@@ -131,10 +131,9 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
             var name = property.Name;
             if (name.StartsWith("_")) name = name[1..];
             var index = _properties.IndexOf(name);
-            property.Initialize(index != -1 ? index : properties.Count);
+            property.Initialize(index != -1 ? index : _properties.Count);
             if (index == -1) _properties.Add(name);
         }
-
         onDone();
     }
 

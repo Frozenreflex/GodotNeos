@@ -47,7 +47,7 @@ public static class MeshX_GodotExtensions
                         if (meshx.HasUV0s) uv0s[index] = vert.UV0.ToGodot();
                         if (meshx.HasUV1s) uv1s[index] = vert.UV0.ToGodot();
                         if (meshx.HasNormals)
-                            normals[index] = -vert.Normal.ToGodot(); //normals need to be inverted, ???
+                            normals[index] = -vert.Normal.ToGodot(); //TODO: this is probably wrong, but without inverting the normals they face the wrong way
                         if (meshx.HasBoneBindings)
                         {
                             var binding = vert.BoneBinding;
