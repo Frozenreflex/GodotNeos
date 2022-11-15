@@ -3,19 +3,19 @@ render_mode unshaded;
 
 #include "res://Materials/RenderMode.gdshaderinc"
 
-uniform sampler2D MainTex;
+uniform sampler2D MainTex : source_color;
 uniform vec4 MainTex_ST;
 uniform vec4 RightEye_ST;
 uniform samplerCube MainCube;
 uniform samplerCube SecondCube;
 
-uniform sampler2D SecondTex;
+uniform sampler2D SecondTex : source_color;
 uniform vec4 SecondTex_ST;
 uniform float TextureLerp;
 uniform float CubeLOD;
 
 uniform float ProjectionLerp;
-uniform vec4 Tint;
+uniform vec4 Tint : source_color;
 
 uniform vec4 FOV;
 uniform vec4 SecondTexOffset;
@@ -24,12 +24,12 @@ uniform vec4 OutsideColor;
 uniform float Exposure;
 uniform float Gamma;
 
-uniform sampler2D TintTex;
+uniform sampler2D TintTex : source_color;
 uniform vec4 TintTex_ST;
-uniform vec4 Tint0;
-uniform vec4 Tint1;
+uniform vec4 Tint0 : source_color;
+uniform vec4 Tint1 : source_color;
 
-uniform sampler2D OffsetTex;
+uniform sampler2D OffsetTex : source_color;
 uniform vec4 OffsetTex_ST;
 uniform sampler2D OffsetMask;
 uniform vec4 OffsetMagnitude;

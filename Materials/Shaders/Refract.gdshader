@@ -5,7 +5,7 @@ render_mode unshaded;
 
 uniform float RefractionStrength;
 
-uniform sampler2D NormalMap;
+uniform sampler2D NormalMap : hint_normal;
 uniform float ColorMask;
 
 void fragment() {

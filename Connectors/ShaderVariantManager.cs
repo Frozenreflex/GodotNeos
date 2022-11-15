@@ -72,9 +72,10 @@ internal class ShaderData
                 break;
             }
         }
-
         if (extra.Culling.HasValue) b += $"#define GODOTCULL {extra.Culling.Value}";
-        if (extra.Blending.HasValue) b += $"#define GODOTBLEND {extra.Blending.Value}";
+        var blend = extra.Blending();
+        if (blend.HasValue) b += $"#define GODOTBLEND {blend.Value}";
+        if (extra.ZWrite.HasValue) b += $"#define GODOTZWRITE {extra.ZWrite.Value}";
         b += Base.Code.Replace("shader_type spatial;", "");
         var s = new Shader();
         s.Code = b;
@@ -85,13 +86,52 @@ internal class ShaderData
 public struct VariantData
 {
     public uint Variant;
-    public int? Blending;
+    public string BlendingTag;
+    public int? BlendingSrc;
+    public int? BlendingDst;
     public int? Culling;
+    public int? ZWrite;
 
-    public VariantData(uint? v, int? b = null, int? c = null)
+    public VariantData(uint? v, int? bs = null, int? bd = null, string bt = null, int? c = null, int? zw = null)
     {
         Variant = v ?? 0;
-        Blending = b;
+        BlendingTag = null;
+        BlendingSrc = bs;
+        BlendingDst = bd;
         Culling = c;
+        ZWrite = zw;
+    }
+
+    public int? Blending()
+    {
+        //we aren't blending
+        if (!BlendingSrc.HasValue || !BlendingDst.HasValue || BlendingTag == null) return null;
+        //rider created this delightfully horrible nested switch statement lmao
+        switch (BlendingSrc)
+        {
+            case 1:
+                switch (BlendingDst)
+                {
+                    case 1:
+                        switch (BlendingTag)
+                        {
+                            case "Opaque":
+                                return 0; //Opaque
+                            case "TransparentCutout":
+                                return 1; //Cutout
+                            case "Transparent":
+                                return 4; //Additive
+                        }
+                        break;
+                    case 10:
+                        return 3; //Transparent
+                }
+                break;
+            case 5 when BlendingDst == 10:
+                return 2; //Alpha
+            case 2 when BlendingDst == 0:
+                return 5; //Multiply
+        }
+        return null; //cant identify the blending mode
     }
 }

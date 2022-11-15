@@ -4,10 +4,10 @@ render_mode unshaded;
 #include "res://Materials/RenderMode.gdshaderinc"
 #include "res://Materials/NeosCommon.gdshaderinc"
 
-uniform sampler2D Tex;
+uniform sampler2D Tex : hint_default_white;
 uniform vec4 Tex_ST;
 uniform vec4 RightEye_ST;
-uniform vec4 Color;
+uniform vec4 Color : source_color;
 uniform float Cutoff;
 
 uniform sampler2D OffsetTex;

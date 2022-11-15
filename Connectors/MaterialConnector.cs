@@ -29,7 +29,14 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
     private List<MaterialAction> _actions;
     private uint _lastVariant;
     private int? _culling;
-    private int? _blending;
+    private static int CullIndex = -1;
+    private int? _blendingSrc;
+    private static int BlendSrcIndex = -1;
+    private int? _blendingDst;
+    private static int BlendDstIndex = -1;
+    private int? _zwrite;
+    private static int ZWriteIndex = -1;
+    private string _blendingTag;
     public ShaderMaterial Material => _material;
 
     public void Initialize(Asset asset)
@@ -47,18 +54,29 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         foreach (var action in _actions)
         {
             if (action.Index >= _properties.Count) continue;
+            var index = action.Index;
             var property = _properties[action.Index];
             _material.SetShaderParameter(property, action.Value);
-            switch (property.ToString())
+            //TODO: this is horrible
+            if (index == CullIndex)
             {
-                case "Cull":
-                    _culling = (int) action.Value.AsSingle();
-                    refreshShader = true;
-                    break;
-                case "Blend":
-                    _blending = (int) action.Value.AsSingle();
-                    refreshShader = true;
-                    break;
+                _culling = (int) action.Value.AsSingle();
+                refreshShader = true;
+            }
+            else if (index == BlendSrcIndex)
+            {
+                _blendingSrc = (int) action.Value.AsSingle();
+                refreshShader = true;
+            }
+            else if (index == BlendDstIndex)
+            {
+                _blendingDst = (int) action.Value.AsSingle();
+                refreshShader = true;
+            }
+            else if (index == ZWriteIndex)
+            {
+                _zwrite = (int) action.Value.AsSingle();
+                refreshShader = true;
             }
         }
 
@@ -66,7 +84,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         //even though we don't have a real new variant, blending and culling are new variants that need to be
         //accounted for
         if (refreshShader)
-            _shader = _targetShader.GetRealShader(new VariantData(_targetShader.VariantIndex, _blending, _culling));
+            _shader = _targetShader.GetRealShader(new VariantData(_targetShader.VariantIndex, _blendingSrc, _blendingDst, _blendingTag, _culling, _zwrite));
         _material.Shader = _shader;
     }
 
@@ -108,8 +126,30 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
             var name = property.Name;
             if (name.StartsWith("_")) name = name[1..];
             var index = _properties.IndexOf(name);
-            property.Initialize(index != -1 ? index : _properties.Count);
-            if (index == -1) _properties.Add(name);
+            if (index == -1)
+            {
+                property.Initialize(_properties.Count);
+                switch (name)
+                {
+                    case "Cull":
+                        CullIndex = _properties.Count;
+                        break;
+                    case "SrcBlend":
+                        BlendSrcIndex = _properties.Count;
+                        break;
+                    case "DstBlend":
+                        BlendDstIndex = _properties.Count;
+                        break;
+                    case "ZWrite":
+                        ZWriteIndex = _properties.Count;
+                        break;
+                }
+                _properties.Add(name);
+            }
+            else
+            {
+                property.Initialize(index);
+            }
         }
         onDone();
     }
@@ -124,10 +164,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
 
     public void SetTag(MaterialTag tag, string value)
     {
-        //do tags do anything?
-        if (tag == MaterialTag.RenderType)
-        {
-        }
+        if (tag == MaterialTag.RenderType) _blendingTag = value;
     }
 
     public void ApplyChanges(FrooxEngine.Shader shader, AssetIntegrated onDone)
@@ -135,7 +172,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         if (_targetShader != shader)
         {
             _targetShader = shader;
-            _shader = _targetShader.GetRealShader(new VariantData(shader.VariantIndex, _blending, _culling));
+            _shader = _targetShader.GetRealShader(new VariantData(shader.VariantIndex, _blendingSrc, _blendingDst, _blendingTag, _culling, _zwrite));
         }
 
         Process();

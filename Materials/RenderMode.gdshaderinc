@@ -28,3 +28,14 @@
 #endif
 
 #endif
+
+#ifdef GODOTZWRITE
+
+#if GODOTZWRITE == 0
+    render_mode depth_draw_opaque;
+#endif
+#if GODOTZWRITE == 1
+    render_mode depth_draw_never;
+#endif
+
+#endif

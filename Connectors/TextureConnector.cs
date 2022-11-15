@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using CodeX;
 using FrooxEngine;
 using Godot;
@@ -18,7 +19,7 @@ public class TextureConnector : AssetConnector, ITexture2DConnector, ICubemapCon
     private static int _debug;
 
     // ReSharper disable BitwiseOperatorOnEnumWithoutFlags
-    private static int _compressedTypes = (int) (Image.Format.Dxt1 | Image.Format.Dxt3 | Image.Format.Dxt5);
+    private static Image.Format[] _compressedTypes = {Image.Format.Dxt1, Image.Format.Dxt3, Image.Format.Dxt5};
 
     public override void Unload()
     {
@@ -32,12 +33,11 @@ public class TextureConnector : AssetConnector, ITexture2DConnector, ICubemapCon
         var size = _image.GetSize();
         if (size != Vector2i.Zero)
         {
-            _image.Convert(
-                target); //TODO: we can't convert to and from compressed formats, we need to use compress and decompress
+            _image.Convert(target); 
+            //TODO: we can't convert to and from compressed formats, we need to use compress and decompress
             if (size != new Vector2i(width, height)) _image.Resize(width, height);
             _texture.SetImage(_image);
         }
-
         onDone(true); //???
     }
 
@@ -46,21 +46,26 @@ public class TextureConnector : AssetConnector, ITexture2DConnector, ICubemapCon
         TextureCheck();
         var format = data.Format.ToGodot();
         _image.SetData(data.Size.x, data.Size.y, data.HasMipMaps, format, data.RawData);
-        if (_image.GetSize() != Vector2i.Zero && format == Image.Format.Dxt5)
+        var compressed = _compressedTypes.Contains(format);
+        /*
+        if (_image.GetSize() != Vector2i.Zero)
         {
-            //TODO: replace this with a better Y flipping algorithm
-            var flip = new Image();
-            flip.CopyFrom(_image);
-            flip.Decompress();
-            flip.FlipY();
-            flip.Compress(Image.CompressMode.S3tc);
-            flip.Convert(format);
-            _image.CopyFrom(flip);
+            if (compressed)
+            {
+                _image.Decompress();
+                _image.FlipY();
+                _image.Compress(Image.CompressMode.S3tc);
+                //_image.Convert(format);
+            }
+            else
+            {
+                _image.FlipY();
+            }
+            //TODO: ???????????????????
         }
-
+        */
         _texture.SetImage(_image);
-        //_image.SavePng(Path.Combine(System.Environment.CurrentDirectory, "temp", _debug + ".png"));
-        //GD.Print($"{_debug}: {data.Format.ToGodot().ToString()}");
+        _image.SavePng(Path.Combine(System.Environment.CurrentDirectory, "temp", _debug + "-" + format + ".png"));
         _debug++;
         onSet(false); //???
     }

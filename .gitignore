@@ -1,6 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 
+# Temp directory we use for dumping resources for testing
+temp/
+
 Cache
 Data
 Logs

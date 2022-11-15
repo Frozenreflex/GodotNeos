@@ -18,13 +18,6 @@ public enum RenderLayers
 
 public static class Helpers
 {
-    private static Dictionary<string, Shader> shaderMapping = new()
-    {
-        {"StandardNeos.shader", GodotFrooxEngineRunner.ShaderMap[0]},
-        {"Refract.shader", GodotFrooxEngineRunner.ShaderMap[1]},
-        {"NeosUnlit.shader", GodotFrooxEngineRunner.ShaderMap[2]},
-    };
-
     public static ArrayMesh GetGodot(this FrooxEngine.Mesh mesh) => ((MeshConnector) mesh?.Connector)?.Mesh;
 
     public static GeometryInstance3D.ShadowCastingSetting ToGodot(this ShadowCastMode mode)
