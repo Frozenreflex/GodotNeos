@@ -24,7 +24,8 @@ public class SystemInfoConnector : ISystemInfo
 
     public SystemInfoConnector(HeadOutputDevice headDevice)
     {
-        Platform = !IsLinux ? Platform.Windows : Platform.Linux;
+        //Platform = IsLinux ? Platform.Linux : Platform.Windows;
+        Platform = Platform.Other;
         OperatingSystem = Environment.OSVersion.ToString();
         HeadDevice = headDevice;
         UsingLinearSpace = true;

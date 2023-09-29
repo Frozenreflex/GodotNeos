@@ -17,8 +17,6 @@ public class TextureConnector : AssetConnector, ITexture2DConnector, ICubemapCon
     private Image _image;
     private ImageTexture _texture;
     private static int _debug;
-
-    // ReSharper disable BitwiseOperatorOnEnumWithoutFlags
     private static Image.Format[] _compressedTypes = {Image.Format.Dxt1, Image.Format.Dxt3, Image.Format.Dxt5};
 
     public override void Unload()
@@ -31,11 +29,11 @@ public class TextureConnector : AssetConnector, ITexture2DConnector, ICubemapCon
         var current = _image.GetFormat();
         var target = format.ToGodot();
         var size = _image.GetSize();
-        if (size != Vector2i.Zero)
+        if (size != Vector2I.Zero)
         {
             _image.Convert(target); 
             //TODO: we can't convert to and from compressed formats, we need to use compress and decompress
-            if (size != new Vector2i(width, height)) _image.Resize(width, height);
+            if (size != new Vector2I(width, height)) _image.Resize(width, height);
             _texture.SetImage(_image);
         }
         onDone(true); //???
@@ -65,7 +63,7 @@ public class TextureConnector : AssetConnector, ITexture2DConnector, ICubemapCon
         }
         */
         _texture.SetImage(_image);
-        _image.SavePng(Path.Combine(System.Environment.CurrentDirectory, "temp", _debug + "-" + format + ".png"));
+        //_image.SavePng(Path.Combine(System.Environment.CurrentDirectory, "temp", _debug + "-" + format + ".png"));
         _debug++;
         onSet(false); //???
     }

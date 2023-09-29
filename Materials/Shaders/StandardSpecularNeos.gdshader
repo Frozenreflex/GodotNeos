@@ -33,14 +33,11 @@ void fragment() {
 	EMISSION = EmissionColor.rgb;
 	EMISSION *= texture(EmissionMap, trans).xyz;
 	
-	//todo: figure out how specular works
-	
+	//TODO: specular
 	#ifdef _SPECGLOSSMAP
 	vec4 s = texture(SpecGlossMap, trans);
-	
 	ROUGHNESS = 1.0 - s.a;
 	#else
-	
 	ROUGHNESS = 1.0 - Glossiness;
 	#endif
 }

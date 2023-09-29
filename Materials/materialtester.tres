@@ -1,26 +1,14 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://db2s2re3awvjy"]
 
-[ext_resource type="Shader" path="res://Materials/Shaders/Projection360.gdshader" id="1_2d4tl"]
+[ext_resource type="Shader" path="res://Materials/Shaders/NeosTextUnlit.gdshader" id="1_ny8wq"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_2d4tl")
-shader_parameter/CubeLOD = null
-shader_parameter/Exposure = 1.0
-shader_parameter/FOV = Vector4(6.283, 3.142, 0, 0)
-shader_parameter/Gamma = 1.0
-shader_parameter/MainTex_ST = Vector4(1, 1, 0, 0)
-shader_parameter/MaxIntensity = 1.0
-shader_parameter/OffsetMagnitude = null
-shader_parameter/OffsetTex_ST = null
-shader_parameter/OutsideColor = null
-shader_parameter/PerspectiveFOV = null
-shader_parameter/ProjectionLerp = null
-shader_parameter/RightEye_ST = null
-shader_parameter/SecondTexOffset = null
-shader_parameter/SecondTex_ST = null
-shader_parameter/TextureLerp = null
-shader_parameter/Tint = Vector4(1, 1, 1, 1)
-shader_parameter/Tint0 = null
-shader_parameter/Tint1 = null
-shader_parameter/TintTex_ST = null
+shader = ExtResource("1_ny8wq")
+shader_parameter/TintColor = Color(1, 1, 1, 1)
+shader_parameter/OutlineColor = null
+shader_parameter/BackgroundColor = Color(0, 0, 0, 0)
+shader_parameter/Range = Vector2(0.005, 0.005)
+shader_parameter/FaceDilate = 0.0
+shader_parameter/FaceSoftness = 0.0
+shader_parameter/OutlineSize = null

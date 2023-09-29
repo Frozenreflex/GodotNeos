@@ -1,0 +1,9 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/AssemblyExplorer/XmlDocument/@EntryValue">&lt;AssemblyExplorer&gt;
+  &lt;Assembly Path="/home/frozenreflex/.nuget/packages/monomod.common/22.6.3.1/lib/net5.0/MonoMod.Common.dll" /&gt;
+  &lt;Assembly Path="/mnt/LocalDisk/SteamLibrary/steamapps/common/NeosVR/Neos_Data/Managed/FrooxEngine.dll" /&gt;
+  &lt;Assembly Path="/mnt/LocalDisk/SteamLibrary/steamapps/common/NeosVR/Neos_Data/Managed/NYoutubeDL.dll" /&gt;
+  &lt;Assembly Path="/mnt/LocalDisk/SteamLibrary/steamapps/common/NeosVR/Neos_Data/Managed/Steamworks.NET.dll" /&gt;
+  &lt;Assembly Path="/mnt/LocalDisk/SteamLibrary/steamapps/common/NeosVR/Neos_Data/Managed/PostX.dll" /&gt;
+  &lt;Assembly Path="/mnt/LocalDisk/SteamLibrary/steamapps/common/NeosVR/Neos_Data/Managed/POpusCodec.dll" /&gt;
+&lt;/AssemblyExplorer&gt;</s:String></wpf:ResourceDictionary>

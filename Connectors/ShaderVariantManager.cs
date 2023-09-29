@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using BaseX;
 using Godot;
 using GodotNeos.Scripts;
-using Mono.Cecil;
 
 namespace GodotNeos.Connectors;
 
@@ -30,7 +30,7 @@ public static class ShaderVariantManager
         if (dict != null) return dict.GetVariant(input, extra);
         if (!_invalid.Contains(name))
         {
-            GD.Print("Shader not implemented: " + name);
+            UniLog.Log("Shader not implemented: " + name);
             _invalid.Add(name);
         }
         return GodotFrooxEngineRunner.PlaceholderShader;
@@ -72,13 +72,17 @@ internal class ShaderData
                 break;
             }
         }
-        if (extra.Culling.HasValue) b += $"#define GODOTCULL {extra.Culling.Value}";
+        if (extra.Culling.HasValue) b += $"#define GODOTCULL {extra.Culling.Value}\n";
         var blend = extra.Blending();
-        if (blend.HasValue) b += $"#define GODOTBLEND {blend.Value}";
-        if (extra.ZWrite.HasValue) b += $"#define GODOTZWRITE {extra.ZWrite.Value}";
+        if (blend.HasValue) b += $"#define GODOTBLEND {blend.Value}\n";
+        if (extra.ZWrite.HasValue) b += $"#define GODOTZWRITE {extra.ZWrite.Value}\n";
         b += Base.Code.Replace("shader_type spatial;", "");
         var s = new Shader();
         s.Code = b;
+        if (input.Metadata.SourceFile.FileName.Contains("NeosTextUnlit"))
+        {
+            GD.Print(b);
+        }
         return s;
     }
 }
@@ -95,7 +99,7 @@ public struct VariantData
     public VariantData(uint? v, int? bs = null, int? bd = null, string bt = null, int? c = null, int? zw = null)
     {
         Variant = v ?? 0;
-        BlendingTag = null;
+        BlendingTag = bt;
         BlendingSrc = bs;
         BlendingDst = bd;
         Culling = c;

@@ -22,10 +22,10 @@ public class CameraConnector : ComponentConnector<Camera>, IUpdater
         _camera = new Camera3D();
         AttachedNode3D.AddChild(_viewport);
         _viewport.AddChild(_camera);
-        _viewport.World3d = GodotFrooxEngineRunner.Root.GetWorld3d();
+        _viewport.World3D = GodotFrooxEngineRunner.Root.GetWorld3D();
         _texture = _viewport.GetTexture();
         _camera.Environment = new Environment();
-        _rootEnvironment = GodotFrooxEngineRunner.Root.GetWorld3d().Environment;
+        _rootEnvironment = GodotFrooxEngineRunner.Root.GetWorld3D().Environment;
         //UnityCamera.allowHDR = true;
         /*
         if (_layerMask == 0)

@@ -12,9 +12,15 @@ config_version=5
 
 config/name="GodotNeos"
 run/main_scene="res://Scene/Scene.tscn"
-config/features=PackedStringArray("4.0", "C#")
+config/features=PackedStringArray("4.1", "C#")
 config/icon="res://icon.svg"
 
 [dotnet]
 
 project/assembly_name="GodotNeos"
+
+[layer_names]
+
+3d_render/layer_1="Main"
+3d_render/layer_2="Hidden"
+3d_render/layer_3="Overlay"

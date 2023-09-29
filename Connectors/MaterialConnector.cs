@@ -4,7 +4,6 @@ using System.Linq;
 using BaseX;
 using FrooxEngine;
 using Godot;
-using Texture2D = Godot.Texture2D;
 
 namespace GodotNeos.Connectors;
 
@@ -22,58 +21,57 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         }
     }
 
-    private static readonly List<StringName> _properties = new();
-    private ShaderMaterial _material;
+    private static readonly List<StringName> Properties = new();
     private Godot.Shader _shader;
     private FrooxEngine.Shader _targetShader;
     private List<MaterialAction> _actions;
-    private uint _lastVariant;
+    //private uint _lastVariant;
     private int? _culling;
-    private static int CullIndex = -1;
+    private static int _cullIndex = -1;
     private int? _blendingSrc;
-    private static int BlendSrcIndex = -1;
+    private static int _blendSrcIndex = -1;
     private int? _blendingDst;
-    private static int BlendDstIndex = -1;
+    private static int _blendDstIndex = -1;
     private int? _zwrite;
-    private static int ZWriteIndex = -1;
+    private static int _zWriteIndex = -1;
     private string _blendingTag;
-    public ShaderMaterial Material => _material;
+    public ShaderMaterial Material { get; private set; }
 
-    public void Initialize(Asset asset)
+    public new void Initialize(Asset asset)
     {
         base.Initialize(asset);
-        _material = new ShaderMaterial();
+        Material = new ShaderMaterial();
         _actions = new List<MaterialAction>();
-        Process();
+        Process(true);
     }
 
-    private void Process()
+    private void Process(bool init)
     {
         if (_shader == null) return;
         var refreshShader = false;
         foreach (var action in _actions)
         {
-            if (action.Index >= _properties.Count) continue;
+            if (action.Index >= Properties.Count) continue;
             var index = action.Index;
-            var property = _properties[action.Index];
-            _material.SetShaderParameter(property, action.Value);
+            var property = Properties[action.Index];
+            Material.SetShaderParameter(property, action.Value);
             //TODO: this is horrible
-            if (index == CullIndex)
+            if (index == _cullIndex)
             {
                 _culling = (int) action.Value.AsSingle();
                 refreshShader = true;
             }
-            else if (index == BlendSrcIndex)
+            else if (index == _blendSrcIndex)
             {
                 _blendingSrc = (int) action.Value.AsSingle();
                 refreshShader = true;
             }
-            else if (index == BlendDstIndex)
+            else if (index == _blendDstIndex)
             {
                 _blendingDst = (int) action.Value.AsSingle();
                 refreshShader = true;
             }
-            else if (index == ZWriteIndex)
+            else if (index == _zWriteIndex)
             {
                 _zwrite = (int) action.Value.AsSingle();
                 refreshShader = true;
@@ -83,14 +81,14 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         _actions.Clear();
         //even though we don't have a real new variant, blending and culling are new variants that need to be
         //accounted for
-        if (refreshShader)
+        if (refreshShader || init)
             _shader = _targetShader.GetRealShader(new VariantData(_targetShader.VariantIndex, _blendingSrc, _blendingDst, _blendingTag, _culling, _zwrite));
-        _material.Shader = _shader;
+        Material.Shader = _shader;
     }
 
     public override void Unload()
     {
-        _material = null;
+        Material = null;
     }
 
     private void SetParam(int property, Variant value)
@@ -107,12 +105,11 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
 
     public void SetFloat4Array(int property, List<float4> values) => SetParam(property,
         new Godot.Collections.Array<Vector4>(values.Select(i => i.ToGodot())));
-
-    //todo: godot doesnt have a "matrix 4x4" type, but has types that are 4x4 matrices, check if this works
     public void SetMatrix(int property, in float4x4 matrix) => SetParam(property, matrix.ToGodot());
 
     //todo: i think UV wrapping modes have to be done within the material itself,
     //look into this
+    //todo: filtering modes too
     public void SetTexture(int property, ITexture texture) => SetParam(property, texture.GetGodot());
 
     public void SetDebug(bool debug, string tag)
@@ -125,26 +122,26 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
         {
             var name = property.Name;
             if (name.StartsWith("_")) name = name[1..];
-            var index = _properties.IndexOf(name);
+            var index = Properties.IndexOf(name);
             if (index == -1)
             {
-                property.Initialize(_properties.Count);
+                property.Initialize(Properties.Count);
                 switch (name)
                 {
                     case "Cull":
-                        CullIndex = _properties.Count;
+                        _cullIndex = Properties.Count;
                         break;
                     case "SrcBlend":
-                        BlendSrcIndex = _properties.Count;
+                        _blendSrcIndex = Properties.Count;
                         break;
                     case "DstBlend":
-                        BlendDstIndex = _properties.Count;
+                        _blendDstIndex = Properties.Count;
                         break;
                     case "ZWrite":
-                        ZWriteIndex = _properties.Count;
+                        _zWriteIndex = Properties.Count;
                         break;
                 }
-                _properties.Add(name);
+                Properties.Add(name);
             }
             else
             {
@@ -175,7 +172,7 @@ public class MaterialConnector : AssetConnector, IMaterialConnector
             _shader = _targetShader.GetRealShader(new VariantData(shader.VariantIndex, _blendingSrc, _blendingDst, _blendingTag, _culling, _zwrite));
         }
 
-        Process();
+        Process(false);
         onDone(false); //?????????
         //todo: figure out what the bool for AssetIntegrated does
         Engine.MaterialUpdated();

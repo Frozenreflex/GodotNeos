@@ -1,7 +1,6 @@
 using System.Linq;
 using FrooxEngine;
 using Godot;
-using Object = Godot.Object;
 using World = FrooxEngine.World;
 
 namespace GodotNeos.Connectors;
@@ -71,7 +70,7 @@ public class WorldConnector : IWorldConnector
     */
     public void Destroy()
     {
-        if (!Object.IsInstanceValid(WorldRoot)) return;
+        if (!GodotObject.IsInstanceValid(WorldRoot)) return;
         WorldRoot.QueueFree();
         WorldRoot = null;
         MiscRoot = null;
