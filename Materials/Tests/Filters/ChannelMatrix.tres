@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dgwu6mh4hw2or"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Filters/ChannelMatrix.gdshader" id="1_c68al"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_c68al")
+shader_parameter/LevelsR = Vector4(0, 1, 0, 0)
+shader_parameter/LevelsG = Vector4(0, 0, 1, 0)
+shader_parameter/LevelsB = Vector4(1, 0, 0, 0)
+shader_parameter/ClampMin = Vector4(0, 0, 0, 0)
+shader_parameter/ClampMax = Vector4(2, 2, 2, 0)

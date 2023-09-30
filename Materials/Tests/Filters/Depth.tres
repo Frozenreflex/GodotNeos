@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cqekk8u7kwbpn"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Filters/Depth.gdshader" id="1_4xo0w"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_4xo0w")
+shader_parameter/Multiply = 1.0
+shader_parameter/Offset = 0.0
+shader_parameter/ClipMin = 0.0
+shader_parameter/ClipMax = 1.0

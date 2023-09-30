@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cevvmmiimb6vx"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Filters/Grayscale.gdshader" id="1_bded4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bded4")
+shader_parameter/RatioR = 0.3
+shader_parameter/RatioG = 0.59
+shader_parameter/RatioB = 0.11
+shader_parameter/Lerp = 1.0

@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://clk04v811wnbn"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Filters/Blur.gdshader" id="1_lsega"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lsega")
+shader_parameter/Iterations = 4
+shader_parameter/Spread = Vector4(0.1, 0.1, 0, 0)
+shader_parameter/RefractionStrength = 0.01
+shader_parameter/NormalMap_ST = Vector4(1, 1, 0, 0)
+shader_parameter/SpreadTexture_ST = Vector4(1, 1, 0, 0)

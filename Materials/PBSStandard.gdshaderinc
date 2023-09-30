@@ -35,10 +35,6 @@ uniform float OffsetUnits;
 uniform float Cutoff;
 #endif
 
-vec2 TransformPosition(vec2 tex, vec4 offset)
-{
-	return tex * offset.xy + offset.zw;
-}
 vec3 BlendNormals(vec3 n1, vec3 n2)
 {
     return normalize(vec3(n1.xy + n2.xy, n1.z*n2.z));
