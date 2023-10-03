@@ -1,6 +1,6 @@
 using System;
 using System.Linq;
-using BaseX;
+using Elements.Core;
 using FrooxEngine;
 using Godot;
 using GodotNeos.Scripts;
@@ -77,8 +77,9 @@ public class SkinnedMeshRendererConnector : MeshRendererConnectorBase<SkinnedMes
         base.Destroy(destroyingWorld);
     }
 
-    public void TickUpdate(float delta)
+    public override void TickUpdate(float delta)
     {
+        base.TickUpdate(delta);
         var bones = Owner.Bones;
         var max = bones.Count;
         for (var i = 0; i < _boneCount; i++)

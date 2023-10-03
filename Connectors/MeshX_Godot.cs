@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using BaseX;
+using Elements.Core;
+using Elements.Assets;
 using Godot;
 using GodotNeos.Scripts;
 using Array = Godot.Collections.Array;
@@ -42,12 +43,12 @@ public static class MeshX_GodotExtensions
                     for (var vertex = 0; vertex < 3; vertex++)
                     {
                         var vert = triangle.GetVertex(vertex);
-                        pos[index] = vert.Position.ToGodot();
+                        pos[index] = vert.Position.ToGodotPosition();
                         //indices[index] = vert.Index;
                         if (meshx.HasUV0s) uv0s[index] = vert.UV0.ToGodot();
                         if (meshx.HasUV1s) uv1s[index] = vert.UV0.ToGodot();
                         if (meshx.HasNormals)
-                            normals[index] = -vert.Normal.ToGodot(); //TODO: this is probably wrong, but without inverting the normals they face the wrong way
+                            normals[index] = vert.Normal.ToGodotPosition(); //TODO: investigate
                         if (meshx.HasBoneBindings)
                         {
                             var binding = vert.BoneBinding;
@@ -78,8 +79,8 @@ public static class MeshX_GodotExtensions
                 if (meshx.HasNormals) meshArray[(int) Mesh.ArrayType.Normal] = normals.AsSpan();
                 if (meshx.HasTangents) meshArray[(int) Mesh.ArrayType.Tangent] = tangents.AsSpan();
                 if (meshx.HasColors) meshArray[(int) Mesh.ArrayType.Color] = colors.AsSpan();
-                if (meshx.HasUV0s) meshArray[(int) Mesh.ArrayType.TexUv] = uv0s.AsSpan();
-                if (meshx.HasUV1s) meshArray[(int) Mesh.ArrayType.TexUv2] = uv1s.AsSpan();
+                if (meshx.HasUV0s) meshArray[(int) Mesh.ArrayType.TexUV] = uv0s.AsSpan();
+                if (meshx.HasUV1s) meshArray[(int) Mesh.ArrayType.TexUV2] = uv1s.AsSpan();
                 if (meshx.HasBoneBindings)
                 {
                     meshArray[(int) Mesh.ArrayType.Bones] = bones.AsSpan();
@@ -87,7 +88,15 @@ public static class MeshX_GodotExtensions
                 }
             }
 
-            mesh.AddSurfaceFromArrays(submesh.Topology.ToGodot(), meshArray);
+            var flags = Mesh.ArrayFormat.FormatVertex;
+            if (meshx.HasNormals) flags |= Mesh.ArrayFormat.FormatNormal;
+            if (meshx.HasTangents) flags |= Mesh.ArrayFormat.FormatTangent;
+            if (meshx.HasColors) flags |= Mesh.ArrayFormat.FormatColor;
+            if (meshx.HasBoneBindings) flags |= Mesh.ArrayFormat.FormatBones & Mesh.ArrayFormat.FormatWeights;
+            if (meshx.HasUV0s) flags |= Mesh.ArrayFormat.FormatTexUV;
+            if (meshx.HasUV1s) flags |= Mesh.ArrayFormat.FormatTexUV2;
+
+            mesh.AddSurfaceFromArrays(submesh.Topology.ToGodot(), meshArray, flags: flags);
             //mesh.CallDeferred("surface_set_material", i, GodotFrooxEngineRunner.PlaceholderMaterial);
             //mesh.SurfaceSetMaterial(i, GodotFrooxEngineRunner.PlaceholderMaterial);
         }
@@ -107,9 +116,9 @@ public static class MeshX_GodotExtensions
             var row2 = bindPose.Row2;
             var basis = new Basis
             {
-                x = new Vector3(row0.x, row1.x, row2.x),
-                y = new Vector3(row0.y, row1.y, row2.y),
-                z = new Vector3(row0.z, row1.z, row2.z),
+                X = new Vector3(row0.x, row1.x, row2.x),
+                Y = new Vector3(row0.y, row1.y, row2.y),
+                Z = new Vector3(row0.z, row1.z, row2.z),
             };
             var origin = new Vector3(row0.w, row1.w, row2.w);
             var trans = new Transform3D(basis, origin);

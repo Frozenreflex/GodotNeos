@@ -1,13 +1,21 @@
+using System;
+using System.Linq;
 using System.Threading.Tasks;
 using FrooxEngine;
 using Godot;
 using GodotNeos.Scripts;
 using Material = Godot.Material;
-using Object = Godot.Object;
 
 namespace GodotNeos.Connectors;
 
-public class MeshRendererConnectorBase<T> : ComponentConnector<T> where T : MeshRenderer
+[Flags]
+public enum LayerMask
+{
+    Main = 1,
+    Hidden = 2,
+    Overlay = 4,
+}
+public class MeshRendererConnectorBase<T> : ComponentConnector<T>, IUpdater where T : MeshRenderer
 {
     public MeshInstance3D Instance;
     private Material[] _materials;
@@ -18,7 +26,7 @@ public class MeshRendererConnectorBase<T> : ComponentConnector<T> where T : Mesh
     {
         if (Owner.Mesh.IsAssetAvailable)
         {
-            if (Instance == null || !Object.IsInstanceValid(Instance))
+            if (Instance == null || !GodotObject.IsInstanceValid(Instance))
             {
                 Instance = new MeshInstance3D();
                 AttachedNode3D.AddChild(Instance);
@@ -43,7 +51,14 @@ public class MeshRendererConnectorBase<T> : ComponentConnector<T> where T : Mesh
                     {
                         for (var i = 0; i < Owner.Materials.Count; i++)
                         {
-                            Instance.SetSurfaceOverrideMaterial(i, Owner.Materials[i]?.Asset.GetGodot(mat));
+                            var m = Owner.Materials[i]?.Asset.GetGodot(mat);
+                            Instance.SetSurfaceOverrideMaterial(i, m);
+                            if (Owner.Materials[i] is TextUnlitMaterial)
+                            {
+                                GD.Print(Owner.Slot.ParentHierarchyToString());
+                                GD.Print(Instance.Name);
+                                GD.Print(m == mat);
+                            }
                         }
 
                         materialCount = Owner.Materials.Count;
@@ -78,7 +93,7 @@ public class MeshRendererConnectorBase<T> : ComponentConnector<T> where T : Mesh
 
     private void CleanupRenderer(bool destroyingWorld)
     {
-        if (!destroyingWorld && Object.IsInstanceValid(Instance))
+        if (!destroyingWorld && GodotObject.IsInstanceValid(Instance))
         {
             Instance.QueueFree();
             Instance = null;
@@ -93,5 +108,11 @@ public class MeshRendererConnectorBase<T> : ComponentConnector<T> where T : Mesh
 
     protected virtual void OnCleanupRenderer()
     {
+    }
+
+    public virtual void TickUpdate(float delta)
+    {
+        var layer = SlotConnector.Layer;
+        
     }
 }

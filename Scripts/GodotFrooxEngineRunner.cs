@@ -3,17 +3,16 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Numerics;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
-using System.Threading.Tasks;
-using BaseX;
+using Elements.Core;
+using FreeImageAPI.Plugins;
 using FrooxEngine;
 using Godot;
 using GodotNeos.Connectors;
 using GodotNeos.Drivers;
+using SharpFont;
 using Directory = System.IO.Directory;
 using Engine = FrooxEngine.Engine;
 using Environment = System.Environment;
@@ -39,7 +38,6 @@ public partial class GodotFrooxEngineRunner : Node
     public static MeshInstance3D Sky;
     public static Godot.Material PlaceholderMaterial;
     public static Godot.Shader PlaceholderShader;
-    public static Godot.Shader[] ShaderMap;
     private bool _engineInitialized;
     private Stopwatch stopwatch = new();
     private List<World> _worlds = new();
@@ -56,28 +54,36 @@ public partial class GodotFrooxEngineRunner : Node
 
     public static void AddUpdater(IUpdater updater) => Instance.Updaters.Add(updater);
     public static void RemoveUpdater(IUpdater updater) => Instance.Updaters.Remove(updater);
+    
+    private static IntPtr DllImportResolver(string libraryName, Assembly assembly, DllImportSearchPath? searchPath)
+    {
+        if (libraryName is "FreeImage" or "freetype6" or "opus" or "crnlib" or "msdfgen")
+        {
+            var path = Path.Combine(
+                Environment.CurrentDirectory,
+                "lib" + libraryName + ".so");
+            return NativeLibrary.Load(path);
+        }
+        // Otherwise, fallback to default import resolver.
+        return IntPtr.Zero;
+    }
 
     public override void _Ready()
     {
-        //TODO: this is really bad, we need a different way of getting the correct path
-
-        var godotMonoPath = ".godot/mono/temp/bin/Debug";
-        var loadingAssemblies = new[]
+        var libs = new List<Type>
         {
-            Path.Combine(Environment.CurrentDirectory, godotMonoPath, "0Harmony.dll"),
-            Path.Combine(Environment.CurrentDirectory, godotMonoPath, "MonoMod.Common.dll"),
-            Path.Combine(Environment.CurrentDirectory, godotMonoPath, "Mono.Cecil.dll")
+            typeof(Library),
+            typeof(PluginRepository),
+            typeof(POpusCodec.Opus),
+            typeof(crunch.NET.Crunch),
+            typeof(Msdfgen.NET.MSDF_Native)
         };
+        foreach (var lib in libs)
+        {
+            NativeLibrary.SetDllImportResolver(lib.Assembly, DllImportResolver);
+        }
 
-        //TODO: this cursed setup is needed in order to make it so that the patcher will load into an assembly
-        //load context that isn't collectible, whenever godot allows making the context not collectible
-        //we should remove this and put the patcher back in this assembly
-        var patcherPath = Path.Combine(Environment.CurrentDirectory, godotMonoPath, "GodotNeosPatcher.dll");
-        var patcherAssembly = AssemblyLoadContext.Default.LoadFromAssemblyPath(patcherPath);
-        foreach (var a in loadingAssemblies) AssemblyLoadContext.Default.LoadFromAssemblyPath(a);
-        var patcherMethod = patcherAssembly.GetTypes().First(i => i.Name.Contains("Patches"))
-            .GetMethod("Patch", BindingFlags.Static | BindingFlags.Public);
-        patcherMethod.Invoke(null, null);
+        //Patches.Patch();
 
         //this doesnt work on linux
         /*
@@ -96,7 +102,7 @@ public partial class GodotFrooxEngineRunner : Node
         _camera = Root.GetChildren().First(i => i is Camera3D) as Camera3D;
         Sky = Root.GetChildren().First(i => i.Name == "Sky") as MeshInstance3D;
 
-        var appPath = Path.GetDirectoryName(Environment.CurrentDirectory);
+        var appPath = Environment.CurrentDirectory;
         GD.Print("-------------------------------------------------------------");
         GD.Print("Starting FrooxEngineRunner");
         //GD.Print("Graphics Memory Size: " + ;
@@ -121,36 +127,32 @@ public partial class GodotFrooxEngineRunner : Node
         string text2 = null;
         for (var j = 0; j < args.Length; j++)
         {
-            var text3 = args[j].Replace("-", "").ToLower();
-            var flag = j + 1 < args.Length;
+            var currentArg = args[j].Replace("-", "").ToLower();
+            var notEnd = j + 1 < args.Length;
             foreach (HeadOutputDevice value in Enum.GetValues(typeof(HeadOutputDevice)))
             {
-                if (text3 == value.ToString().ToLower())
+                if (currentArg == value.ToString().ToLower())
                 {
                     OutputDevice = value;
                 }
             }
 
-            if (text3 == "TextureSizeRatio".ToLower() && flag && int.TryParse(args[j + 1], out var result))
+            switch (currentArg)
             {
-                _textureSizeRatio = result / 100f;
-            }
-
-            if (text3 == "DataPath".ToLower() && flag)
-            {
-                text = args[j + 1];
-                j++;
-            }
-
-            if (text3 == "CachePath".ToLower() && flag)
-            {
-                text2 = args[j + 1];
-                j++;
-            }
-
-            if (text3 == "StereoDisplay".ToLower())
-            {
-                useStereoDisplay = true;
+                case "texturesizeratio" when notEnd && int.TryParse(args[j + 1], out var result):
+                    _textureSizeRatio = result / 100f;
+                    break;
+                case "datapath" when notEnd:
+                    text = args[j + 1];
+                    j++;
+                    break;
+                case "cachepath" when notEnd:
+                    text2 = args[j + 1];
+                    j++;
+                    break;
+                case "stereodisplay":
+                    useStereoDisplay = true;
+                    break;
             }
         }
 
@@ -197,7 +199,8 @@ public partial class GodotFrooxEngineRunner : Node
         _resources = new InternalResource();
         try
         {
-            _engine.Initialize(appPath, dataPath, cachePath, _infoConnector, _resources, false).Wait();
+            //todo: engineinitprogress
+            _engine.Initialize(appPath, new LaunchOptions(), _infoConnector, _resources, new ConsoleEngineInitProgress()).Wait();
         }
         catch (Exception e)
         {
@@ -227,10 +230,6 @@ public partial class GodotFrooxEngineRunner : Node
         _engineInitialized = true;
         UniLog.Log("Engine initialized");
     }
-
-    private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e) =>
-        GD.PrintErr("Unhandled Exception!\n" + e?.ExceptionObject);
-
     public override void _Process(double delta)
     {
         if (!_engineInitialized) return;
@@ -254,13 +253,12 @@ public partial class GodotFrooxEngineRunner : Node
                     _framerateStopwatch.Restart();
                 }
             }
-
+            //Performance.GetMonitor(Performance.Monitor.TimeFps);
             /*
             if (XRStats.TryGetGPUTimeLastFrame(out var gpuTimeLastFrame))
             {
                 systemInfoConnector.RenderTime = gpuTimeLastFrame * 0.001f;
             }
-        
             else
             {
                 _infoConnector.RenderTime = -1f;
@@ -273,13 +271,13 @@ public partial class GodotFrooxEngineRunner : Node
             }
 
             var screen = DisplayServer.ScreenGetSize();
-            _engine.InputInterface.UpdateWindowResolution(new int2(screen.x, screen.y));
-            _engine.RunUpdateLoop(6);
+            _engine.InputInterface.UpdateWindowResolution(new int2(screen.X, screen.Y));
+            _engine.RunUpdateLoop();
             var focusedWorld = _engine.WorldManager.FocusedWorld;
             if (focusedWorld != null)
             {
-                var viewPos = focusedWorld.LocalUserViewPosition.ToGodot();
-                var viewRot = focusedWorld.LocalUserViewRotation.ToGodot().GetEuler();
+                var viewPos = focusedWorld.LocalUserViewPosition.ToGodotPosition();
+                var viewRot = focusedWorld.LocalUserViewRotation.ToGodot().Normalized().GetEuler();
                 var viewScl = focusedWorld.LocalUserViewScale.FilterScale().ToGodot();
                 var VR_Active = _engine.InputInterface.VR_Active;
                 if (VR_Active)
@@ -292,24 +290,25 @@ public partial class GodotFrooxEngineRunner : Node
                 }
 
                 _camera.Position = viewPos;
-                _camera.Rotation = viewRot;
+                _camera.Quaternion = Quaternion.FromEuler(viewRot) * Quaternion.FromEuler(new Vector3(0, Mathf.Pi, 0));
                 _camera.Scale = viewScl;
                 Sky.Position = viewPos;
-                var farClip = focusedWorld.LocalUserRenderSettings.FarClip ?? 1000;
-                var nearClip = focusedWorld.LocalUserRenderSettings.NearClip ?? 0.01f;
+                var farClip = focusedWorld.LocalUserRenderSettings?.FarClip ?? 1000;
+                var nearClip = focusedWorld.LocalUserRenderSettings?.NearClip ?? 0.01f;
                 _camera.Far = farClip;
                 _camera.Near = nearClip;
-                Sky.Scale = Godot.Vector3.One * farClip * 0.95f;
+                Sky.Position = _camera.Position;
+                Sky.Scale = Vector3.One * farClip * 0.99f;
                 Sky.Visible = true;
                 Sky.IgnoreOcclusionCulling = true;
 
                 _engine.WorldManager.GetWorlds(_worlds);
                 foreach (var world in _worlds)
                 {
-                    if (world.Focus != World.WorldFocus.Overlay && world.Focus != World.WorldFocus.PrivateOverlay)
+                    if (world.Focus is not World.WorldFocus.Overlay or World.WorldFocus.PrivateOverlay)
                         continue;
                     var obj = ((WorldConnector) world.Connector).SlotRoot;
-                    obj.Position = _camera.Position - world.LocalUserGlobalPosition.ToGodot();
+                    obj.Position = _camera.Position - world.LocalUserGlobalPosition.ToGodotPosition();
                     obj.Rotation = (_camera.Quaternion * world.LocalUserGlobalRotation.ToGodot()).Normalized()
                         .GetEuler();
                     obj.Scale = world.LocalUserGlobalScale.ToGodot();
