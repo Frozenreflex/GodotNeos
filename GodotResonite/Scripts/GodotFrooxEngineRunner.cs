@@ -158,6 +158,11 @@ public partial class GodotFrooxEngineRunner : Node
 
         var dataPath = text ?? Path.Combine(Environment.CurrentDirectory, "Data");
         var cachePath = text2 ?? Path.Combine(Environment.CurrentDirectory, "Cache");
+        
+        GD.Print(appPath);
+        GD.Print(dataPath);
+        GD.Print(cachePath);
+        
         Directory.CreateDirectory("Logs");
         var path = UniLog.GenerateLogName(Engine.VersionNumber);
         _logStream = File.CreateText(Path.Combine("Logs", path));
@@ -200,11 +205,15 @@ public partial class GodotFrooxEngineRunner : Node
         try
         {
             //todo: engineinitprogress
-            _engine.Initialize(appPath, new LaunchOptions(), _infoConnector, _resources, new ConsoleEngineInitProgress()).Wait();
+            _engine.Initialize(appPath, new LaunchOptions { CacheDirectory = cachePath, DataDirectory = dataPath}, _infoConnector, _resources, new ConsoleEngineInitProgress()).Wait();
         }
         catch (Exception e)
         {
             //_engine = null;
+            GD.Print(e.GetType());
+            GD.Print("a");
+            GD.Print(e.ToString());
+            GD.Print("b");
             GD.Print("Exception initializing engine!\n" + e + "\n" + e.StackTrace);
         }
 

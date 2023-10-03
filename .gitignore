@@ -4,11 +4,14 @@
 # Temp directory we use for dumping resources for testing
 temp/
 
-Cache
-Data
-Logs
-.idea
-.vs
-.import
-/*.dll
-/*.so
+*Cache
+*Data
+*Logs
+*.idea
+*.vs
+*.import
+*.dll
+*.so
+
+GodotNeosPatcher/GodotNeosPatcher/obj/
+GodotNeosPatcher/GodotNeosPatcher/bin/

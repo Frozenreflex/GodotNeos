@@ -1,11 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://sbakhyuu1ko6"]
 
 [ext_resource type="Script" path="res://Scripts/GodotFrooxEngineRunner.cs" id="1"]
-[ext_resource type="Material" uid="uid://db2s2re3awvjy" path="res://Materials/materialtester.tres" id="4_pswy5"]
+[ext_resource type="Shader" path="res://Materials/Shaders/Null.gdshader" id="2_4cfkc"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a8m6p"]
-transparency = 1
-albedo_color = Color(1, 1, 1, 0.5)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uxxce"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_5wy1c"]
 
@@ -20,7 +18,8 @@ flip_faces = true
 
 [node name="GodotFrooxEngineRunner" type="Node" parent="."]
 script = ExtResource("1")
-Placeholder = SubResource("StandardMaterial3D_a8m6p")
+Placeholder = SubResource("StandardMaterial3D_uxxce")
+PlaceholderS = ExtResource("2_4cfkc")
 
 [node name="Camera3d" type="Camera3D" parent="."]
 cull_mask = 5
@@ -29,7 +28,6 @@ cull_mask = 5
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 1.01531)
 visible = false
 mesh = SubResource("BoxMesh_5wy1c")
-surface_material_override/0 = ExtResource("4_pswy5")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.0827)
