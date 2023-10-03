@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://0qufw50h76tx"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_Intersect.gdshader" id="1_qcyei"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qcyei")
+shader_parameter/Metallic = null
+shader_parameter/Glossiness = null
+shader_parameter/MainTex_ST = null
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/EmissionColor = Color(0, 0, 0, 0)
+shader_parameter/BumpScale = null
+shader_parameter/Parallax = null
+shader_parameter/OffsetFactor = null
+shader_parameter/OffsetUnits = null
+shader_parameter/IntersectColor = Vector4(1, 1, 1, 1)
+shader_parameter/IntersectEmissionColor = Vector4(1, 0, 0, 1)
+shader_parameter/BeginTransitionStart = 0.0
+shader_parameter/BeginTransitionEnd = 0.0
+shader_parameter/EndTransitionStart = 0.1
+shader_parameter/EndTransitionEnd = 0.1

@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bebwrcuap5d05"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_ColorSplat.gdshader" id="1_53upj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_53upj")
+shader_parameter/_Color0 = Color(1, 0, 0, 1)
+shader_parameter/_Color1 = Color(0, 1, 0, 1)
+shader_parameter/_Color2 = Color(0, 0, 1, 1)
+shader_parameter/_Color3 = Color(1, 1, 1, 1)
+shader_parameter/_HeightTransitionRange = 0.1
+shader_parameter/_NormalScale0 = 1.0
+shader_parameter/_NormalScale1 = 1.0
+shader_parameter/_NormalScale2 = 1.0
+shader_parameter/_NormalScale3 = 1.0
+shader_parameter/_EmissionColor0 = Color(0, 0, 0, 0)
+shader_parameter/_EmissionColor1 = Color(0, 0, 0, 0)
+shader_parameter/_EmissionColor2 = Color(0, 0, 0, 0)
+shader_parameter/_EmissionColor3 = Color(0, 0, 0, 0)
+shader_parameter/_Glossiness0 = 0.5
+shader_parameter/_Glossiness1 = 0.5
+shader_parameter/_Glossiness2 = 0.5
+shader_parameter/_Glossiness3 = 0.5
+shader_parameter/_Metallic0 = 0.0
+shader_parameter/_Metallic1 = 0.0
+shader_parameter/_Metallic2 = 0.0
+shader_parameter/_Metallic3 = 0.0

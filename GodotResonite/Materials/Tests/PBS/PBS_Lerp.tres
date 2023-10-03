@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://btcdv02amvel0"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Filters/Grayscale.gdshader" id="1_xsyrx"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xsyrx")
+shader_parameter/RatioR = 0.3
+shader_parameter/RatioG = 0.59
+shader_parameter/RatioB = 0.11
+shader_parameter/Lerp = 1.0

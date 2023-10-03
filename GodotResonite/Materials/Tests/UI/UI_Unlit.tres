@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://dw44jql6h5bf0"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Matcap.gdshader" id="1_3iufv"]
+[ext_resource type="Texture2D" uid="uid://bvdch6munnly7" path="res://Materials/Tests/Unlit/matcap.jpeg" id="2_rq5hp"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3iufv")
+shader_parameter/NormalMap_ST = null
+shader_parameter/MainTexture = ExtResource("2_rq5hp")

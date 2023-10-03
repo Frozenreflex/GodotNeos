@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://b50be3xwmuq61"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Matcap.gdshader" id="1_b6650"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_b6650")
+shader_parameter/NormalMap_ST = null
