@@ -1,5 +1,5 @@
 using System;
-using BaseX;
+using Elements.Core;
 using FrooxEngine;
 using Godot;
 using Texture2D = Godot.Texture2D;
@@ -46,7 +46,7 @@ public class LightConnector : ComponentConnector<Light>
         ; //todo: verify
         _light.DistanceFadeLength = Owner.Range; //todo: verify
         _light.LightEnergy = MathX.Clamp(MathX.FilterInvalid(Owner.Intensity.Value), -1024f, 1024f); //todo:verify
-        _light.LightColor = MathX.Clamp(MathX.FilterInvalid(Owner.Color.Value), -64, 64).ToGodot().ToColor();
+        _light.LightColor = MathX.Clamp(MathX.FilterInvalid(Owner.Color.Value), -64, 64).ToGodot();
         switch (_light)
         {
             case SpotLight3D spotlight:

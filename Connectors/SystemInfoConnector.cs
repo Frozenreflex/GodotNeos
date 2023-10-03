@@ -1,5 +1,5 @@
 using System;
-using CodeX;
+using Elements.Assets;
 using FrooxEngine;
 
 namespace GodotNeos.Connectors;
@@ -72,6 +72,9 @@ public class SystemInfoConnector : ISystemInfo
     public long MemoryBytes { get; set; }
     public long VRAMBytes { get; set; }
     public int MaxTextureSize => 16384;
+    public string XRDeviceName { get; }
+    public string XRDeviceModel { get; }
+    public string StereoRenderingMode { get; }
     public float TextureSizeRatio => 1f;
     public bool IsGPUTexturePOTByteAligned { get; set; }
     public bool UsingLinearSpace { get; set; }

@@ -6,7 +6,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Runtime.Loader;
-using BaseX;
+using Elements.Core;
 using FreeImageAPI.Plugins;
 using FrooxEngine;
 using Godot;
@@ -199,7 +199,8 @@ public partial class GodotFrooxEngineRunner : Node
         _resources = new InternalResource();
         try
         {
-            _engine.Initialize(appPath, dataPath, cachePath, _infoConnector, _resources, false).Wait();
+            //todo: engineinitprogress
+            _engine.Initialize(appPath, new LaunchOptions(), _infoConnector, _resources, new ConsoleEngineInitProgress()).Wait();
         }
         catch (Exception e)
         {
@@ -258,7 +259,6 @@ public partial class GodotFrooxEngineRunner : Node
             {
                 systemInfoConnector.RenderTime = gpuTimeLastFrame * 0.001f;
             }
-        
             else
             {
                 _infoConnector.RenderTime = -1f;
@@ -272,7 +272,7 @@ public partial class GodotFrooxEngineRunner : Node
 
             var screen = DisplayServer.ScreenGetSize();
             _engine.InputInterface.UpdateWindowResolution(new int2(screen.X, screen.Y));
-            _engine.RunUpdateLoop(6);
+            _engine.RunUpdateLoop();
             var focusedWorld = _engine.WorldManager.FocusedWorld;
             if (focusedWorld != null)
             {

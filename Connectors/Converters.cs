@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using BaseX;
-using CodeX;
+using Elements.Assets;
+using Elements.Core;
 using Godot;
 
 namespace GodotNeos.Connectors;
@@ -11,6 +11,12 @@ namespace GodotNeos.Connectors;
 public static class Converters
 {
     public static Color ToGodot(this color v) => new(v.r, v.g, v.b, v.a);
+
+    public static Color ToGodot(this colorX v)
+    {
+        var v2 = v.LinearColor;
+        return new Color(v2.r, v2.g, v2.b, v2.a);
+    }
     //todo: keep note of negatives
     public static Quaternion ToGodot(this floatQ v) =>
         (Basis.FlipX.Inverse() * new Basis(new Quaternion(v.x, v.y, v.z, v.w)) * Basis.FlipX).GetRotationQuaternion();

@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
-using CodeX;
+using Elements.Core;
+using Elements.Assets;
 using FrooxEngine;
 using Godot;
 using Cubemap = Godot.Cubemap;
@@ -23,7 +24,7 @@ public class TextureConnector : AssetConnector, ITexture2DConnector, ICubemapCon
     {
     }
 
-    public void SetTexture2DFormat(int width, int height, int mipmaps, TextureFormat format, AssetIntegrated onDone)
+    public void SetTexture2DFormat(int width, int height, int mipmaps, TextureFormat format, ColorProfile profile, AssetIntegrated onDone)
     {
         TextureCheck();
         var current = _image.GetFormat();
@@ -75,10 +76,9 @@ public class TextureConnector : AssetConnector, ITexture2DConnector, ICubemapCon
         _wrapU = wrapU;
         _wrapV = wrapV;
     }
-
-    public void SetCubemapFormat(int size, int mipmaps, TextureFormat format, AssetIntegrated onDone)
+    public void SetCubemapFormat(int size, int mipmaps, TextureFormat format, ColorProfile profile, AssetIntegrated onDone)
     {
-        //todo
+        
     }
 
     public void SetCubemapData(BitmapCube data, int startMipLevel, AssetIntegrated onSet)
