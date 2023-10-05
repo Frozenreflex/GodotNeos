@@ -15,7 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="FrooxEngine">
-      <HintPath>$(ResonitePath)Resonite_Data/Managed/FrooxEngine.dll</HintPath>
+      <HintPath>../GodotNeosPatcher/GodotNeosPatcher/bin/Debug/net6.0/FrooxEngine.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>$(ResonitePath)Resonite_Data/Managed/Newtonsoft.Json.dll</HintPath>
@@ -64,6 +64,12 @@
     </Reference>
     <Reference Include="Elements.Assets">
       <HintPath>$(ResonitePath)Resonite_Data/Managed/Elements.Assets.dll</HintPath>
+    </Reference>
+    <Reference Include="SkyFrost.Base">
+      <HintPath>$(ResonitePath)Resonite_Data/Managed/SkyFrost.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="FrooxEngine.Weaver">
+      <HintPath>$(ResonitePath)Resonite_Data/Managed/FrooxEngine.Weaver.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
