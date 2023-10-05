@@ -10,5 +10,4 @@ uniform sampler2D ScreenTexture : hint_screen_texture, filter_linear_mipmap;
 void fragment() {   
 	vec3 color = texture(ScreenTexture, SCREEN_UV).rgb;
 	ALBEDO = mix(color, 1.0 - color, Lerp);
-	ALPHA = 0.2f;
 }

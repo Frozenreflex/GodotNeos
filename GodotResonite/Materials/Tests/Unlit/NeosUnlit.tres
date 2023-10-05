@@ -1,7 +1,0 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cyydau8yn6mus"]
-
-[ext_resource type="Shader" path="res://Materials/Shaders/Filters/Invert.gdshader" id="1_gkm2q"]
-
-[resource]
-render_priority = 0
-shader = ExtResource("1_gkm2q")

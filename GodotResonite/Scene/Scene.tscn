@@ -1,15 +1,21 @@
-[gd_scene load_steps=8 format=3 uid="uid://sbakhyuu1ko6"]
+[gd_scene load_steps=12 format=3 uid="uid://sbakhyuu1ko6"]
 
 [ext_resource type="Script" path="res://Scripts/GodotFrooxEngineRunner.cs" id="1"]
-[ext_resource type="Material" uid="uid://db2s2re3awvjy" path="res://Materials/materialtester.tres" id="4_pswy5"]
+[ext_resource type="Material" uid="uid://ljti476bgev3" path="res://Materials/Tests/Skybox/GradientSkybox.tres" id="2_1i2ws"]
+[ext_resource type="Material" uid="uid://010an6gymmlt" path="res://Materials/Tests/PBS/PBS_Rim.tres" id="2_vbj4u"]
+[ext_resource type="Material" uid="uid://bhkh2y1nf0tnt" path="res://Materials/Tests/Unlit/UVRect.tres" id="3_b3pko"]
+[ext_resource type="PackedScene" uid="uid://jygnu2mu0h2l" path="res://Materials/Tests/Meshes/colorfulbox.glb" id="4_0asug"]
+[ext_resource type="Material" uid="uid://cwjnqgq2jycoo" path="res://Materials/Tests/PBS/PBS_Slice.tres" id="6_2q4yj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a8m6p"]
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5wy1c"]
+lightmap_size_hint = Vector2i(14, 21)
+add_uv2 = true
 
-[sub_resource type="TorusMesh" id="TorusMesh_cqu2y"]
+[sub_resource type="TorusMesh" id="TorusMesh_xav61"]
 
 [sub_resource type="Environment" id="Environment_l5dnh"]
 
@@ -26,15 +32,14 @@ Placeholder = SubResource("StandardMaterial3D_a8m6p")
 cull_mask = 5
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 1.01531)
-visible = false
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.0910392, -0.15732, 0.996329)
 mesh = SubResource("BoxMesh_5wy1c")
-surface_material_override/0 = ExtResource("4_pswy5")
+surface_material_override/0 = ExtResource("2_vbj4u")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.0827)
-visible = false
-mesh = SubResource("TorusMesh_cqu2y")
+mesh = SubResource("TorusMesh_xav61")
+surface_material_override/0 = ExtResource("3_b3pko")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_l5dnh")
@@ -45,3 +50,14 @@ cast_shadow = 0
 extra_cull_margin = 20.0
 ignore_occlusion_culling = true
 mesh = SubResource("SphereMesh_grgoa")
+surface_material_override/0 = ExtResource("2_1i2ws")
+
+[node name="colorfulbox" parent="." instance=ExtResource("4_0asug")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+visible = false
+
+[node name="Cube" parent="colorfulbox" index="0"]
+visible = false
+surface_material_override/0 = ExtResource("6_2q4yj")
+
+[editable path="colorfulbox"]

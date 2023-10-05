@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dcg14wgdpcj6c"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_MultiUV.gdshader" id="1_quo46"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_quo46")
+shader_parameter/_Color = Color(1, 1, 1, 1)
+shader_parameter/_NormalScale = 1.0
+shader_parameter/_EmissionColor = Color(0, 0, 0, 0)
+shader_parameter/_SecondaryEmissionColor = Color(0, 0, 0, 0)
+shader_parameter/_Glossiness = 0.5
+shader_parameter/_Metallic = 0.0
+shader_parameter/_AlphaClip = 0.5
+shader_parameter/_OffsetFactor = 0.0
+shader_parameter/_OffsetUnits = 0.0
+shader_parameter/_AlbedoUV = 0.0
+shader_parameter/_SecondaryAlbedoUV = 0.0
+shader_parameter/_EmissionUV = 0.0
+shader_parameter/_SecondaryEmissionUV = 0.0
+shader_parameter/_NormalUV = 0.0
+shader_parameter/_OcclusionUV = 0.0
+shader_parameter/_MetallicUV = 0.0

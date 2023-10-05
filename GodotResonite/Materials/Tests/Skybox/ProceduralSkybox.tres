@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://b37ecfwkew3qi"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Skybox/ProceduralSkybox.gdshader" id="1_fgunc"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_fgunc")
+shader_parameter/SunDisk = 2
+shader_parameter/SunSize = 0.04
+shader_parameter/SunDirection = Vector4(0.577, 0.577, 0.577, 0)
+shader_parameter/SunColor = Vector4(1, 1, 1, 1)
+shader_parameter/AtmosphereThickness = 1.0
+shader_parameter/SkyTint = Vector4(0.5, 0.5, 0.5, 1)
+shader_parameter/GroundColor = Vector4(0.369, 0.349, 0.341, 1)
+shader_parameter/Exposure = 1.3

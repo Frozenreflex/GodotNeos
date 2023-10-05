@@ -14,9 +14,6 @@
 
 #ifdef GODOTBLEND
 
-#if GODOTBLEND == 0
-	render_mode blend_disabled;
-#endif
 #if GODOTBLEND == 1 || GODOTBLEND == 2 || GODOTBLEND == 3
 	render_mode blend_mix;
 #endif

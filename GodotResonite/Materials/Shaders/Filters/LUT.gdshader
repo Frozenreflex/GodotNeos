@@ -7,7 +7,7 @@ render_mode unshaded;
 #include "res://Materials/NeosCommon.gdshaderinc"
 
 uniform sampler3D LUT : hint_default_black; // Need to define this to avoid unallocated memory
-uniform sampler3D SecondaryLUT : hint_default_black;
+uniform sampler3D SecondaryLUT : hint_default_black; // This too
 uniform float Lerp : hint_range(0, 1) = 0; // Specified in shader
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
 

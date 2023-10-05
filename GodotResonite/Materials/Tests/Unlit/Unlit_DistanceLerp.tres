@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://56h0lbeai1wh"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Unlit/UnlitDistanceLerp.gdshader" id="1_arol7"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_arol7")
+shader_parameter/Point = Vector4(0, 0, 0, 0)
+shader_parameter/Distance = 1.0
+shader_parameter/Transition = 0.1
+shader_parameter/Cutoff = 0.5
+shader_parameter/NearColor = Color(1, 1, 1, 1)
+shader_parameter/FarColor = Color(1, 1, 1, 1)

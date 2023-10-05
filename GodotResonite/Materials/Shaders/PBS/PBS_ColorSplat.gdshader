@@ -86,7 +86,13 @@ void fragment() {
 	vec4 c = c0 * map.x + c1 * map.y + c2 * map.z + c3 * map.w;
 
 	ALBEDO = c.rgb;
+	
+	// ALPHA = c.a;
+	#if defined(GODOTBLEND)
+	#if GODOTBLEND != 0
 	ALPHA = c.a;
+	#endif
+	#endif
 
 	mediump vec4 e0 = _EmissionColor0;
 	mediump vec4 e1 = _EmissionColor1;

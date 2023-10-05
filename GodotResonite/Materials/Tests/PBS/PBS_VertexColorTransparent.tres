@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dkmquch0qfmtj"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_VertexColorTransparent.gdshader" id="1_n5m7m"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_n5m7m")
+shader_parameter/Metallic = null
+shader_parameter/Glossiness = null
+shader_parameter/MainTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/Color = Color(0.8, 0.8, 0.8, 1)
+shader_parameter/EmissionColor = Color(0, 0, 0, 0)
+shader_parameter/BumpScale = null
+shader_parameter/Parallax = null
+shader_parameter/OffsetFactor = null
+shader_parameter/OffsetUnits = null

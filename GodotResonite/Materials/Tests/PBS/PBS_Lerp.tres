@@ -1,11 +1,27 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://btcdv02amvel0"]
 
-[ext_resource type="Shader" path="res://Materials/Shaders/Filters/Grayscale.gdshader" id="1_xsyrx"]
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_Lerp.gdshader" id="1_2me2v"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_xsyrx")
-shader_parameter/RatioR = 0.3
-shader_parameter/RatioG = 0.59
-shader_parameter/RatioB = 0.11
-shader_parameter/Lerp = 1.0
+shader = ExtResource("1_2me2v")
+shader_parameter/SpecColor = null
+shader_parameter/Glossiness = null
+shader_parameter/MainTex_ST = null
+shader_parameter/Color = Color(0.8, 0.8, 0.8, 1)
+shader_parameter/EmissionColor = Color(0, 0, 0, 0)
+shader_parameter/BumpScale = null
+shader_parameter/Parallax = null
+shader_parameter/OffsetFactor = null
+shader_parameter/OffsetUnits = null
+shader_parameter/_Color0 = Color(1, 1, 1, 1)
+shader_parameter/_Color1 = Color(0, 1, 1, 1)
+shader_parameter/_Lerp = 0.68
+shader_parameter/_NormalScale0 = 1.0
+shader_parameter/_NormalScale1 = 1.0
+shader_parameter/_EmissionColor0 = Color(0, 0, 0, 0)
+shader_parameter/_EmissionColor1 = Color(0, 0, 0, 0)
+shader_parameter/_Glossiness0 = 0.5
+shader_parameter/_Glossiness1 = 0.5
+shader_parameter/_Metallic0 = 0.0
+shader_parameter/_Metallic1 = 0.0

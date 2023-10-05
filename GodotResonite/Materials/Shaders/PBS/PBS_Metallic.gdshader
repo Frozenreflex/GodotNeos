@@ -22,7 +22,13 @@ void fragment() {
 	}
 	ALPHA = 1.0;
 	#else
+	
+	#if defined(GODOTBLEND)
+	#if GODOTBLEND != 0
 	ALPHA = tex.a;
+	#endif
+	#endif
+	
 	#endif
 	ALBEDO = tex.xyz;
 	#if defined(_NORMALMAP) || defined(_DETAIL_MULX2)

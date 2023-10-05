@@ -5,5 +5,5 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_bgvk1")
-shader_parameter/RefractionStrength = null
+shader_parameter/RefractionStrength = 2.0
 shader_parameter/ColorMask = null

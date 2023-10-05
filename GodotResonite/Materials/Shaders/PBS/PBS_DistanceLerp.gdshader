@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode specular_disabled;
 
-uniform vec4 _Color : source_color = vec4(1, 1, 1, 1);
+uniform vec4 _Color : source_color = vec4(1);
 uniform sampler2D _MainTex : hint_default_white;
 
 uniform sampler2D _NormalMap : hint_normal;
@@ -14,30 +14,32 @@ uniform sampler2D _OcclusionMap : hint_default_white;
 
 uniform float _Glossiness : hint_range(0.0, 1.0) = 0.5;
 uniform float _Metallic : hint_range(0.0, 1.0) = 0.0;
+
 uniform sampler2D _MetallicMap : hint_default_black;
 
 uniform vec4 _DistanceGridSize = vec4(0);
 uniform vec4 _DistanceGridOffset = vec4(0);
 
-uniform float _DisplaceDistanceFrom : hint_range(0.0, 1.0) = 1.0;
-uniform float _DisplaceDistanceTo : hint_range(0.0, 1.0) = 0.0;
+uniform float _DisplaceDistanceFrom = 1.0;
+uniform float _DisplaceDistanceTo = 0.0;
 
-uniform float _DisplaceMagnitudeFrom : hint_range(0.0, 1.0) = 0.0;
-uniform float _DisplaceMagnitudeTo : hint_range(0.0, 1.0) = 0.1;
+uniform float _DisplaceMagnitudeFrom = 0.0;
+uniform float _DisplaceMagnitudeTo = 0.1;
 
-uniform float _EmissionDistanceFrom : hint_range(0.0, 1.0) = 1.0;
-uniform float _EmissionDistanceTo : hint_range(0.0, 1.0) = 0.0;
+uniform float _EmissionDistanceFrom = 1.0;
+uniform float _EmissionDistanceTo = 0.0;
 
-uniform vec4 _EmissionColorFrom : source_color = vec4(0, 0, 0, 0);
+uniform vec4 _EmissionColorFrom : source_color = vec4(0);
 uniform vec4 _EmissionColorTo : source_color = vec4(1.5, 1.5, 1.5, 0);
 
-uniform vec4 _DisplacementDirection = vec4(0);
+uniform vec4 _DisplacementDirection = vec4(0, 1, 0 ,0);
 
 uniform float _Cull : hint_range(0.0, 1.0) = 0.0;
 
 uniform int _PointCount = 0;
 uniform mediump vec3 _Points[16];
-uniform mediump vec4 _TintColors[16];
+uniform mediump vec4 _TintColors[16] : source_color;
+
 varying mediump vec3 emission;
 
 #include "res://Materials/NeosCommon.gdshaderinc"
@@ -54,7 +56,7 @@ varying mediump vec3 emission;
 void vertex()
 {
 #ifdef WORLD_SPACE
-	vec3 referencePoint = unity_ObjectToWorld * VERTEX).xyz;
+	vec3 referencePoint = (MODELVIEW_MATRIX * vec4(VERTEX, 1)).xyz;
 #else
 	vec3 referencePoint = VERTEX;
 #endif

@@ -4,7 +4,6 @@ render_mode specular_disabled;
 #define PBSMETALLIC
 
 #include "res://Materials/NeosCommon.gdshaderinc"
-#include "res://Materials/RenderMode.gdshaderinc"
 #include "res://Materials/PBSStandard.gdshaderinc"
 
 uniform vec4 RimColor : source_color = vec4(1,0,0,1);
@@ -25,7 +24,14 @@ void fragment() {
 	}
 	ALPHA = 1.0;
 	#else
+	
+	// ALPHA = tex.a;
+	#if defined(GODOTBLEND)
+	#if GODOTBLEND != 0
 	ALPHA = tex.a;
+	#endif
+	#endif
+	
 	#endif
 	ALBEDO = tex.xyz;
 	#if defined(_NORMALMAP) || defined(_DETAIL_MULX2)

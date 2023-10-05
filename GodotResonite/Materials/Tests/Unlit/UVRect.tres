@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bhkh2y1nf0tnt"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Unlit/UVRect.gdshader" id="1_xw3wn"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xw3wn")
+shader_parameter/_Rect = Vector4(0.25, 0.25, 0.75, 0.75)
+shader_parameter/_ClipRect = Vector4(0, 0, 1, 1)
+shader_parameter/_OuterColor = Color(0, 0, 0, 1)
+shader_parameter/_InnerColor = Color(1, 1, 1, 1)

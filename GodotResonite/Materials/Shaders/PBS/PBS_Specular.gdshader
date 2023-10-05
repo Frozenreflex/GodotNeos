@@ -2,6 +2,7 @@ shader_type spatial;
 
 #define _SPECGLOSSMAP
 
+#include "res://Materials/NeosCommon.gdshaderinc"
 #include "res://Materials/RenderMode.gdshaderinc"
 #include "res://Materials/PBSStandard.gdshaderinc"
 
@@ -37,10 +38,9 @@ void fragment() {
 	
 	#ifdef _SPECGLOSSMAP
 	vec4 s = texture(SpecGlossMap, trans);
-	
+	SPECULAR = s.r;
 	ROUGHNESS = 1.0 - s.a;
 	#else
-	
 	ROUGHNESS = 1.0 - Glossiness;
 	#endif
 }

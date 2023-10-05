@@ -61,7 +61,13 @@ void fragment() {
 
 	vec4 c = mix(c0, c1, l);
 	ALBEDO = c.rgb;
+	
+	// ALPHA = c.a;
+	#if defined(GODOTBLEND)
+	#if GODOTBLEND != 0
 	ALPHA = c.a;
+	#endif
+	#endif
 	
 #ifdef _NORMALMAP
 	vec3 n0 = (texture(_NormalMap0, UV) * _NormalScale0).xyz;

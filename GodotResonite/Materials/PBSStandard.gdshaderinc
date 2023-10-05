@@ -8,7 +8,7 @@ uniform vec4 SpecColor;
 uniform float Glossiness;
 
 uniform sampler2D MainTex : hint_default_white;
-uniform vec4 MainTex_ST;
+uniform vec4 MainTex_ST = vec4(1, 1, 0, 0);
 uniform vec4 Color : source_color = vec4(0.8f, 0.8f, 0.8f, 1.0f);
 
 uniform vec4 EmissionColor : source_color = vec4(0);

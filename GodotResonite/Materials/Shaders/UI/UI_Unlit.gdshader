@@ -1,36 +1,45 @@
 shader_type spatial;
 render_mode unshaded;
 
-#define TEXTURE_LERPCOLOR
+//#define ALPHACLIP
+///#define TEXTURE_NORMALMAP
+//#define TEXTURE_LERPCOLOR
+//#define _MASK_TEXTURE_MUL
+//#define _MASK_TEXTURE_CLIP
 
 #include "res://Materials/RenderMode.gdshaderinc"
 #include "res://Materials/NeosCommon.gdshaderinc"
-#include "res://Materials/LinearDepth.gdshaderinc"
 
-uniform vec4 Tint : source_color = vec4(1);
-uniform sampler2D MainTex : hint_default_white;
-uniform vec4 MainTex_ST;
-uniform sampler2D DEPTH_TEXTURE : hint_depth_texture;
+uniform vec4 _Tint : source_color = vec4(1);
+uniform vec4 _LerpColor : source_color = vec4(1);
+uniform sampler2D _MainTex : hint_default_white;
+uniform sampler2D _MaskTex : hint_default_white;
+uniform vec4 _MaskTex_ST = vec4(1,1,0,0);
+uniform float _Cutoff : hint_range(0,1) = 0.98;
+varying vec4 vColor;
+
+void vertex() {
+	vColor = COLOR * _Tint;
+}
 
 void fragment() {
-	float linear_depth = GetLinearDepth(DEPTH_TEXTURE, SCREEN_UV, INV_PROJECTION_MATRIX);
-	mediump vec4 color = vec4(1);
-	
-#ifdef MAIN_TEXTURE	
-	color = texture(MainTex, UV);
+	mediump vec4 color = texture(_MainTex, UV);
+
+#ifdef TEXTURE_NORMALMAP
+	color = vec4(color.xyz * 0.5 + 0.5, 1);
 #endif
 
 #ifdef TEXTURE_LERPCOLOR
 	mediump float l = (color.r + color.g + color.b) * 0.3333333333;
-	mediump vec4 lerpC = mix(color, Tint, l);
+	mediump vec4 lerpColor = mix(vColor, _LerpColor, l);
 
-	color = vec4(lerpC.rgb, lerpC.a * color.a);
+	color = vec4(lerpColor.rgb, lerpColor.a * color.a);
 #else
-	color *= COLOR * Tint;
+	color *= vColor;
 #endif
 
 #if defined(_MASK_TEXTURE_MUL) || defined(_MASK_TEXTURE_CLIP)
-	vec4 mask = tex2D(_MaskTex, TRANSFORM_TEX(IN.texcoord, _MaskTex));
+	vec4 mask = texture(_MaskTex, TRANSFORM_TEX(UV, _MaskTex_ST));
 
 	float mul = (mask.r + mask.g + mask.b) * 0.3333333 * mask.a;
 
@@ -39,7 +48,7 @@ void fragment() {
 #endif
 
 #ifdef _MASK_TEXTURE_CLIP
-	if (mul - _Cutoff <= 0)
+	if (mul - _Cutoff <= 0.0)
 		discard;
 #endif
 
@@ -49,13 +58,5 @@ void fragment() {
 	clip(color.a - _Cutoff);
 #endif
 
-#ifdef OVERLAY
-	float sceneZ = LinearEyeDepth(SAMPLE_DEPTH_TEXTURE_PROJ(_CameraDepthTexture, UNITY_PROJ_COORD(IN.projPos)));
-	float partZ = IN.projPos.z;
-
-	if (partZ > sceneZ)
-		color *= _OverlayTint;
-#endif
-
-	ALBEDO = color.rgb;
+	ALBEDO = color.xyz;
 }

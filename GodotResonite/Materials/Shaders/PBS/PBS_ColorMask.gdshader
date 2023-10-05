@@ -74,5 +74,10 @@ void fragment() {
 	mediump float rim = 1.0 - clamp(dot(normalize(VIEW), NORMAL), 0, 1);
 	EMISSION = emission.rgb;
 
+	// ALPHA = c.a;
+	#if defined(GODOTBLEND)
+	#if GODOTBLEND != 0
 	ALPHA = c.a;
+	#endif
+	#endif
 }

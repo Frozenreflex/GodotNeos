@@ -63,10 +63,8 @@ void fragment() {
 		col *= Color;
 		#endif
 
-	#elif defined(_COLOR)
-	vec4 col = Color;
 	#else
-	vec4 col = vec4(1.0);
+	vec4 col = Color;
 	#endif
 
 	#if defined(_MASK_TEXTURE_MUL) || defined(_MASK_TEXTURE_CLIP)

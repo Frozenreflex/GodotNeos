@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ljti476bgev3"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Skybox/GradientSkybox.gdshader" id="1_vr22r"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_vr22r")
+shader_parameter/_BaseColor = Color(1, 1, 1, 1)
+shader_parameter/_Gradients = 1
+shader_parameter/_DirsSpread = PackedFloat32Array(0, 1, 0, 1)
+shader_parameter/_Color0 = PackedColorArray(0, 0, 0, 1)
+shader_parameter/_Color1 = PackedColorArray(1, 1, 1, 1)
+shader_parameter/_Params = PackedFloat32Array(0, 1, 1, 0)

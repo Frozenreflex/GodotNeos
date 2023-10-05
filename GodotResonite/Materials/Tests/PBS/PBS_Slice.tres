@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cwjnqgq2jycoo"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Unlit/Wireframe_OLD.gdshader" id="1_84of4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_84of4")
+shader_parameter/_LineColor = Color(1, 1, 1, 1)
+shader_parameter/_FillColor = Color(0, 0, 0, 1)
+shader_parameter/_LineFarColor = Color(1, 1, 1, 1)
+shader_parameter/_FillFarColor = Color(0, 0, 0, 1)
+shader_parameter/_Thickness = 5.0
+shader_parameter/_Exp = 1.0

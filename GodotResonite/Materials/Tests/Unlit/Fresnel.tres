@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://j1upmphgkfyd"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Unlit/Fresnel.gdshader" id="1_ptw1k"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ptw1k")
+shader_parameter/FarColor = Color(0, 1, 0, 1)
+shader_parameter/NearColor = Color(1, 1, 1, 1)
+shader_parameter/Exp = 1.0
+shader_parameter/PolarPow = 1.0
+shader_parameter/Cutoff = 0.5
+shader_parameter/FarTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/NearTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/NormalMap_ST = Vector4(1, 1, 0, 0)
+shader_parameter/NormalScale = 1.0
+shader_parameter/MaskTex_ST = Vector4(1, 1, 0, 0)
