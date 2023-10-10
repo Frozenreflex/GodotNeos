@@ -1,10 +1,10 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dkmquch0qfmtj"]
 
-[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_VertexColorTransparent.gdshader" id="1_n5m7m"]
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_VertexColorTransparent.gdshader" id="1_s2fj8"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_n5m7m")
+shader = ExtResource("1_s2fj8")
 shader_parameter/Metallic = null
 shader_parameter/Glossiness = null
 shader_parameter/MainTex_ST = Vector4(1, 1, 0, 0)

@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" path="res://Scripts/GodotFrooxEngineRunner.cs" id="1"]
 [ext_resource type="Material" uid="uid://ljti476bgev3" path="res://Materials/Tests/Skybox/GradientSkybox.tres" id="2_1i2ws"]
-[ext_resource type="Material" uid="uid://010an6gymmlt" path="res://Materials/Tests/PBS/PBS_Rim.tres" id="2_vbj4u"]
-[ext_resource type="Material" uid="uid://bhkh2y1nf0tnt" path="res://Materials/Tests/Unlit/UVRect.tres" id="3_b3pko"]
+[ext_resource type="Material" uid="uid://dj26hhfrgxvt4" path="res://Materials/Tests/Unlit/WireframeDoubleSided.tres" id="2_r4c1j"]
 [ext_resource type="PackedScene" uid="uid://jygnu2mu0h2l" path="res://Materials/Tests/Meshes/colorfulbox.glb" id="4_0asug"]
+[ext_resource type="Script" path="res://Scripts/new_script.cs" id="6_2bvee"]
 [ext_resource type="Material" uid="uid://cwjnqgq2jycoo" path="res://Materials/Tests/PBS/PBS_Slice.tres" id="6_2q4yj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a8m6p"]
@@ -15,7 +15,8 @@ albedo_color = Color(1, 1, 1, 0.5)
 lightmap_size_hint = Vector2i(14, 21)
 add_uv2 = true
 
-[sub_resource type="TorusMesh" id="TorusMesh_xav61"]
+[sub_resource type="SphereMesh" id="SphereMesh_cbor1"]
+radial_segments = 63
 
 [sub_resource type="Environment" id="Environment_l5dnh"]
 
@@ -34,12 +35,12 @@ cull_mask = 5
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.0910392, -0.15732, 0.996329)
 mesh = SubResource("BoxMesh_5wy1c")
-surface_material_override/0 = ExtResource("2_vbj4u")
+surface_material_override/0 = ExtResource("2_r4c1j")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.0827)
-mesh = SubResource("TorusMesh_xav61")
-surface_material_override/0 = ExtResource("3_b3pko")
+mesh = SubResource("SphereMesh_cbor1")
+surface_material_override/0 = ExtResource("2_r4c1j")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_l5dnh")
@@ -59,5 +60,9 @@ visible = false
 [node name="Cube" parent="colorfulbox" index="0"]
 visible = false
 surface_material_override/0 = ExtResource("6_2q4yj")
+
+[node name="Node" type="Node" parent="."]
+editor_description = "Words"
+script = ExtResource("6_2bvee")
 
 [editable path="colorfulbox"]

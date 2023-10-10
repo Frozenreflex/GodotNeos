@@ -54,9 +54,9 @@ void fragment() {
 	vec3 deltas = fwidth(barys);
 	vec3 barys_s = smoothstep(vec3(0), deltas * _Thickness, barys);
 	float wires = min(barys_s.x, min(barys_s.y, barys_s.z));
-	ALBEDO = mix(lineColor.rgb, fillColor.rgb, wires);
+	//ALBEDO = mix(lineColor.rgb, fillColor.rgb, wires);
 	//ALBEDO = barys;
 	//ALBEDO = deltas;
 	//ALBEDO = barys_s;
-	//ALBEDO = vec3(wires); Makes a white and black mask
+	//ALBEDO = vec3(wires); //Makes a white and black mask
 }

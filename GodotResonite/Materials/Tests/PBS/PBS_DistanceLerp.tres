@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bclpym568h7av"]
 
-[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_DistanceLerp.gdshader" id="1_8meym"]
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_DistanceLerp.gdshader" id="1_8meym"]
 
 [resource]
 render_priority = 0

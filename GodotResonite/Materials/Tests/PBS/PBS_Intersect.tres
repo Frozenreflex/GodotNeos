@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://0qufw50h76tx"]
 
-[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_Intersect.gdshader" id="1_qcyei"]
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_Intersect.gdshader" id="1_qcyei"]
 
 [resource]
 render_priority = 0

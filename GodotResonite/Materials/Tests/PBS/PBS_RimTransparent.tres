@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://de02qaddus7nb"]
 
-[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_RimTransparent.gdshader" id="1_vdy22"]
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_RimTransparent.gdshader" id="1_vdy22"]
 
 [resource]
 render_priority = 0

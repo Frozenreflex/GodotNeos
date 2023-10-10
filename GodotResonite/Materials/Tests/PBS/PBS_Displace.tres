@@ -1,10 +1,10 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dk0nymj41gtnq"]
 
-[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_Displace.gdshader" id="1_vm8v3"]
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_Displace.gdshader" id="1_pjlxs"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_vm8v3")
+shader = ExtResource("1_pjlxs")
 shader_parameter/Metallic = null
 shader_parameter/Glossiness = null
 shader_parameter/MainTex_ST = Vector4(1, 1, 0, 0)

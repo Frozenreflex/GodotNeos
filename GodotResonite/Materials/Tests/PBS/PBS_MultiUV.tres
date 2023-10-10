@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dcg14wgdpcj6c"]
 
-[ext_resource type="Shader" path="res://Materials/Shaders/PBS/PBS_MultiUV.gdshader" id="1_quo46"]
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_MultiUV.gdshader" id="1_quo46"]
 
 [resource]
 render_priority = 0

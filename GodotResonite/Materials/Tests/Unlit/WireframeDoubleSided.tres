@@ -1,16 +1,9 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dj26hhfrgxvt4"]
 
-[ext_resource type="Shader" path="res://Materials/Shaders/Unlit/WireframeDoubleSided.gdshader" id="1_u2q16"]
+[ext_resource type="Shader" path="res://Materials/Shaders/Unlit/NeosDebug.gdshader" id="1_fxft4"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_u2q16")
-shader_parameter/Tex_ST = null
-shader_parameter/RightEye_ST = null
-shader_parameter/Color = Color(1, 1, 1, 1)
-shader_parameter/Cutoff = null
-shader_parameter/OffsetTex_ST = null
-shader_parameter/OffsetMagnitude = null
-shader_parameter/MaskTex_ST = null
-shader_parameter/PolarPow = null
-shader_parameter/ZTest = null
+shader = ExtResource("1_fxft4")
+shader_parameter/Scale = Vector3(1, 1, 1)
+shader_parameter/Offset = Vector3(0, 0, 0)
