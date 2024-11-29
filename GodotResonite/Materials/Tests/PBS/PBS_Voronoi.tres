@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://1tr1n8sq2d5s"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_Metallic.gdshader" id="1_oig4d"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ttfva"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_oig4d")
+shader_parameter/Metallic = null
+shader_parameter/Glossiness = null
+shader_parameter/MainTex_ST = null
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/EmissionColor = Color(0, 0, 0, 0)
+shader_parameter/BumpScale = null
+shader_parameter/Parallax = null
+shader_parameter/OffsetFactor = null
+shader_parameter/OffsetUnits = null
+shader_parameter/MetallicGlossMap = SubResource("NoiseTexture2D_ttfva")

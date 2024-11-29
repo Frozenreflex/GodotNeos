@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://csqkher7cawoh"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Unlit/FresnelLerp.gdshader" id="1_cy1p3"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cy1p3")
+shader_parameter/_Lerp = 1.0
+shader_parameter/_Lerp_texture_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_Exp0 = 1.0
+shader_parameter/_Exp1 = 0.75
+shader_parameter/_FarTex0_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_NearTex0_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_FarTex1_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_NearTex1_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_FarColor0 = Color(0, 1, 0, 1)
+shader_parameter/_NearColor0 = Color(0, 1, 1, 1)
+shader_parameter/_FarColor1 = Color(1, 0, 0, 1)
+shader_parameter/_NearColor1 = Color(1, 1, 0, 1)
+shader_parameter/_NormalMap0_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_NormalMap1_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_LerpPolarPow = 1.0

@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://c2daodiiq8ljr"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_ColorMask.gdshader" id="1_535f7"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o4f1t"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_535f7")
+shader_parameter/_Color0 = Color(1, 0.312295, 0.248026, 1)
+shader_parameter/_Color1 = Color(0, 1, 0, 1)
+shader_parameter/_Color2 = Color(0.858824, 0.905882, 1, 1)
+shader_parameter/_Color3 = Color(1, 1, 1, 1)
+shader_parameter/_NormalScale = 1.0
+shader_parameter/_EmissionColor0 = Color(0, 0, 0, 0)
+shader_parameter/_EmissionColor1 = Color(0, 0, 0, 0)
+shader_parameter/_EmissionColor2 = Color(0, 0, 0, 0)
+shader_parameter/_EmissionColor3 = Color(0, 0, 0, 0)
+shader_parameter/_Glossiness = 0.5
+shader_parameter/_Metallic = 0.0
+shader_parameter/_ColorMask = SubResource("NoiseTexture2D_o4f1t")

@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://bc64ejqxk1qwt"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Filters/LUT.gdshader" id="1_0r3ye"]
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_ecj4u"]
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_scdlu"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_0r3ye")
+shader_parameter/Lerp = 0.0
+shader_parameter/LUT = SubResource("NoiseTexture3D_ecj4u")
+shader_parameter/SecondaryLUT = SubResource("NoiseTexture3D_scdlu")

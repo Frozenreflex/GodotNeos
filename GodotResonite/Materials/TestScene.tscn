@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://nnrjudj6y6p3"]
+
+[ext_resource type="Material" uid="uid://dgwu6mh4hw2or" path="res://Materials/Tests/Filters/ChannelMatrix.tres" id="1_ualkk"]
+[ext_resource type="Material" uid="uid://dk0nymj41gtnq" path="res://Materials/Tests/PBS/PBS_Displace.tres" id="2_jrf4v"]
+[ext_resource type="PackedScene" uid="uid://jygnu2mu0h2l" path="res://Materials/Meshes/colorfulbox.glb" id="3_xyfpt"]
+[ext_resource type="Material" uid="uid://dkmquch0qfmtj" path="res://Materials/Tests/PBS/PBS_VertexColorTransparent.tres" id="4_t3v7m"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_kgni8"]
+lightmap_size_hint = Vector2i(17, 9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tpwwn"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Sphere" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999999, -0.000433696, 0.00109262, 0.000436405, 0.999997, -0.00247386, -0.00109154, 0.00247434, 0.999996, 0.0113388, 0.0142037, -0.00979447)
+mesh = SubResource("SphereMesh_kgni8")
+surface_material_override/0 = ExtResource("1_ualkk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+
+[node name="Cube" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.19927, -0.721297, -0.881237)
+mesh = SubResource("BoxMesh_tpwwn")
+surface_material_override/0 = ExtResource("2_jrf4v")
+
+[node name="colorfulbox" parent="." instance=ExtResource("3_xyfpt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08269, -0.321007, -0.829394)
+
+[node name="Cube" parent="colorfulbox" index="0"]
+surface_material_override/0 = ExtResource("4_t3v7m")
+
+[editable path="colorfulbox"]

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dw44jql6h5bf0"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/UI/UI_Unlit.gdshader" id="1_onbkk"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_onbkk")
+shader_parameter/_Tint = Color(1, 1, 1, 1)
+shader_parameter/_LerpColor = Color(1, 1, 1, 1)
+shader_parameter/_MaskTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/_Cutoff = 0.98

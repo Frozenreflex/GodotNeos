@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bclpym568h7av"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_DistanceLerp.gdshader" id="1_8meym"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8meym")
+shader_parameter/_Color = Color(1, 1, 1, 1)
+shader_parameter/_NormalScale = 1.0
+shader_parameter/_EmissionColor = Color(0, 0, 0, 0)
+shader_parameter/_Glossiness = 0.5
+shader_parameter/_Metallic = 0.0
+shader_parameter/_DistanceGridSize = Vector4(0, 0, 0, 0)
+shader_parameter/_DistanceGridOffset = Vector4(0, 0, 0, 0)
+shader_parameter/_DisplaceDistanceFrom = 1.0
+shader_parameter/_DisplaceDistanceTo = 0.0
+shader_parameter/_DisplaceMagnitudeFrom = 0.0
+shader_parameter/_DisplaceMagnitudeTo = 0.1
+shader_parameter/_EmissionDistanceFrom = 1.0
+shader_parameter/_EmissionDistanceTo = 0.0
+shader_parameter/_EmissionColorFrom = Color(0, 0, 0, 0)
+shader_parameter/_EmissionColorTo = Color(1.5, 1.5, 1.5, 0)
+shader_parameter/_DisplacementDirection = Vector4(0, 0, 0, 0)
+shader_parameter/_Cull = 0.0
+shader_parameter/_PointCount = 1
+shader_parameter/_Points = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/_TintColors = PackedColorArray(0, 0, 0, 1)

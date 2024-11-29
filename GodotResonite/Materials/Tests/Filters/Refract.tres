@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dhhguvr0bpfg8"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Filters/Refract.gdshader" id="1_bgvk1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bgvk1")
+shader_parameter/RefractionStrength = 2.0
+shader_parameter/ColorMask = null

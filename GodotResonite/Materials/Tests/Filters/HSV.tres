@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ctlhn6w62sbgm"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Filters/HSV.gdshader" id="1_3r0qs"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3r0qs")
+shader_parameter/HSVOffset = Vector4(0.2, 0.2, 0.435, 0)
+shader_parameter/HSVMul = Vector4(1.2, 0.99, 1.215, 1.265)

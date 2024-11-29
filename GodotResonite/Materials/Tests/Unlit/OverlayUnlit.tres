@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bvrqaeagvg27k"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Unlit/OverlayUnlit.gdshader" id="1_2jedv"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2jedv")
+shader_parameter/Tex_ST = null
+shader_parameter/RightEye_ST = null
+shader_parameter/Color = null
+shader_parameter/Cutoff = null
+shader_parameter/OffsetTex_ST = null
+shader_parameter/OffsetMagnitude = null
+shader_parameter/MaskTex_ST = null
+shader_parameter/PolarPow = null
+shader_parameter/ZTest = null

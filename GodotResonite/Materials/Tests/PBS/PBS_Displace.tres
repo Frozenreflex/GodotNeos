@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dk0nymj41gtnq"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/PBS_Metallic/PBS_Displace.gdshader" id="1_pjlxs"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_pjlxs")
+shader_parameter/Metallic = null
+shader_parameter/Glossiness = null
+shader_parameter/MainTex_ST = Vector4(1, 1, 0, 0)
+shader_parameter/Color = Color(0.8, 0.8, 0.8, 1)
+shader_parameter/EmissionColor = Color(0, 0, 0, 0)
+shader_parameter/BumpScale = null
+shader_parameter/Parallax = null
+shader_parameter/OffsetFactor = null
+shader_parameter/OffsetUnits = null
+shader_parameter/VertexOffsetMap_ST = null
+shader_parameter/VertexOffsetMagnitude = 0.1
+shader_parameter/VertexOffsetBias = 0.0
+shader_parameter/UVOffsetMap_ST = null
+shader_parameter/UVOffsetMagnitude = 0.1
+shader_parameter/UVOffsetBias = 0.0
+shader_parameter/PositionOffsetMap_ST = null
+shader_parameter/PositionOffsetMagnitude = Vector4(1, 1, 0, 0)

@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ctimrxny2xo3x"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Unlit/Projection360.gdshader" id="1_j6mrs"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_j6mrs")
+shader_parameter/MainTex_ST = null
+shader_parameter/RightEye_ST = null
+shader_parameter/SecondTex_ST = null
+shader_parameter/TextureLerp = null
+shader_parameter/CubeLOD = null
+shader_parameter/ProjectionLerp = null
+shader_parameter/Tint = Color(1, 1, 1, 1)
+shader_parameter/FOV = null
+shader_parameter/SecondTexOffset = null
+shader_parameter/OutsideColor = null
+shader_parameter/Exposure = null
+shader_parameter/Gamma = null
+shader_parameter/TintTex_ST = null
+shader_parameter/Tint0 = null
+shader_parameter/Tint1 = null
+shader_parameter/OffsetTex_ST = null
+shader_parameter/OffsetMagnitude = null
+shader_parameter/MaxIntensity = null
+shader_parameter/PerspectiveFOV = null

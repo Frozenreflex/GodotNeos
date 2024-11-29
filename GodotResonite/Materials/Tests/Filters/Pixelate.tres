@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://buainm54yieio"]
+
+[ext_resource type="Shader" path="res://Materials/Shaders/Filters/Pixelate.gdshader" id="1_lautd"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lautd")
+shader_parameter/Resolution = Vector4(100, 100, 0, 0)
